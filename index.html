@@ -15,6 +15,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .btn{border:1.5px solid var(--fill);background:var(--fill);color:#fff;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:600}
 .btn.o{background:transparent;color:var(--acc);border-color:var(--acc)}
 .btn:disabled{opacity:.6}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.qz>p{margin:0 0 10px;font-weight:600;line-height:1.55}
+.qz .op{display:block;width:100%;text-align:start;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;margin:6px 0}
+.qz .op.y{border-color:#2f8f5b;background:light-dark(#e2f3e6,#17351f)}.qz .op.n{border-color:#b8432f;background:light-dark(#fae3dd,#3d1a13)}
+.qz .an{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;line-height:1.6}.qz .an p{margin:0 0 6px}
+.qs{margin:26px 0 0}.qs h2{margin-bottom:0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -901,22 +907,42 @@ const total=s=>eps.filter(e=>e.s===s).length;
 function home(){
   const D=Object.keys(DAYS).sort(),nx=D.find(d=>d>=today&&DAYS[d][1].length),last=(ls.g('read:last')||'').split('-'),le=eps.find(e=>e.s===last[0]&&e.n===+last[1]);
   main.innerHTML=(nx?`<button class="today" data-go="plan"><span><b>${nx===today?'আজকের পোস্ট':'পরের পোস্ট: '+esc(DAYS[nx][0])}</b><small>${DAYS[nx][1].map(p=>esc(p[0]+', '+p[1])).join('<br>')}</small></span>›</button>`:'')+
-  `<h2>ওযু ও নামাজ শিখি</h2><div class="tiles two">${['oju','salat'].map(ct).join('')}</div><h2>গল্প পড়ি</h2>${tile('porbo','সীরাতুন নবী ﷺ: গল্পে গল্পে','৫৪ পর্ব, রাতে একটা করে',1)}<div style="height:12px"></div>${tile('kobul','দু‘আ কবুলের গল্প','১৩টা গল্প, ছবি আর কপি করার লেখা',1)}
+  `<h2>ওযু ও নামাজ শিখি</h2><div class="tiles two">${['oju','salat'].map(ct).join('')}</div><h2>কুইজ</h2>${tile('quiz','সব অংশের কুইজ','প্রশ্ন আর উত্তর লেখা হিসেবে কপি করুন',1)}<h2>গল্প পড়ি</h2>${tile('porbo','সীরাতুন নবী ﷺ: গল্পে গল্পে','৫৪ পর্ব, রাতে একটা করে',1)}<div style="height:12px"></div>${tile('kobul','দু‘আ কবুলের গল্প','১৩টা গল্প, ছবি আর কপি করার লেখা',1)}
   ${le?`<button class="row" data-go="${le.s}-${le.n}"><span><small>যেখানে থেমেছিলেন</small>${esc(le.t)}</span><i>›</i></button>`:''}
   <div class="tiles" style="margin-top:12px">${tile('talim','শেষ ১০ সূরা: পারিবারিক তালিম','আয়াত ধরে গল্প')}${ct('golpo')}${ct('sirat')}</div>
   <h2>শিখি ও মুখস্থ করি</h2>${tile('mulk','সূরা মুলক','৩০ দিনে ৩০ আয়াত, শব্দ ধরে ধরে',1)}<div style="height:12px"></div>${tile('baqarah','সূরা বাকারার শেষ ২ আয়াত','১১টা ছোট ধাপে মুখস্থ',1)}<div class="tiles" style="margin-top:12px">${['namaz','dua','surah','rahman','shikhi'].map(ct).join('')}</div>
   <h2>জীবনের সাথে মিলাই</h2>${shoma()}<div class="tiles" style="margin-top:12px">${['jibon','tawba','ayat'].map(ct).join('')}</div>
   <h2>গ্রুপ চালাই</h2><div class="tiles">${tile('plan','দিন ধরে কার্যক্রম','কোন দিন কী পোস্ট হবে')}${ct('ashor')}${ct('porikkha')}</div>`}
+// ---- quizzes: t/quiz.json holds {section:[[question,[3 options],right index,why,source]]}
+const QZ=['oju','salat','namaz','baqarah','dua','mulk','surah','talim','rahman','shikhi','ashor','porbo','sirat','golpo','kobul','tawba','jibon','ayat','shomadhan'],KA='কখগ',SIG='\n\n— Islamic Family Lifestyle group';
+const qn=id=>ST[id]?ST[id].n:CATS[cat(id)].n,qBtn=id=>QZ.includes(id)?`<button class="btn" data-go="quiz-${id}">কুইজ</button>`:'';
+const qOpts=q=>q[1].map((o,i)=>KA[i]+') '+o).join('\n'),qAns=q=>`*${KA[q[2]]}) ${q[1][q[2]]}*\n${q[3]}\n📚 ${q[4]}`;
+const qText={
+  q:(id,L,i)=>`🧠 *কুইজ: ${qn(id)}*\nপ্রশ্ন ${bn(i+1)}\n\n*${L[i][0]}*\n\n${qOpts(L[i])}\n\n✍️ শুধু অক্ষরটা লিখুন: ক, খ বা গ`+SIG,
+  a:(id,L,i)=>`✅ *উত্তর: ${qn(id)}, প্রশ্ন ${bn(i+1)}*\n\n${L[i][0]}\n\n${qAns(L[i])}`+SIG,
+  Q:(id,L,i)=>`🧠 *কুইজ: ${qn(id)}*\n\n${L.slice(i,i+10).map((q,j)=>`*${bn(i+j+1)}. ${q[0]}*\n${qOpts(q)}`).join('\n\n')}\n\n✍️ এভাবে উত্তর লিখুন: ${bn(i+1)}ক, ${bn(i+2)}খ, ${bn(i+3)}গ`+SIG,
+  A:(id,L,i)=>`✅ *উত্তর: ${qn(id)}*\n\n${L.slice(i,i+10).map((q,j)=>`${bn(i+j+1)}. ${qAns(q)}`).join('\n\n')}`+SIG};
+let quiz=null;
+async function quizView(id,h){main.innerHTML='<p class="wait">খুলছে…</p>';try{quiz=await json('t/quiz.json')}catch(e){if(cur===h)main.innerHTML=fail;return}
+  if(cur!==h)return;
+  if(!id){main.innerHTML='<p class="lead">যে অংশ শেখানো হয়েছে, তার কুইজ খুলুন। প্রশ্ন আর উত্তর আলাদা করে কপি করা যায়।</p>'+QZ.map(x=>`<button class="row" data-go="quiz-${x}"><span>${esc(qn(x))}<small>${bn(quiz[x].length)}টা প্রশ্ন</small></span><i>›</i></button>`).join('');return}
+  const L=quiz[id];let t='<p class="lead">উত্তরে চাপ দিলে ঠিক না ভুল দেখাবে, সাথে দলিল। গ্রুপে আগে প্রশ্ন দিন, পরে উত্তর।</p>';
+  L.forEach((q,i)=>{if(i%10===0)t+=`<div class="qs">${L.length>10?`<h2>প্রশ্ন ${bn(i+1)}–${bn(Math.min(i+10,L.length))}</h2>`:''}<div class="acts"><button class="btn" data-qc="Q:${i}">${bn(Math.min(10,L.length-i))}টা প্রশ্ন কপি</button><button class="btn o" data-qc="A:${i}">${bn(Math.min(10,L.length-i))}টা উত্তর কপি</button></div></div>`;
+    t+=`<div class="qz" data-qi="${i}"><p>${bn(i+1)}. ${esc(q[0])}</p>${q[1].map((o,j)=>`<button class="op" data-op="${j}">${KA[j]}) ${esc(o)}</button>`).join('')}<div class="an" role="status" hidden></div><div class="acts"><button class="btn o" data-qc="q:${i}">প্রশ্ন কপি</button><button class="btn o" data-qc="a:${i}">উত্তর কপি</button></div></div>`});
+  main.innerHTML=t}
+function pick(b){const c=b.closest('.qz'),q=quiz[cur.split('-')[1]][+c.dataset.qi],j=+b.dataset.op,ok=j===q[2],an=c.querySelector('.an');
+  c.querySelectorAll('.op').forEach((x,i)=>{x.classList.toggle('y',i===q[2]);x.classList.toggle('n',i===j&&!ok)});
+  an.hidden=false;an.innerHTML=`<p><b>${ok?'ঠিক হয়েছে।':'হয়নি। ঠিক উত্তর: '+KA[q[2]]+') '+esc(q[1][q[2]])}</b></p><p>${esc(q[3])}</p><p>📚 ${esc(q[4])}</p>`}
 const zipBtn=(id,t)=>`<button class="btn o" data-zip="${id}">${t}</button>`;
 function category(c){const m=CATS[c],ks=of(c),id=m.id;lists[id]=ks;
-  main.innerHTML=(id==='ayat'?`<div style="margin-top:14px">${shoma()}</div>`:'')+`<p class="lead">${esc(m.d)}</p><div class="acts">${zipBtn(id,`সব ${bn(ks.length)}টা ডাউনলোড (ZIP)`)}</div>`+
+  main.innerHTML=(id==='ayat'?`<div style="margin-top:14px">${shoma()}</div>`:'')+`<p class="lead">${esc(m.d)}</p><div class="acts">${qBtn(id)}${zipBtn(id,`সব ${bn(ks.length)}টা ডাউনলোড (ZIP)`)}</div>`+
   (m.gs.length?m.gs.map((g,i)=>`<details data-grp="${c}:${i}"${open.has(c+':'+i)?' open':''}><summary><span>${esc(g)}</span><small>${bn(ks.filter(k=>CARDS[k][4]===i).length)}টা</small></summary><div></div></details>`).join(''):grid(ks,id));
   main.querySelectorAll('details[open]').forEach(fill)}
 const open=new Set();
 function fill(d){const x=d.dataset.grp;if(!x||d.lastElementChild.innerHTML)return;const [c,g]=x.split(':').map(Number),ks=of(c).filter(k=>CARDS[k][4]===g),id=CATS[c].id+'-'+(g+1);
   d.lastElementChild.innerHTML=grid(ks,id)+zipBtn(id,`এই ${bn(ks.length)}টা ডাউনলোড (ZIP)`)}
 function storyList(s){const m=ST[s];
-  main.innerHTML=`<p class="lead">${esc(m.d)}</p><details class="intro"><summary><span>${m.it}</span></summary><div>${m.intro}</div></details>`+
+  main.innerHTML=`<p class="lead">${esc(m.d)}</p><div class="acts">${qBtn(s)}</div><details class="intro"><summary><span>${m.it}</span></summary><div>${m.intro}</div></details>`+
   m.s.map((x,i)=>{const e=eps.filter(e=>e.s===s&&e.i===i+1),r=e.map(e=>`<button class="row" data-go="${s}-${e.n}"><span>${esc(e.t)}</span><i>${ls.g('read:'+s+'-'+e.n)?'✓ পড়া':'›'}</i></button>`).join('');
     return x[0]?`<details data-o="${s}${i}"${open.has(s+i)?' open':''}><summary><span>${esc(x[0])}</span><small>${bn(e.length)} পর্ব</small></summary><div>${r}</div></details>`:r}).join('')+(s==='kobul'?`<div class="acts"><button class="btn o" data-go="kobulchobi">সব ছবি একসাথে দেখুন ও নামান</button></div>`:'')}
 async function story(s,n,h){const e=eps.find(e=>e.s===s&&e.n===n);main.innerHTML='<p class="wait">খুলছে…</p>';let t;
@@ -958,14 +984,14 @@ function search(q){const w=norm(q).split(' ').filter(Boolean);index();
 
 // ---- routing on the hash, so the phone's back button works
 let cur=null,depth=0,nd=0;const pos={};
-function title(h){const [a,b]=h.split('-');if(a==='plan')return 'দিন ধরে কার্যক্রম';if(ST[a])return b?`${{porbo:'পর্ব',kobul:'গল্প'}[a]||'তালিম'} ${bn(b)}/${bn(total(a))}`:ST[a].n;return CATS[cat(a)].n}
+function title(h){const [a,b]=h.split('-');if(a==='plan')return 'দিন ধরে কার্যক্রম';if(a==='quiz')return b?'কুইজ: '+qn(b):'কুইজ';if(ST[a])return b?`${{porbo:'পর্ব',kobul:'গল্প'}[a]||'তালিম'} ${bn(b)}/${bn(total(a))}`:ST[a].n;return CATS[cat(a)].n}
 function route(){depth=history.state&&history.state.d!==undefined?history.state.d:nd;try{history.replaceState({d:depth},'')}catch(e){}let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
   if(h==='card'){if(vl.length){show();return}h=''}
   hide();const [a,b]=h.split('-');
-  const ok=a==='plan'||cat(a)>=0&&!b||ST[a]&&(!b||eps.some(e=>e.s===a&&e.n===+b));if(!ok)h='';
+  const ok=a==='plan'||a==='quiz'&&(!b||QZ.includes(b))||cat(a)>=0&&!b||ST[a]&&(!b||eps.some(e=>e.s===a&&e.n===+b));if(!ok)h='';
   if(h===cur)return;cur=h;
   $('head').hidden=!!h;$('bar').hidden=!h;if(h)$('bt').textContent=title(h);
-  if(!h){$('q').value.trim()?search($('q').value):home()}else if(a==='plan')planView(h);else if(ST[a])b?story(a,+b,h):storyList(a);else category(cat(a));
+  if(!h){$('q').value.trim()?search($('q').value):home()}else if(a==='plan')planView(h);else if(a==='quiz')quizView(b,h);else if(ST[a])b?story(a,+b,h):storyList(a);else category(cat(a));
   scrollTo(0,b?0:pos[h]||0)}
 function go(h,rep){pos[cur]=scrollY;nd=rep?depth:depth+1;if(rep)location.replace('#'+h);else location.hash=h}
 function back(to){nd=0;if(depth>0){const x=location.hash;history.back();setTimeout(()=>{if(location.hash===x)location.replace('#'+to)},350)}else location.replace('#'+to)}
@@ -1010,7 +1036,7 @@ let fs=+(ls.g('fs')||18);const setFs=()=>document.documentElement.style.setPrope
 main.addEventListener('toggle',e=>{const d=e.target,o=d.dataset&&(d.dataset.grp||d.dataset.o);if(!o)return;if(d.open){open.add(o);fill(d)}else open.delete(o)},true);
 main.addEventListener('change',e=>{const k=e.target.dataset.k;if(k)ls.s(k,e.target.checked?'1':null)});
 main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.go)go(d.go);else if(d.ep)go(d.ep,1);else if(d.v)view(+d.v,d.l,b);
+  if(d.go)go(d.go);else if(d.op)pick(b);else if(d.qc){const [m,i]=d.qc.split(':'),id=cur.split('-')[1];copy(qText[m](id,quiz[id],+i),/a/i.test(m)?'উত্তর কপি হয়েছে, WhatsApp-এ পেস্ট করুন':'প্রশ্ন কপি হয়েছে, WhatsApp-এ পেস্ট করুন')}else if(d.ep)go(d.ep,1);else if(d.v)view(+d.v,d.l,b);
   else if(d.zip){const c=CATS[cat(d.zip.split('-')[0])],g=d.zip.split('-')[1];zip(b,g?c.z.replace(/(-[\d-]+)?\.zip$/,'')+'-Bhag-'+g+'.zip':c.z,lists[d.zip].map(k=>[CARDS[k][1],k]))}
   else if(d.w){wk=+d.w;const y=scrollY;week();scrollTo(0,y)}
   else if(d.pd){const ks=lists[d.pd];ks.length>1?zip(b,CARDS[ks[0]][1].replace(/-?\d*\.jpg$/,'')+'.zip',ks.map(k=>[CARDS[k][1],k])):one(ks[0],b)}

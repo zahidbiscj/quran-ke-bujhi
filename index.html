@@ -26,14 +26,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 </style></head><body>
 <style>
 .in{max-width:1080px;margin:0 auto;padding:0 16px}
-header{padding:22px 0 12px}
-h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.2;text-wrap:balance}
-header p{margin:4px 0 0;color:var(--mut)}
-.q{position:relative;margin-top:14px}
-.q input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px 48px 10px 16px;font-size:16px}
-.q input::-webkit-search-cancel-button{display:none}
+header{position:relative}header .in{position:relative;padding-top:12px;padding-bottom:2px}
+.ld{position:absolute;right:max(14px,calc(50% - 524px));top:8px;width:112px;fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+#hd{font-size:14px;color:var(--mut)}
+h1{margin:0;font-size:clamp(26px,7vw,38px);line-height:1.2;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:14.5px}
+.q{position:relative;margin-top:9px}.q svg{position:absolute;left:14px;top:12px;width:22px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.q input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:8px 48px 8px 45px;font-size:16px}
+.cta{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin-top:8px}.cta button{border:1.5px solid var(--fill);border-radius:14px;min-height:52px;padding:6px 13px;text-align:left;font-weight:700;line-height:1.3;background:var(--fill);color:#fff}.cta small{display:block;font-weight:500;font-size:13.5px;color:#f6e7c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cta button+button{background:var(--card);color:var(--ink);border-color:var(--line)}.cta button+button small{color:var(--mut)}
+header.find .cta,header.find p{display:none}
 .q input::placeholder{color:var(--mut)}
-.q button{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mut)}
+.q button{position:absolute;right:3px;top:1px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mut)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;align-items:center;gap:10px;min-height:56px}
 .bar button{border:0;background:none;color:var(--acc);font-weight:700;min-height:48px;padding:0 10px 0 0;flex:none}
@@ -44,10 +47,13 @@ h2{font-size:21px;margin:26px 0 10px;line-height:1.3}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.tile:not(.big){max-height:220px}}
 .gc{max-width:300px;margin:14px auto}.gc .acts{justify-content:center;margin-top:12px}#body .ar,.av .ar,.fc .w,.fc .e{font-family:'Scheherazade New','Hind Siliguri',serif}#body .ar{font-size:1.5em;line-height:2;text-align:center}
 .st{margin-top:30px;border-top:1px solid var(--line);scroll-margin-top:8px}.st h2{display:flex;gap:10px;align-items:center;margin:18px 0 4px}.st h2 i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--fill);color:#fff;font-style:normal;display:grid;place-items:center}.st .lead{margin:0 0 12px}.st .tile.big{margin-bottom:12px}
-.way{margin-top:16px;scroll-margin-top:8px}.way button{position:relative;display:flex;gap:14px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px 0;min-height:60px}
-.way button:not(:last-child)::before{content:"";position:absolute;left:19px;top:50%;height:100%;width:3px;background:var(--line)}.way i{position:relative;flex:none;width:41px;height:41px;border-radius:50%;background:var(--fill);color:#fff;font-style:normal;font-weight:700;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg)}.way .ok i{background:#2f8f5b}
-.way span{flex:1;font-weight:700;font-size:18px;line-height:1.3}.way small{display:block;font-weight:400;font-size:14.5px;color:var(--mut);margin-top:2px}.way small b{color:#2f8f5b}.upw{border:0;background:none;color:var(--acc);font-weight:600;min-height:44px;padding:8px 0 0}
-@media(min-width:900px){.way{display:grid;grid-auto-flow:column;grid-template:repeat(5,auto)/1fr 1fr;column-gap:32px}.way button:nth-child(5)::before{display:none}}
+.way{margin-top:8px;scroll-margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.way button{position:relative;overflow:hidden;display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:13px;background:var(--card);text-align:left;padding:5px 8px;min-height:53px}
+.way i,.qk i{flex:none;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--acc) 13%,var(--bg));display:grid;place-items:center}.way svg,.qk svg{width:21px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.way span{flex:1;min-width:0;font-weight:700;font-size:15.5px;line-height:1.25}.way em{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--mut)}.way small{display:none;font-weight:500;font-size:14px;color:var(--mut);margin-top:3px}.way u{position:absolute;left:0;bottom:0;height:3px;background:#2f8f5b}.way .ok em{color:#2f8f5b}
+.qk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:9px}.qk button{border:0;background:none;padding:2px 0;min-height:60px;display:grid;justify-items:center;gap:2px;font-weight:600;font-size:13.5px;line-height:1.25}
+@media(min-width:700px){.way{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}.way button{align-items:flex-start;padding:12px}.way small{display:block}.cta,.q{max-width:640px}.qk{max-width:640px}header .in{padding-top:20px}h1{font-size:38px}.ld{width:170px}}
+.upw{border:0;background:none;color:var(--acc);font-weight:600;min-height:44px;padding:8px 0 0}
 .tiles.two{grid-template-columns:1fr 1fr}
 @media(max-width:480px){.tiles .tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:8/3}}
 .tile{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#4a3517;color:#fff;text-align:left;display:block;width:100%}
@@ -75,8 +81,8 @@ article .cp p{margin:.8em 0}article .cp blockquote p+p{margin-top:.6em}article .
 .av{border-top:1px solid var(--line);padding:12px 0}.av.k{background:color-mix(in srgb,var(--acc) 13%,var(--bg));border-radius:14px;padding:12px;border:0;margin:8px 0}.psg{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-left:5px solid var(--acc);border-radius:12px;padding:12px 14px;margin:22px 0 6px;scroll-margin-top:64px}.psg b{display:block;font-size:1.08em}.psg small{opacity:.75}.psg p{margin:4px 0}.psg .ar{font-size:1.45em;line-height:1.9;text-align:right}.xt{scroll-margin-top:60px}.av .ar{font-size:1.55em;line-height:2.1;text-align:right;margin:0}.av p{margin:4px 0}.av h2,#art h2[id]{scroll-margin-top:64px}.av button{border:0;background:none;color:var(--acc);font-weight:700;min-height:44px;padding:0 6px 0 0;font-size:15px}
 .fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 18px;margin:16px auto;max-width:520px;text-align:center}.fc .w{font-size:64px;line-height:1.7;margin:0;font-weight:700}.fc .m{font-size:26px;font-weight:700;margin:4px 0}.fc p{margin:6px 0}.fc .e{font-size:26px;line-height:2}.fc .acts{justify-content:center;margin-top:16px}.fc .btn{min-width:130px}
 </style>
-<header id="head"><div class="in"><h1>ধাপে ধাপে ইসলাম</h1><p>প্রথম প্রশ্ন থেকে আখিরাতের প্রস্তুতি, পুরো পথ এক জায়গায়। উপর থেকে নিচে নামুন।</p>
-<div class="q"><input id="q" type="search" autocomplete="off" placeholder="খুঁজুন: সবর, আয়াতুল কুরসি, বদর…" aria-label="কার্ড ও গল্প খুঁজুন"><button id="qx" aria-label="খোঁজা মুছুন" hidden>×</button></div></div></header>
+<header id="head"><svg class="ld" viewBox="0 0 150 92" aria-hidden="true"><path d="M2 88h146M44 88V52h50v36M46 52c0-16 12-20 23-31 11 11 23 15 23 31M69 21v-8M63 88V72a6 7 0 0 1 12 0v16M108 88V32h12v56M106 32h16M109 32l5-16 5 16M22 88V46h9v42M20 46h13M23 46l3.500-12 3.500 12M138 10a8 8 0 1 0 5 11 7 7 0 0 1-5-11z"/></svg><div class="in"><small id="hd"></small><h1>ধাপে ধাপে ইসলাম</h1><p>প্রথম প্রশ্ন থেকে আখিরাতের প্রস্তুতি</p>
+<div class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="খুঁজুন: সবর, আয়াতুল কুরসি, বদর…" aria-label="কার্ড ও গল্প খুঁজুন"><button id="qx" aria-label="খোঁজা মুছুন" hidden>×</button></div><div class="cta" id="cta"></div></div></header>
 <nav class="bar" id="bar" hidden><div class="in"><button id="up">← ফিরে যান</button><b id="bt"></b></div></nav>
 <main class="in" id="main"></main>
 <style>
@@ -117,6 +123,22 @@ article blockquote p{margin:0}article .ps{padding:11px 16px;border-radius:14px;b
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:66ch;margin:22px auto 0}
 .pn .btn:only-child{grid-column:1/-1}
 .end{max-width:66ch;margin:20px auto 0}
+summary span small{display:block;font-weight:500;line-height:1.45;flex:none}
+.pl{display:flex;align-items:center;border-top:1px solid var(--line)}.pl:first-child{border-top:0}.pl label{display:grid;place-items:center;width:40px;min-height:52px;flex:none;margin-left:-8px}.pl input{width:23px;height:23px;accent-color:#2f8f5b}.pl s{width:8px;height:8px;border-radius:50%;background:var(--line)}.pl button{border:0;background:none;min-height:52px}.pl .tt{flex:1;min-width:0;text-align:left;padding:5px 0;font-weight:600;font-size:16px;line-height:1.3}.pl .tt small{display:block;color:var(--mut);font-weight:500;font-size:13.5px}.pl .cy{color:var(--acc);font-weight:600;font-size:14.5px;padding:0 8px;flex:none}.pl .mo{color:var(--mut);font-size:22px;width:40px;flex:none;margin-right:-8px}.pl.dn .tt{opacity:.55;text-decoration:line-through}.ed,.tp{display:grid;gap:10px}.ed{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.ed label,.tp label{display:grid;gap:4px;font-size:15px;color:var(--mut)}.tp .ck,.post .ck{display:flex;gap:10px;align-items:center;min-height:44px;color:inherit;font-size:16px}.tp .ck input{width:22px;height:22px;accent-color:var(--fill);flex:none}
+.ed select,.ed input,.tp select,.tp input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 10px;width:100%;min-width:0;box-sizing:border-box}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 14px;min-height:46px;font-weight:600;line-height:1.25;text-align:left}.chs small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wd button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0;font-weight:600;font-size:13.5px}
+.chs [aria-pressed=true],.wd [aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}.chs [aria-pressed=true] small{color:#f6e7c9}
+.nt{color:#2f8f5b!important}.gt{margin-top:0}details[open][data-o^=md2]>summary span small{display:none}.weeks[role=group]{padding-bottom:0}.weeks[role=group]+.pg{margin-top:10px;padding:9px 14px}.weeks[role=group]+.pg .pb{margin:5px 0}@media(max-width:370px){.way span{font-size:14.5px}.way button{gap:7px;padding:5px 7px}.way i{width:32px;height:32px}}.gl2{margin:6px 0;padding-left:22px}.gl2 li{margin:5px 0;line-height:1.5}.gr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);line-height:1.45}.gr .pb{grid-column:1/-1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.gr .pb i{display:block;height:100%;background:#2f8f5b}.gr.ok b{color:#2f8f5b}.tp small{display:block;font-weight:500}.lns{display:grid;gap:10px}.ln{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:4px 8px 8px}.ln.now{border-color:var(--acc)}.ln.ov{border-color:#2f8f5b;background:light-dark(#e9f6ec,#17351f)}
+.lh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:6px;min-height:44px;font-weight:700;text-align:left}.lh small{color:var(--mut);font-weight:500;font-size:14px}.pick .ln{border-style:dashed;border-color:#2f8f5b}.pick .lh small{color:#2f8f5b;font-weight:700}
+.it{display:flex;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-top:6px;user-select:none;-webkit-user-select:none}.it.on{border-color:#2f8f5b;box-shadow:0 0 0 2px #2f8f5b}.it.mv{opacity:.35}.it.bf{box-shadow:0 -4px 0 #2f8f5b}.it.qi{padding:9px 12px;color:var(--mut);font-size:15px}
+.it button{border:0;background:none;min-height:50px}.it .hd{flex:none;width:44px;font-size:22px;color:var(--acc);touch-action:none;cursor:grab;-webkit-touch-callout:none}.it .tt{flex:1;min-width:0;text-align:left;padding:6px 0;font-weight:600;font-size:16px;line-height:1.35}.it .tt small{display:block;color:var(--mut);font-weight:500;font-size:13.5px}.it .xx{flex:none;width:44px;font-size:22px;color:var(--mut)}
+.trw{position:sticky;bottom:0;margin:14px -16px -60px;padding:9px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#241f49,#141636);color:#fff;border-radius:20px 20px 0 0;z-index:4;box-shadow:0 -4px 18px #0004}.trw b{display:block;font-size:14.5px;color:#ffe3a3;margin-bottom:7px}
+#tray{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}#tray button{flex:none;border:1.5px solid #ffffff45;background:#ffffff1c;color:#fff;border-radius:13px;padding:8px 14px;min-height:46px;font-weight:600;touch-action:pan-x;user-select:none;-webkit-user-select:none}#tray [aria-pressed=true]{background:#ffd48a;color:#2a1a06;border-color:#ffd48a}
+.tw{display:flex;gap:8px;margin-top:9px}.tw input{flex:1;min-width:0;font-size:16px;border:0;border-radius:12px;min-height:46px;padding:6px 12px;background:#fff;color:#2a1a06}
+.gh{position:fixed;left:0;top:0;z-index:40;max-width:260px;background:#ffd48a;color:#2a1a06;font-weight:700;padding:11px 15px;border-radius:13px;box-shadow:0 8px 24px #0006;pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drg,.drg *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.stk{position:sticky;bottom:10px;margin:18px 0 10px}.stk .btn{width:100%;box-shadow:0 3px 14px #0005}
 .wait{padding:26px 0;color:var(--mut);text-align:center}
 </style>
 <style>
@@ -1923,7 +1945,7 @@ const ST={"porbo": {"n": "সীরাতুন নবী ﷺ: গল্পে �
 // packs up to BP and strips up to BS live in b/ and c/, later ones in k/ and s/
 // CARDS row: [title, file, category, index in category, group, [pack, offset, length], [strip, position, strip size]]
 // raise V whenever a published image or text file changes, so browsers drop the old copy
-const V='?v=15';
+const V='?v=16';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),pad=(n,l)=>String(n).padStart(l,'0');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -1995,16 +2017,21 @@ const PATH=[
 const OWN={sirah:['সীরাত: রোজ একটা গল্প','১০৫টা গল্প, ছবি আর কপি বাটনসহ'],porbo:['সীরাতুন নবী ﷺ: গল্পে গল্পে','৫৪ পর্ব, রাতে একটা করে'],kobul:['দু‘আ কবুলের গল্প','১৩টা গল্প, ছবি আর লেখা'],talim:['শেষ ১০ সূরা: পারিবারিক তালিম','আয়াত ধরে গল্প'],mulk:['সূরা মুলক','৩০ দিনে ৩০ আয়াত, শব্দ ধরে ধরে'],baqarah:['সূরা বাকারার শেষ ২ আয়াত','১১টা ছোট ধাপে মুখস্থ']};
 const any=(id,big)=>id==='akida'?akida():OWN[id]?tile(id,...OWN[id],big):id==='haram'?pt(id,'টা রাত: কী শুনলে কোন আয়াত',big):id==='tarabi'?pt(id,'টা রাত: আয়াত, গল্প, ঘরের কথা',big):id==='poth'?pt(id,'টা ধাপ: কোথা থেকে শুরু, কী প্রমাণ, সন্দেহ এলে কী করব',big):id==='bacca'?pt(id,'টা গল্প ও ধাপ: কীভাবে গল্প শোনাব, আগে কী শেখাব',big):big?pt(id,'টা ধাপ, রোজ একটা করে',big):ct(id);
 const SHORT=['আল্লাহ কে, কেন ইসলাম, প্রমাণ, সন্দেহের জবাব','আল্লাহর নাম, সীরাত, কুরআনের গল্প','তাওবা, আশা, দু‘আ কবুলের গল্প','গোসল, ওযু, নামাজ, ছোট সূরা','দু‘আ, ৩০ আয়াত ও হাদিস, সূরা মুলক','বাচ্চাদের গল্প ও শিক্ষা, হালাল, আচরণ, পরিবার','বিদআত, জ্যোতিষী, তাবিজ, মাজার','জুমা, ঈদ, যাকাত, হজ','কিয়ামত, মৃত্যু, জানাযা','আরবি শব্দ, রোজা, তারাবি'];
+const WAY=['প্রশ্ন ও বিশ্বাস','আল্লাহ, রাসূল ﷺ','ফিরে আসি','পাক ও নামাজ','রোজকার আমল','ঘর ও সম্পর্ক','সমাজে যা চলে','জুমা, যাকাত, হজ','আখিরাত','কুরআন, রমজান'],
+ICO=['M9.2 9a2.9 2.9 0 1 1 4.3 2.5c-1 .6-1.5 1.1-1.5 2.2M12 16.8v.1M12 3a9 9 0 1 1-7.6 13.8L3 21l4.4-1.2','M12 6.5C10 4.800 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 4.800 12 6.500zM12 6.500V20','M8.500 5 4 9.500 8.500 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-3','M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3','M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400','M3.500 11.500 12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-6h4v6','M12 4v16M7 20h10M5 7l7-1.500L19 7M5 7l-2.500 7h5L5 7zM19 7l-2.500 7h5L19 7z','M4 7.500 12 4l8 3.500v10L12 21l-8-3.500zM4 7.500 12 11l8-3.500M12 11v10M4 11.500l8 3.500 8-3.500','M7 3h10M7 21h10M8 3v4.500L12 12l4-4.500V3M8 21v-4.500L12 12l4 4.500V21','M19.500 14.500A8.500 8.500 0 1 1 10 4a6.800 6.800 0 0 0 9.500 10.500zM17 4v4M15 6h4'];
+const QK=[['bacca','বাচ্চা','M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.800-5.200 2.800 1-5.800L3.500 9.700l5.900-.9z'],['salat','নামাজ','M3 20.500h18M5.500 20.500v-8.500h13v8.500M6 12c0-4 3.500-5 6-8 2.500 3 6 4 6 8M10 20.500V17a2 2 0 0 1 4 0v3.500'],['dua','দু‘আ','M4 5.500h16v11H12l-4.500 4v-4H4zM8 9.500h8M8 12.500h5'],['sirah','গল্প','M20 14.500A8.500 8.500 0 1 1 9.500 4 6.800 6.800 0 0 0 20 14.500z'],['arbi','আরবি','M5 19.500 10.500 5h3L19 19.500M7.300 14h9.400'],['quiz','কুইজ','M4.500 12.500l4.500 4.500L19.500 6.500']];
 const sum=p=>{const P=[...p[2],...p[3]].map(cat).filter(isP).map(prog);return [P.reduce((a,x)=>a+x.n,0),P.reduce((a,x)=>a+x.S.length,0)]};
 function home(){
   const last=(ls.g('read:last')||'').split('-'),le=eps.find(e=>e.s===last[0]&&e.n===+last[1]);
   const on=going()+(le?`<button class="row" data-go="${le.s}-${le.n}"><span><small>গল্পে যেখানে থেমেছিলেন</small>${esc(le.t)}</span><i>›</i></button>`:'');
-  main.innerHTML=`<div class="way" id="suway">${PATH.map((p,i)=>{const [n,N]=sum(p);return `<button data-su="h${i}"${N&&n===N?' class="ok"':''}><i>${N&&n===N?'✓':bn(i+1)}</i><span>${p[0]}<small>${SHORT[i]}${n&&n<N?` <b>${bn(N)}টার ${bn(n)}টা হয়েছে</b>`:''}</small></span></button>`}).join('')}</div>`+
-  (on?`<h2>যেগুলো চলছে</h2><div>${on}</div>`:`<button class="today" data-go="poth-1"><span><b>প্রথম ধাপ থেকে শুরু করি</b><small>আমি হিদায়াত পেলাম কেন?</small></span>›</button>`)+
+  $('hd').textContent=dl(today).slice(4);mpRead();const pl=MP.T.length?sched().days[0]:null,td=pl&&pl.date===today?pl.it.filter(u=>!MP.done[u.key]):[],g1=/data-go="([^"]+)"/.exec(on),gt=g1&&g1[1].split('-'),gn=g1&&(ST[gt[0]]?le.t:CARDS[steps(cat(gt[0]))[gt[1]-1]][0]);
+  $('cta').innerHTML=(td.length?`<button data-go="plan">আজকের ${bn(td.length)}টা বাকি<small>${esc(td.map(u=>u.t).join(' • '))}</small></button>`:g1?`<button data-go="${g1[1]}">যেখানে ছিলাম<small>${esc(gn)}</small></button>`:`<button data-go="poth-1">শুরু করি<small>আমি হিদায়াত পেলাম কেন?</small></button>`)+`<button data-go="plan">আমার প্ল্যান<small>${pl?(td.length?'সব দিন দেখি':'আজকের সব শেষ'):'নিজে সাজাই'}</small></button>`;
+  main.innerHTML=`<div class="qk">${QK.map(([id,t,d])=>`<button data-go="${id}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i>${t}</button>`).join('')}</div><div class="way" id="suway">${PATH.map((p,i)=>{const [n,N]=sum(p),ok=N&&n===N;return `<button data-su="h${i}"${ok?' class="ok"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg></i><span><em>${ok?'✓ শেষ':'ধাপ '+bn(i+1)+(n?': '+bn(n)+'/'+bn(N):'')}</em>${WAY[i]}<small>${SHORT[i]}</small></span>${n?`<u style="width:${n/N*100}%"></u>`:''}</button>`}).join('')}</div>`+
+  (on?`<h2>যেগুলো চলছে</h2><div>${on}</div>`:'')+
   PATH.map(([t,w,B,S,L],i)=>{
     return `<section class="st" id="suh${i}"><h2><i>${bn(i+1)}</i><span>${t}</span></h2><p class="lead">${w}</p>${B.map(x=>any(x,1)).join('')}${S.length?`<div class="tiles${S.length===2?' two':''}">${S.map(x=>any(x)).join('')}</div>`:''}${(L||[]).map(x=>`<button class="row" data-go="${x[2]}" data-og="${x[3]}"><span>${x[0]}<small>${x[1]}</small></span><i>›</i></button>`).join('')}<button class="upw" data-su="way">↑ পুরো পথ দেখি</button></section>`}).join('')+
   `<h2>যা শিখলাম, মিলিয়ে নিই</h2>${tile('quiz','সব অংশের কুইজ','প্রশ্ন আর উত্তর লেখা হিসেবে কপি করুন',1)}
-  <h2>গ্রুপ চালাই</h2><div class="tiles two">${tile('plan','দিন ধরে কার্যক্রম','কোন দিন কী পোস্ট হবে')}${ct('porikkha')}</div><p class="lead">প্রতিটা হাদিসের পাশে তার মান লেখা আছে: সহীহ, হাসান বা যঈফ। বুখারী ও মুসলিমের সব হাদিস সহীহ। আবু দাউদ, তিরমিযী, নাসাঈ ও ইবনে মাজাহর মান মূলত শাইখ আলবানী (রহ.)-এর যাচাই থেকে নেওয়া। নম্বরগুলো আন্তর্জাতিক নম্বর, বাংলা ছাপায় একটু আগে-পরে হতে পারে।</p>`}
+  <h2>গ্রুপ চালাই</h2><div class="tiles two">${tile('plan','দিন ধরে কার্যক্রম','নিজের মতো প্ল্যান সাজাই, রোজ টিক দিই')}${ct('porikkha')}</div><p class="lead">প্রতিটা হাদিসের পাশে তার মান লেখা আছে: সহীহ, হাসান বা যঈফ। বুখারী ও মুসলিমের সব হাদিস সহীহ। আবু দাউদ, তিরমিযী, নাসাঈ ও ইবনে মাজাহর মান মূলত শাইখ আলবানী (রহ.)-এর যাচাই থেকে নেওয়া। নম্বরগুলো আন্তর্জাতিক নম্বর, বাংলা ছাপায় একটু আগে-পরে হতে পারে।</p>`}
 // ---- quizzes: t/quiz.json holds {section:[[question,[3 options],right index,why,source]]}
 const QZ=['poth','akida','shikhi','shomadhan','nam','porbo','sirat','golpo','tawba','kobul','pobitro','oju','salat','namaz','surah','talim','dua','lokkho','mulk','baqarah','bacca','halal','adab','poribar','jibon','ayat','bidat','ashor','juma','zakat','hajj','kiyamot','janaza','arbi','rahman','roza','haram','tarabi'],KA='কখগ',SIG='\n\n— Islamic Family Lifestyle group';
 const qn=id=>ST[id]?ST[id].n:CATS[cat(id)].n,qBtn=id=>QZ.includes(id)?`<button class="btn" data-go="quiz-${id}">কুইজ</button>`:'';
@@ -2102,15 +2129,16 @@ async function story(s,n,h){const e=eps.find(e=>e.s===s&&e.n===n);main.innerHTML
   <div class="pn">${n>1?`<button class="btn o" data-ep="${s}-${n-1}">‹ ${nm(n-1)}</button>`:''}${n<N?`<button class="btn" data-ep="${s}-${n+1}">${nm(n+1)} ›</button>`:''}</div>`;
   if(ks.length)sharp(ks[0]);
   const io=new IntersectionObserver(x=>{if(x[0].isIntersecting){ls.s('read:'+h,'1');io.disconnect()}});io.observe(main.querySelector('.pn'))}
-function waText(){const inl=n=>[...n.childNodes].map(c=>{if(c.nodeType===3)return c.data;const t=inl(c),m={STRONG:'*',EM:'_'}[c.tagName];if(!m||!t.trim())return t;return t.replace(/^(\s*)([^]*?)(\s*)$/,(_,a,b,z)=>a+m+b+m+z)}).join('');
-  const out=['*'+$('art').querySelector('h2').textContent+'*'];
-  (function walk(n){for(const c of n.children){if(c.tagName==='BLOCKQUOTE')out.push('📖 '+c.textContent.trim());else if(/^H\d$/.test(c.tagName))out.push('*'+c.textContent.trim()+'*');else if(c.tagName==='LI')out.push('• '+inl(c).trim());else if(c.children.length&&/^(UL|OL|DIV)$/.test(c.tagName))walk(c);else out.push(inl(c).trim())}})($('body'));
+const waText=()=>waOf($('art').querySelector('h2').textContent,$('body'));
+function waOf(title,body){const inl=n=>[...n.childNodes].map(c=>{if(c.nodeType===3)return c.data;const t=inl(c),m={STRONG:'*',EM:'_'}[c.tagName];if(!m||!t.trim())return t;return t.replace(/^(\s*)([^]*?)(\s*)$/,(_,a,b,z)=>a+m+b+m+z)}).join('');
+  const out=['*'+title+'*'];
+  (function walk(n){for(const c of n.children){if(c.tagName==='BLOCKQUOTE')out.push('📖 '+c.textContent.trim());else if(/^H\d$/.test(c.tagName))out.push('*'+c.textContent.trim()+'*');else if(c.tagName==='LI')out.push('• '+inl(c).trim());else if(c.children.length&&/^(UL|OL|DIV)$/.test(c.tagName))walk(c);else out.push(inl(c).trim())}})(body);
   return out.join('\n\n')+'\n\nIslamic Family Lifestyle group'}
 let wk=null,plan=null;
-async function planView(h){main.innerHTML='<p class="wait">খুলছে…</p>';try{plan=await json('t/plan.json')}catch(e){if(cur===h)main.innerHTML=fail;return}
+async function planView(h){if(h==='plan-edit')return editPlan();pk=null;if(h==='plan-sort'){undo=[];return sortPlan()}if(!pm){mpRead();pm=MP.T.length||Object.keys(MP.pin).length||ls.g('pm')!=='old'?'my':'old'}ls.s('pm',pm);if(pm==='my')return myPlan();main.innerHTML='<p class="wait">খুলছে…</p>';try{plan=await json('t/plan.json')}catch(e){if(cur===h)main.innerHTML=fail;return}
   if(cur!==h)return;if(wk===null){wk=plan.findIndex(w=>w.days.some(d=>d.date>=today));if(wk<0)wk=0}week()}
 function week(){const w=plan[wk],now=w.days.find(d=>d.date>=today&&d.posts.length)||w.days[0];
-  main.innerHTML=`<p class="lead">তারিখে চাপ দিন, ছবি নামান, মেসেজ কপি করে গ্রুপে দিন।</p>
+  main.innerHTML=tabs()+`<p class="lead">তারিখে চাপ দিন, ছবি নামান, মেসেজ কপি করে গ্রুপে দিন।</p>
   <div class="weeks">${plan.map((x,i)=>`<button data-w="${i}" aria-pressed="${i===wk}">${esc(x.name)}<small>${esc(x.range)}</small></button>`).join('')}</div>
   <p class="lead" style="margin-top:0">${esc(w.theme)}</p>`+
   w.days.map((d,i)=>`<details${d===now?' open class="now"':''}><summary><span>${esc(d.label)}</span><small>${d.date===today?'আজ':d.posts.length?bn(d.posts.length)+'টা পোস্ট':'পোস্ট নেই'}</small></summary><div>${d.posts.map((p,j)=>{const id='p'+wk+'-'+i+'-'+j,key='done:'+d.date+'|'+p.time+'|'+p.label;lists[id]=p.k;
@@ -2118,7 +2146,186 @@ function week(){const w=plan[wk],now=w.days.find(d=>d.date>=today&&d.posts.lengt
     <label><input type="checkbox" data-k="${esc(key)}"${ls.g(key)==='1'?' checked':''}> পোস্ট করেছি</label>${p.note?`<p class="note">শুধু এডমিনের জন্য: ${esc(p.note)}</p>`:''}</div></div>`}).join('')||'<p class="note">এই দিনে নতুন পোস্ট নেই।</p>'}</div></details>`).join('')+
   `<details><summary><span>সাপ্তাহিক রিপোর্ট</span></summary><div><pre>${esc(w.report)}</pre><button class="btn" id="rep">রিপোর্ট কপি করুন</button></div></details>
   <div class="acts"><button class="btn o" id="wz">সপ্তাহের সব ছবি ও মেসেজ (ZIP)</button></div>`;
-  const a=main.querySelector('.weeks'),b=a.querySelector('[aria-pressed=true]');a.scrollLeft=b.offsetLeft-a.offsetLeft-8}
+  const a=main.querySelectorAll('.weeks')[1],b=a.querySelector('[aria-pressed=true]');a.scrollLeft=b.offsetLeft-a.offsetLeft-8}
+// ---- own plan. ls 'mp' = {st:start date, T:[{id,d:[weekdays],q:per day,g:'' | 'g'+part | 's'+first step,a:wait for the one before}], qz:quiz weekday or -1, pin:{date:[key]}, off:{date:1}, fx:{date:1} (arranged by hand: only its pins), nt:{key:when/how}, skip:{key:1}, done:{key:date}}
+// nothing is fixed to a date except pins: what is not ticked simply comes again on that topic's next day
+const WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],W1=['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'],WO=[6,0,1,2,3,4,5];
+const dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},dl=s=>{const d=dt(s);return (s===today?'আজ, ':s===later(1)?'কাল, ':'')+WD[d.getDay()]+', '+bn(d.getDate())+' '+MO[d.getMonth()]};
+// ready plans: [name, who it is for, target, proof, topics [id, weekdays|0, wait for the topic this many places before, part, what will be known]]
+const PRE=[
+['বাচ্চা কিছুই জানে না','বয়স ৩ থেকে ৬। কালিমা, দু‘আ, সূরা কিছুই শেখানো হয়নি।','আল্লাহকে চিনবে আর ভালোবাসবে, রোজকার ছোট দু‘আ বলবে, পাঁচটা সূরা মুখে মুখে পারবে। এই বয়সে নামাজের চাপ নয়, পাশে দাঁড়ানোর অভ্যাস।','‘হে বালক, আল্লাহর নাম নাও, ডান হাতে খাও, আর নিজের সামনে থেকে খাও।’ (সহীহ বুখারী ৫৩৭৬ [মান: সহীহ]) নবীজি ﷺ ছোটদের এভাবেই শেখাতেন: ছোট ছোট কথা, নরম করে।',
+ [['bacca',0,0,'g1','আগে মা-বাবা: গল্প কীভাবে শোনাব, ৬টা কৌশল'],['bacca',[6,2],1,'l7-18','আল্লাহ এক, সালাম, সত্য বলা, ওযু-খেলা: ১২টা ধাপ'],['dua',[0,3],2,'l1,3,42,43,7,8,41,19,22,11','রোজকার ১০টা দু‘আ: খাওয়া, ঘুম, টয়লেট, ঘর থেকে বের হওয়া'],['namaz',[1],3,'l3','সূরা ফাতিহা, শুনে শুনে'],['surah',[1],1,'l3,1,2,7','ইখলাস, নাস, ফালাক, কাওসার: সোমবারে নতুন, সারা সপ্তাহ ঝালাই'],['bacca',[4,5],5,'l34,35,48,51,52,46,19,42,43,20,21','রাতে শোনানোর ১১টা গল্প']]],
+['বাচ্চাকে নামাজ ধরাই','বয়স ৭ থেকে ১০। একটু জানে, কিন্তু একা নামাজ পারে না।','নিজে ওযু করবে, কী পড়ছে জানবে, আর একা দুই রাকাত নামাজ পড়তে পারবে।','‘সাত বছর হলে সন্তানদের নামাজের নির্দেশ দাও।’ (আবু দাউদ ৪৯৫ [মান: সহীহ])',
+ [['bacca',0,0,'l15,16','ওযু আর নামাজের অভ্যাস: মা-বাবা কীভাবে বলবেন'],['oju',0,1,'l1-16','ওযুর ১৬ ধাপ, নিজের হাতে'],['salat',0,1,'g0','নামাজের ১৭ ধাপ, দাঁড়ানো থেকে সালাম'],['namaz',[6,1,3],2,'l1-11','নামাজে যা পড়ে: সানা থেকে সালাম, ১১টা পাঠ'],['surah',[0],3,'l3,1,2,7,6,10','নামাজে পড়ার ৬টা ছোট সূরা, সপ্তাহে একটা'],['bacca',[4,5],0,'g5','নবীদের ১৪টা গল্প']]],
+['আমি কিছুই জানি না, শূন্য থেকে','বড়দের জন্য। নতুন করে দীনে ফিরছেন বা একদম শুরু করছেন।','কী বিশ্বাস করি বলতে পারব, পাক হয়ে ঠিকভাবে নামাজ পড়তে পারব, আর বড় হারামগুলো চিনব।','জিবরীল (আ.) যখন জিজ্ঞেস করলেন ইসলাম আর ঈমান কী, নবীজি ﷺ বললেন পাঁচ স্তম্ভ আর ঈমানের বিষয়গুলোর কথা। (সহীহ মুসলিম ৮ [মান: সহীহ]) তাই শুরুটাও সেখান থেকে।',
+ [['poth',0,0,'g1','কোথা থেকে শুরু, আগের গুনাহের কী হবে: ৬টা কথা'],['shikhi',0,1,'l3-7','কালিমা, পাঁচ স্তম্ভ, ঈমানের ছয় বিষয়, তাওহীদ, শিরক'],['oju',0,1,'l1-16','ওযুর ১৬ ধাপ'],['pobitro',0,1,'g1','ফরজ গোসল আর তায়াম্মুম'],['salat',0,1,'g0','নামাজের ১৭ ধাপ'],['namaz',[6,1,3],2,'l1-12','নামাজে যা পড়ি, অর্থসহ: ১২টা পাঠ'],['surah',[0,4],3,'l3,1,2,7,12','নামাজের জন্য ৫টা ছোট সূরা'],['halal',0,3,'l1-3,8,10,17,24','হালাল-হারামের মূলনীতি আর বড় কয়টা হারাম'],['poth',[5],6,'g3','মন ওঠানামা করলে কী করব']]],
+['নামাজ পড়ি, কিন্তু ঠিক হচ্ছে কি?','যাঁরা নামাজ পড়েন, নিয়ম আর অর্থ নিয়ে সন্দেহ আছে।','ওযু আর নামাজের সাধারণ ভুলগুলো ধরা পড়বে, আর যা পড়ি তার অর্থ বুঝে পড়ব।','‘আমাকে যেভাবে নামাজ পড়তে দেখেছ, সেভাবেই পড়ো।’ (সহীহ বুখারী ৬৩১ [মান: সহীহ])',
+ [['oju',0,0,'l17-23','ওযুর ঠিক ও ভুল: ৭টা'],['salat',0,1,'l18-41','রুকু, সিজদা, কাতার: নামাজের ২৪টা ঠিক ও ভুল'],['namaz',[6,1,3],0,'','নামাজের ১৪টা পাঠ, অর্থসহ'],['bidat',[0,4],0,'g2','নামাজ ও জুমায় যা চলে, কিন্তু দলিল নেই']]],
+['পরিবার নিয়ে রোজ ১৫ মিনিট','স্বামী-স্ত্রী, বাচ্চা, মা-বাবা সবাই একসাথে।','নবীজি ﷺ-এর জীবন পুরোটা জানব, ৩০ আয়াত আর ৩০ হাদিস বুঝব, রোজকার সুন্নাহ ঘরে চালু হবে।','‘নিজেদের আর নিজেদের পরিবারকে আগুন থেকে বাঁচাও।’ (সূরা তাহরীম ৬৬:৬)',
+ [['sirah',0,0,'','সীরাতের ১০৫টা গল্প, রোজ একটা'],['lokkho',[6,1,3],0,'','৩০ আয়াত আর ৩০ হাদিস'],['adab',[0,4],0,'','রোজকার ১৯টা সুন্নাহ']]],
+['কুরআন শুনে বুঝতে চাই','ব্যাকরণ ছাড়া, শুধু শব্দ চিনে।','বারবার আসা শব্দগুলো কানে এলেই অর্থ মনে পড়বে, আর সূরা মুলক বুঝে পড়তে পারব।','‘আমি কুরআনকে উপদেশ নেওয়ার জন্য সহজ করে দিয়েছি। আছে কি কেউ উপদেশ নেওয়ার?’ (সূরা কামার ৫৪:১৭)',
+ [['arbi',0,0,'','৬০ দিনের শব্দ, রোজ কয়েকটা'],['mulk',0,1,'','সূরা মুলক, শব্দ ধরে ধরে']]],
+['রমজানের আগে তৈরি হই','রমজানের দেড়-দুই মাস আগে শুরু করুন।','রোজার নিয়ম আর কীসে ভাঙে জানা থাকবে, তারাবিতে কিছু শব্দ চেনা লাগবে।','‘তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন আগের লোকদের ওপর করা হয়েছিল, যাতে তোমরা তাকওয়া পাও।’ (সূরা বাকারা ২:১৮৩)',
+ [['roza',[6,1,3],0,'','রোজার ১৮টা কথা: নিয়ম, ভাঙে কি না, শেষ দশক, ফিতরা'],['arbi',0,0,'l1-30','কুরআনের প্রথম ৩০ দিনের শব্দ'],['tawba',[5],0,'g0','রমজানের আগে ফিরে আসা']]],
+['গ্রুপে পোস্ট দিই','WhatsApp গ্রুপ যিনি চালান।','রোজ একটা গল্প, সাথে সপ্তাহে দু‘আ, আয়াত আর প্রশ্নোত্তর।','‘আমার পক্ষ থেকে একটা কথা হলেও পৌঁছে দাও।’ (সহীহ বুখারী ৩৪৬১ [মান: সহীহ])',
+ [['sirah',0,0,'','সীরাতের ১০৫টা গল্প'],['dua',[6,2],0,'','৪৫টা দু‘আ'],['ayat',[0,3],0,'','বিষয় ধরে ৬০টা আয়াত'],['ashor',[1,4],0,'','৫০টা প্রশ্নোত্তর']]]];
+let MP={T:[]},pm=null,mdays=7,pk=null,undo=[],nodrop=0,madd='',mmore='';
+const mpRead=()=>{let m;try{m=JSON.parse(ls.g('mp'))}catch(e){}MP=Object.assign({st:today,T:[],qz:5,pin:{},off:{},fx:{},nt:{},skip:{},done:{}},m&&typeof m==='object'?m:{});MP.T=MP.T.filter(x=>ST[x.id]||cat(x.id)>=0);
+  const F=Object.keys(MP.fx).filter(d=>d<today);if(F.length)F.forEach(thaw)},mpSave=()=>ls.s('mp',JSON.stringify(MP));
+const UN={};
+function units(id){if(UN[id])return UN[id];const r=[],c=cat(id);
+  if(ST[id])eps.forEach(e=>{if(e.s===id)r.push({key:id+'-'+e.n,id,t:e.t,g:e.i-1,ks:(ST[id].k||[])[e.n-1]||[],go:id+'-'+e.n,e})});
+  else if(isP(c))steps(c).forEach((k,i)=>r.push({key:id+'-'+(i+1),id,t:CARDS[k][0],g:CARDS[k][4],ks:[...Array(nq(c,i)).keys()].map(j=>k+j),go:id+'-'+(i+1)}));
+  else of(c).forEach((k,i)=>{const t=CARDS[k][0],b=t.replace(/\s*\([০-৯]+\/[০-৯]+\)$/,''),l=r[r.length-1];
+    if(l&&(b!==t&&l.t===b||id==='ashor'&&t.startsWith('উত্তর')))l.ks.push(k);else r.push({key:id+'-'+(i+1),id,t:b,g:CARDS[k][4],ks:[k]})});
+  if(!isP(c)&&!ST[id])r.sort((a,b)=>a.g-b.g);if(id==='surah')r.reverse();return UN[id]=r}
+function unit(key){if(key[0]==='*')return {key,t:key.slice(key.indexOf(':')+1),ks:[],own:1};
+  if(key.startsWith('quiz-')){const id=key.slice(5).split('@')[0];return {key,id,t:'কুইজ: '+qn(id),ks:[],go:'quiz-'+id,quiz:1}}
+  const id=key.split('-')[0];return ST[id]||cat(id)>=0?units(id).find(u=>u.key===key):null}
+const parts=id=>ST[id]?ST[id].s.map(x=>x[0]).filter(Boolean):CATS[cat(id)].gs;
+const pool=x=>{const U=units(x.id),g=x.g||'';return g[0]==='g'?U.filter(u=>u.g===+g.slice(1)):g[0]==='s'?U.slice(+g.slice(1)-1):g[0]==='l'?g.slice(1).split(',').flatMap(x=>{const [a,b]=x.split('-').map(Number);return U.slice(a-1,b||a)}):U};
+function sched(min=1){const P=MP,out=[],base=P.st>today?P.st:today,pinned=new Set(Object.values(P.pin).flat()),last=Object.keys(P.pin).sort().pop()||'',end=P.T.map(()=>'');
+  const A=P.T.map(x=>pool(x).filter(u=>!P.skip[u.key]&&!pinned.has(u.key))),Q=A.map(a=>a.filter(u=>!P.done[u.key])),seen={},lp=A.map((a,j)=>{const K=new Set(pool(P.T[j]).map(u=>u.key));return Object.keys(P.fx).filter(d=>(P.pin[d]||[]).some(k=>K.has(k)&&!P.done[k])).sort().pop()||''});
+  for(const k in P.done){const id=k.split('-')[0];if(!k.startsWith('quiz-')&&k[0]!=='*'&&P.done[k]<today&&!(seen[id]>P.done[k]))seen[id]=P.done[k]}
+  let i=0;while(later(i)<base)i++;
+  for(let n=0;n<1500;n++,i++){const date=later(i),wd=dt(date).getDay(),it=[],off=P.off[date];
+    const D=A.map(a=>date===today?a.filter(u=>P.done[u.key]===today):[]),busy=Q.map((q,j)=>q.length||D[j].length||date<=lp[j]);
+    if(!busy.some(Boolean)&&date>last&&n>=min)break;
+    for(const d in P.pin)if(d===date||date===today&&d<today)P.pin[d].forEach(k=>{const u=unit(k),x=P.done[k];if(u&&(!x||x===date))it.push(u)});
+    P.T.forEach((x,j)=>{const go=!off&&!P.fx[date]&&x.d.includes(wd)&&!(x.a&&busy[j-x.a]),t=go?Q[j].splice(0,Math.max(0,(x.dq&&x.dq[wd]||x.q)-D[j].length)):[],L=[...D[j],...t];
+      if(L.length){end[j]=date;if(D[j].length&&t.length)L.sort((a,b)=>A[j].indexOf(a)-A[j].indexOf(b));it.push(...L)}});
+    it.forEach(u=>{if(u.id)seen[u.id]=date});
+    if(wd===P.qz&&!off){const w=dt(date);w.setDate(w.getDate()-6);const f=w.getFullYear()+'-'+pad(w.getMonth()+1,2)+'-'+pad(w.getDate(),2);Object.keys(seen).filter(id=>seen[id]>=f&&QZ.includes(id)).forEach(id=>it.push(unit('quiz-'+id+'@'+date)))}
+    out.push({date,it,off})}
+  return {days:out,end,left:Q}}
+const uText=async u=>{if(u.own)return u.t;if(u.e){const d=document.createElement('div');d.innerHTML=(await json(`t/${u.id}-${u.e.i}.json`))[u.e.j];return waOf(u.t,d)}return (await Promise.all(u.ks.map(caption))).join('\n\n')};
+const tabs=()=>`<div class="weeks" role="group" aria-label="কোন প্ল্যান"><button data-pm="my" aria-pressed="${pm==='my'}">আমার প্ল্যান<small>নিজের মতো সাজাই</small></button><button data-pm="old" aria-pressed="${pm==='old'}">পোস্টের তালিকা<small>তারিখ ধরে সাজানো</small></button></div>`;
+const later2=(a,b)=>Math.max(1,Math.ceil((dt(b)-dt(a))/6048e5)),preLen=i=>{const m=MP;MP={st:today,T:PRE[i][4].map(x=>mTopic(...x)),qz:-1,pin:{},off:{},fx:{},nt:{},skip:{},done:{}};const e=sched().end.sort().pop();MP=m;return later2(today,later(0)>e?today:e)};
+const pre=()=>PRE.map((p,i)=>`<details data-o="pr${i}"${open.has('pr'+i)?' open':''}><summary><span>${p[0]}<small>${p[1]}</small></span></summary><div><p class="gt">🎯 <b>লক্ষ্য:</b> ${p[2]}</p><p><b>শেষে যা জানা থাকবে</b></p><ul class="gl2">${p[4].map(x=>`<li>${x[4]}</li>`).join('')}</ul><p>⏳ প্রায় ${bn(preLen(i))} সপ্তাহ। বয়স, সময় আর আগ্রহ দেখে কমবেশি করে নিন।</p><p class="lead">📚 ${p[3]}</p><button class="btn" data-pre="${i}">এই প্ল্যান নিই</button></div></details>`).join('');
+function item(u,date){const on=!!MP.done[u.key],l='mp:'+u.key;lists[l]=u.ks;
+  return `<div class="pl${on?' dn':''}">${date<=today||on?`<label><input type="checkbox" data-mk="${esc(u.key)}"${on?' checked':''} aria-label="হয়ে গেছে: ${esc(u.t)}"></label>`:'<label><s></s></label>'}<button class="tt"${u.go?` data-go="${u.go}"`:u.ks.length?` data-v="${u.ks[0]}" data-l="${l}"`:` data-mm="${esc(u.key)}"`}>${u.id&&!u.quiz?`<small>${esc(qn(u.id))}</small>`:''}${esc(u.t)}${MP.nt[u.key]?`<small class="nt">🕰️ ${esc(MP.nt[u.key])}</small>`:''}</button>${u.quiz?'':`<button class="cy" data-uc="${esc(u.key)}">কপি</button><button class="mo" data-mm="${esc(u.key)}" aria-expanded="${mmore===u.key}" aria-label="বদলাই: ${esc(u.t)}">⋯</button>`}</div>
+  ${mmore===u.key?`<div class="ed">${u.ks.length?`<button class="btn o" data-pd="${l}">ছবি ডাউনলোড</button>`:''}<label>কখন, কীভাবে করব <input data-nt="${esc(u.key)}" list="when" maxlength="120" value="${esc(MP.nt[u.key]||'')}" placeholder="যেমন: রাতে ঘুমের আগে, আমি পড়ে শোনাব"></label><label>অন্য দিনে নিই <input type="date" data-mv="${esc(u.key)}" min="${today}" value="${date}"></label><button class="btn o" data-sk="${esc(u.key)}">বাদ দিই</button></div>`:''}`}
+function dayBox(d){const id='md'+d.date,c=d.it.filter(u=>MP.done[u.key]).length;
+  return `<details data-o="${id}"${open.has(id)?' open':''}${d.date===today?' class="now"':''}><summary><span>${dl(d.date)}<small>${d.off?'ছুটি':d.it.map(u=>esc(u.t)).join(' • ')||'কিছু নেই'}</small></span><small>${c?bn(c)+'/':''}${d.off?'ছুটি':d.it.length?bn(d.it.length)+'টা':''}</small></summary><div>${d.it.map(u=>item(u,d.date)).join('')||`<p class="note">${d.off?'আজকের পড়া নিজে থেকেই পরের দিনে চলে গেছে।':'এই দিনে কিছু রাখা নেই।'}</p>`}
+  <div class="acts">${d.it.some(u=>!u.quiz)?`<button class="btn o" data-dc="${d.date}">সব কপি</button>`:''}<button class="btn o" data-ma="${d.date}" aria-expanded="${madd===d.date}">+ আরও দিই</button><button class="btn o" data-of="${d.date}">${d.off?'ছুটি বাতিল':'ছুটি'}</button></div>
+  ${madd===d.date?`<div class="ed"><label>কোন বিষয় <select id="as"><option value="">বেছে নিন</option>${PATH.map(p=>`<optgroup label="${p[0]}">${pids(p).map(x=>`<option value="${x}">${esc(qn(x))}</option>`).join('')}</optgroup>`).join('')}</select></label><label>কোনটা <select id="au"><option value="">আগে বিষয় বেছে নিন</option></select></label><label>অথবা নিজের কথা <input id="at" maxlength="200" placeholder="যেমন: বাচ্চাকে ওযু করে দেখাব"></label><button class="btn" data-ad="${d.date}">যোগ করি</button></div>`:''}</div></details>`}
+const pids=p=>[...p[2],...p[3]].filter(x=>x!=='sirat');
+let sc=null;
+function myPlan(){mpRead();if(!MP.T.length&&!Object.values(MP.pin).flat().length&&!Object.keys(MP.done).length){main.innerHTML=tabs()+`<p class="lead">কে শিখবে? যেটা মেলে সেটা খুলুন: লক্ষ্য কী, কতটুকু জানতে হবে, কত দিন লাগবে সব লেখা আছে। নিয়ে নিলে পরে যেকোনো পড়া ধরে অন্য দিনে সরানো যাবে।</p>${pre()}<div class="acts" style="margin-top:16px"><button class="btn" data-go="plan-sort">✋ খালি পাতায় নিজে সাজাই</button><button class="btn o" data-go="plan-edit">বিষয় আর বার বেছে সাজাই</button></div>`;return}
+  sc=sched();const D=sc.days,N=MP.T.reduce((a,x)=>a+pool(x).filter(u=>!MP.skip[u.key]).length,0),n=MP.T.reduce((a,x)=>a+pool(x).filter(u=>!MP.skip[u.key]&&MP.done[u.key]).length,0),e=sc.end.filter(Boolean).sort().pop(),sk=Object.keys(MP.skip).length,x=e&&dt(e);
+  const H={};for(const k in MP.done)if(MP.done[k]<today)(H[MP.done[k]]=H[MP.done[k]]||[]).push(unit(k));
+  if(!myPlan.o&&D[0]){myPlan.o=1;open.add('md'+D[0].date)}
+  main.innerHTML=tabs()+(N?`<div class="pg"><b>${n?`${bn(N)}টার মধ্যে ${bn(n)}টা হয়েছে`:`মোট ${bn(N)}টা`}</b><div class="pb"><i style="width:${n/N*100}%"></i></div><small>${n===N?'সব শেষ, আলহামদুলিল্লাহ। নতুন বিষয় যোগ করুন।':sc.left.some(q=>q.length)?'':x?`শেষ হবে ${bn(x.getDate())} ${MO[x.getMonth()]}। বাদ পড়লে নিজেই পরের দিনে যাবে।`:''}</small></div>`:'')+
+  (N?`<details data-o="mdg"${open.has('mdg')?' open':''}><summary><span>🎯 ${MP.nm?esc(MP.nm):'আমার লক্ষ্য'}</span><small>কতটা হলো</small></summary><div>${MP.tg?`<p class="gt"><b>লক্ষ্য:</b> ${esc(MP.tg)}</p>`:''}${MP.T.map(x=>{const L=pool(x).filter(u=>!MP.skip[u.key]),k=L.filter(u=>MP.done[u.key]).length;return `<div class="gr${L.length&&k===L.length?' ok':''}"><span>${esc(x.n||qn(x.id))}</span><b>${L.length&&k===L.length?'✓':bn(k)+'/'+bn(L.length)}</b><div class="pb"><i style="width:${L.length?k/L.length*100:0}%"></i></div></div>`}).join('')}</div></details>`:'')+
+  `<datalist id="when">${WHEN.map(x=>`<option value="${x}">`).join('')}</datalist><div class="acts"><button class="btn" data-go="plan-sort">✋ ধরে সাজাই</button><button class="btn o" data-go="plan-edit">বিষয় ও বার</button><button class="btn o" id="mpc">প্ল্যানটা কপি</button></div>`+
+  D.slice(0,mdays).map(dayBox).join('')+(D.length>mdays?`<div class="acts"><button class="btn o" id="mmr">আরও দিন দেখি</button></div>`:'')+
+  (Object.keys(H).length?`<details data-o="mdh"${open.has('mdh')?' open':''}><summary><span>যা হয়ে গেছে</span><small>${bn(Object.values(H).flat().length)}টা</small></summary><div>${Object.keys(H).sort().reverse().map(d=>`<p><b>${dl(d)}</b><br>${H[d].filter(Boolean).map(u=>esc(u.t)).join('<br>')}</p>`).join('')}</div></details>`:'')+
+  (sk?`<div class="acts"><button class="btn o" id="msk">বাদ দেওয়া ${bn(sk)}টা ফেরত আনি</button></div>`:'');
+  D.slice(0,2).forEach(d=>d.it.forEach(u=>u.quiz||uText(u).catch(()=>{})))}
+function editPlan(){mpRead();const has=id=>MP.T.some(x=>x.id===id),opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${esc(t)}</option>`,E=MP.T.length?sched():null;
+  main.innerHTML=`<h2>১. কী শেখাব?</h2><p class="lead">চাপ দিয়ে বেছে নিন। আবার চাপ দিলে বাদ যাবে।</p>`+
+  PATH.map((p,i)=>{const I=pids(p),n=I.filter(has).length,o='pe'+i;return `<details data-o="${o}"${open.has(o)?' open':''}><summary><span>${p[0]}</span><small>${n?bn(n)+'টা নেওয়া':''}</small></summary><div class="chs">${I.map(x=>`<button data-tp="${x}" aria-pressed="${has(x)}">${esc(qn(x))}<small>${bn(units(x).length)}টা</small></button>`).join('')}</div></details>`}).join('')+
+  `<details data-o="pep"${open.has('pep')?' open':''}><summary><span>তৈরি নমুনা থেকে নিই</span></summary><div>${pre()}</div></details>`+
+  (MP.T.length?`<h2>২. কোন দিন কোনটা?</h2>`+MP.T.map((x,i)=>{const G=parts(x.id),s=x.g||'',e=E.end[i]&&dt(E.end[i]);return `<div class="pg tp"><b>${bn(i+1)}. ${esc(qn(x.id))}${x.n?`<small>${esc(x.n)}</small>`:''}</b><div class="wd">${WO.map(w=>`<button data-wd="${i}:${w}" aria-pressed="${x.d.includes(w)}" aria-label="${WD[w]}">${W1[w]}</button>`).join('')}</div>
+    <div class="gl"><span>দিনে</span>${[1,2,3].map(n=>`<button data-qn="${i}:${n}" aria-pressed="${n===x.q}">${bn(n)}টা</button>`).join('')}</div>
+    <label>কোন অংশ <select data-pt="${i}">${opt('','পুরোটা, শুরু থেকে',s)}${s[0]==='l'?opt(s,'বাছাই করা '+bn(pool(x).length)+'টা',s):''}${G.length?`<optgroup label="শুধু একটা ভাগ">${G.map((g,j)=>units(x.id).some(u=>u.g===j)?opt('g'+j,g,s):'').join('')}</optgroup>`:''}<optgroup label="মাঝখান থেকে শুরু">${units(x.id).map((u,j)=>j?opt('s'+(j+1),bn(j+1)+'. '+u.t,s):'').join('')}</optgroup></select></label>
+    ${i?`<label class="ck"><input type="checkbox" data-af="${i}"${x.a?' checked':''}> ‘${esc(qn(MP.T[i-(x.a||1)].id))}’ শেষ হলে তবে শুরু</label>`:''}<small>${e?`শেষ হবে ${bn(e.getDate())} ${MO[e.getMonth()]} ${bn(e.getFullYear())}`:''}</small><div class="acts">${i?`<button class="btn o" data-mu="${i}">↑ আগে আনি</button>`:''}<button class="btn o" data-rt="${i}">বাদ দিই</button></div></div>`}).join('')+
+  `<h2>৩. কবে থেকে?</h2><div class="pg tp"><label>শুরুর দিন <input type="date" id="mst" value="${MP.st}"></label><label>সাপ্তাহিক কুইজ <select id="mqz">${opt('-1','লাগবে না',String(MP.qz))}${WO.map(w=>opt(String(w),WD[w],String(MP.qz))).join('')}</select></label></div>
+  <div class="stk"><button class="btn" data-go="plan">আমার প্ল্যান দেখি ›</button></div><div class="acts"><button class="btn o" data-mx>পুরো প্ল্যান মুছে নতুন করে শুরু</button></div>`:'')}
+const WHEN=['ফজরের পর','স্কুল বা কাজে যাওয়ার আগে','আসরের পর','মাগরিবের পর','রাতে খাওয়ার পর','ঘুমের আগে','জুমার পর','গাড়িতে যেতে যেতে'];
+// ---- arrange by hand: a change fixes only the two days it touches, so every other day keeps what it had
+function thaw(d){delete MP.fx[d];const K=new Set(MP.T.flatMap(pool).map(u=>u.key)),L=(MP.pin[d]||[]).filter(k=>!K.has(k)||MP.done[k]);if(L.length)MP.pin[d]=L;else delete MP.pin[d]}
+const dkeys=d=>{const x=sc.days.find(x=>x.date===d);return x?x.it.filter(u=>!u.quiz).map(u=>u.key):[]};
+function fix(d,K){K.forEach(k=>{unpin(k);delete MP.skip[k]});for(const k of MP.pin[d]||[])unpin(k);if(K.length)MP.pin[d]=K;MP.fx[d]=1;delete MP.off[d]}
+const snap=()=>{undo.push(JSON.stringify(MP));if(undo.length>30)undo.shift()};
+// p = {k:key,from:date} | {tp:topic} | {tx:own words}
+function put(p,d,before){if(d<today)return;const K=dkeys(d);let k=p.k,F=p.from&&p.from!==d?dkeys(p.from):null;
+  if(p.tx)k='*'+Date.now().toString(36)+':'+p.tx;
+  if(p.tp){const T=MP.T.filter(x=>x.id===p.tp),gone=new Set([...Object.values(MP.pin).flat(),...sc.days.filter(x=>x.date<=d).flatMap(x=>x.it.map(u=>u.key))]),u=[...T.flatMap(pool),...units(p.tp)].find(u=>!MP.done[u.key]&&!MP.skip[u.key]&&!gone.has(u.key));if(!u){toast('এই বিষয়ের আর কিছু বাকি নেই');return}k=u.key}
+  if(before===k)return;snap();const L=K.filter(x=>x!==k),i=before?L.indexOf(before):-1;L.splice(i<0?L.length:i,0,k);
+  if(MP.done[k]&&!K.includes(k)&&!(p.from===today))delete MP.done[k];
+  if(F)fix(p.from,F.filter(x=>x!==k));fix(d,L);if(!p.tp)pk=null;mpSave();redo();toast(dl(d)+': '+unit(k).t)}
+function sortPlan(){mpRead();sc=sched(Math.max(14,mdays));const D=sc.days.slice(0,Math.max(14,mdays)),mine=MP.T.map(x=>x.id),all=[...mine,...PATH.flatMap(pids).filter(x=>!mine.includes(x))],tl=$('tray')?$('tray').scrollLeft:0;
+  main.innerHTML=`<p class="lead">⠿ ধরে টেনে যে দিনে চান সেখানে ছাড়ুন। অথবা একবার চাপ দিয়ে বেছে নিন, তারপর দিনে চাপ দিন।</p><div class="acts"><button class="btn o" id="und"${undo.length?'':' disabled'}>↶ আগের মতো</button><button class="btn o" id="rep7">এই সপ্তাহের মতো প্রতি সপ্তাহে</button>${Object.keys(MP.fx).length?'<button class="btn o" id="unf">হাতে সাজানো বাতিল</button>':''}</div>
+  <div class="lns${pk?' pick':''}">${D.map(d=>`<section class="ln${d.date===today?' now':''}" data-dy="${d.date}"><button class="lh" data-dp="${d.date}">${dl(d.date)}<small>${d.off?'ছুটি':pk?'এখানে বসাই':d.it.length?bn(d.it.length)+'টা':'খালি'}</small></button>${d.it.map(u=>u.quiz?`<div class="it qi"><span>${esc(u.t)}</span></div>`:`<div class="it${pk&&pk.k===u.key?' on':''}${MP.done[u.key]?' dn':''}" data-it="${esc(u.key)}"><button class="hd" aria-label="ধরে টানুন" tabindex="-1">⠿</button><button class="tt" data-pk="${esc(u.key)}">${u.id?`<small>${esc(qn(u.id))}</small>`:''}${esc(u.t)}${MP.nt[u.key]?`<small>🕰️ ${esc(MP.nt[u.key])}</small>`:''}</button><button class="xx" data-rm="${esc(u.key)}" aria-label="এই দিন থেকে সরাই: ${esc(u.t)}">×</button></div>`).join('')}</section>`).join('')}</div>
+  <div class="acts"><button class="btn o" id="mmr">আরও দিন দেখি</button><button class="btn" data-go="plan">হয়ে গেছে, প্ল্যান দেখি ›</button></div>
+  <div class="trw"><b>${pk&&pk.tp?esc(qn(pk.tp))+': এবার যত দিনে চান, দিনে চাপ দিন':pk?'এবার যে দিনে চান, সেই দিনে চাপ দিন':'কী বসাব? টেনে দিনে ছাড়ুন'}</b><div id="tray"><button data-tw aria-pressed="${!!(pk&&(pk.tx||pk.tw))}">✎ নিজের কথা</button>${all.map(x=>`<button data-tc="${x}" aria-pressed="${!!(pk&&pk.tp===x)}">${esc(qn(x))}</button>`).join('')}</div>${pk&&pk.tw?`<div class="tw"><input id="ttx" maxlength="200" placeholder="যেমন: বাচ্চাকে ওযু করে দেখাব" aria-label="নিজের কথা"><button class="btn" id="ttk">ঠিক আছে</button></div>`:''}</div>`;
+  $('tray').scrollLeft=tl;if(pk&&pk.tw)$('ttx').focus({preventScroll:true})}
+function sortClick(b,d,t){if(nodrop){nodrop=0;return 1}
+  if(d.tc){pk=pk&&pk.tp===d.tc?null:{tp:d.tc};redo(`[data-tc="${d.tc}"]`);return 1}
+  if(d.tw!==undefined){pk=pk&&(pk.tw||pk.tx)?null:{tw:1};redo(pk?'#ttx':'[data-tw]');return 1}
+  if(b.id==='ttk'){const v=$('ttx').value.trim();if(!v){toast('আগে লিখুন');return 1}pk={tx:v};redo('[data-tw]');return 1}
+  if(d.rm){const ln=b.closest('[data-dy]').dataset.dy;snap();const L=dkeys(ln).filter(x=>x!==d.rm);unpin(d.rm);fix(ln,L);pk=null;mpSave();redo();toast('এই দিন থেকে সরানো হয়েছে');return 1}
+  if(b.id==='und'){MP=JSON.parse(undo.pop());pk=null;mpSave();redo('#und');return 1}
+  if(b.id==='unf'){snap();Object.keys(MP.fx).forEach(thaw);pk=null;mpSave();redo();toast('আগের ছক ফিরে এসেছে');return 1}
+  if(b.id==='rep7'){const C=[],W=sc.days.slice(0,7),ent=u=>{const i=MP.T.findIndex(x=>x.id===u.id&&pool(x).includes(u));return i<0?u.id:i};
+    W.forEach(x=>x.it.forEach(u=>{if(!u.id||u.quiz)return;const e=ent(u),w=dt(x.date).getDay();let c=C.find(c=>c.e===e);if(!c)C.push(c={e,dq:{}});c.dq[w]=(c.dq[w]||0)+1}));
+    if(!C.length){toast('আগে সাত দিনে কিছু বসান');return 1}
+    if(!d.sure){d.sure=1;b.textContent='প্রথম ৭ দিনের ছকটাই চলতে থাকবে। আবার চাপ দিন';return 1}
+    snap();W.forEach(x=>fix(x.date,dkeys(x.date)));Object.keys(MP.fx).filter(x=>x>W[6].date).forEach(thaw);
+    const set=(x,c)=>{x.a=0;x.dq=c.dq;x.d=Object.keys(c.dq).map(Number);x.q=Math.min(3,Math.max(...Object.values(c.dq)));return x};
+    MP.T.forEach((x,i)=>{const c=C.find(c=>c.e===i);if(c)set(x,c)});C.forEach(c=>{if(typeof c.e==='string')MP.T.push(set(mTopic(c.e),c))});mpSave();redo();toast('প্রতি সপ্তাহে এভাবেই চলবে');return 1}
+  if(pk&&!pk.tw){const ln=t.closest('[data-dy]');if(ln&&!(d.pk&&d.pk===pk.k)){const p=pk;put(p,ln.dataset.dy,d.pk);return 1}}
+  if(d.pk){pk=pk&&pk.k===d.pk?null:{k:d.pk,from:b.closest('[data-dy]').dataset.dy};redo(`[data-pk=${JSON.stringify(d.pk)}]`);return 1}
+  if(d.dp){toast('আগে নিচ থেকে একটা বিষয় বেছে নিন');return 1}}
+// dragging: finger on ⠿ or a tray button; the mouse may take the whole row
+let dg=null;
+main.addEventListener('pointerdown',e=>{if(cur!=='plan-sort'||e.button)return;const it=e.target.closest('.it[data-it]'),tc=e.target.closest('[data-tc]');nodrop=0;
+  if(tc)dg={p:{tp:tc.dataset.tc},t:tc.textContent};else if(it&&!e.target.closest('.xx')&&(e.target.closest('.hd')||e.pointerType==='mouse'))dg={p:{k:it.dataset.it,from:it.closest('[data-dy]').dataset.dy},t:unit(it.dataset.it).t,it};else return;
+  dg.x=e.clientX;dg.y=e.clientY;dg.id=e.pointerId});
+function dragAt(){const g=dg;main.querySelectorAll('.ln.ov,.it.bf').forEach(x=>x.classList.remove('ov','bf'));const el=document.elementFromPoint(g.cx,g.cy),ln=el&&!el.closest('.trw')&&el.closest('[data-dy]');g.d=ln?ln.dataset.dy:'';g.b='';if(!ln)return;ln.classList.add('ov');
+  const n=[...ln.querySelectorAll('.it[data-it]')].find(x=>{const r=x.getBoundingClientRect();return g.cy<r.top+r.height/2});if(n){g.b=n.dataset.it;n.classList.add('bf')}}
+function dragRun(){if(!dg||!dg.g)return;const H=innerHeight-(main.querySelector('.trw')?.offsetHeight||0),v=dg.cy<110?-Math.min(14,(110-dg.cy)/5):dg.cy>H-60&&dg.cy<H+10?Math.min(14,(dg.cy-H+60)/5):0;if(v){scrollBy(0,v);dragAt()}requestAnimationFrame(dragRun)}
+document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;dg.cx=e.clientX;dg.cy=e.clientY;
+  if(!dg.g){if(Math.hypot(dg.cx-dg.x,dg.cy-dg.y)<8)return;const g=dg.g=document.createElement('div');g.className='gh';g.textContent=dg.t;document.body.append(g);dg.it&&dg.it.classList.add('mv');document.documentElement.classList.add('drg');requestAnimationFrame(dragRun)}
+  dg.g.style.transform=`translate(${Math.max(8,Math.min(innerWidth-dg.g.offsetWidth-8,dg.cx-40))}px,${dg.cy-58}px)`;dragAt()});
+function dragEnd(ok){const g=dg;dg=null;if(!g||!g.g)return;g.g.remove();document.documentElement.classList.remove('drg');nodrop=1;setTimeout(()=>nodrop=0,60);main.querySelectorAll('.ov,.bf,.mv').forEach(x=>x.classList.remove('ov','bf','mv'));
+  if(ok&&g.d&&cur==='plan-sort'){pk=null;setTimeout(()=>put(g.p,g.d,g.b),30)}}
+// a flick at the end must not become a scroll, which would swallow the next tap
+document.addEventListener('touchmove',e=>{if(dg&&(dg.g||dg.it)&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{if(dg&&e.pointerId===dg.id)dragEnd(1)});document.addEventListener('pointercancel',()=>dragEnd(0));
+const redo=sel=>{const y=scrollY;cur==='plan-edit'?editPlan():cur==='plan-sort'?sortPlan():myPlan();scrollTo(0,y);if(sel)main.querySelector(sel)?.focus({preventScroll:true})};
+const mTopic=(id,d,a,g,n)=>({id,d:d||[...WO],q:1,g:g||'',a:a||0,n:n||''});
+const unpin=k=>{for(const d in MP.pin){MP.pin[d]=MP.pin[d].filter(x=>x!==k);if(!MP.pin[d].length)delete MP.pin[d]}};
+const has1=id=>MP.T.some(x=>x.id===id),cutT=i=>{MP.T.splice(i,1);MP.T.forEach((x,j)=>{if(x.a&&j>=i){if(j-x.a+1===i)x.a=0;else if(j-x.a+1<i)x.a--}})};
+function planClick(b,d,t){const q=JSON.stringify;
+  if(cur==='plan-sort'&&sortClick(b,d,t))return 1;
+  if(d.pm){pm=d.pm;planView(cur);return 1}
+  if(d.pre!==undefined){if(MP.T.length&&!d.sure){d.sure=1;b.textContent='এখনকার প্ল্যানের জায়গায় বসবে। আবার চাপ দিন';return 1}
+    if(MP.T.length)Object.keys(MP.fx).forEach(thaw);MP.T=PRE[d.pre][4].map(x=>mTopic(...x));MP.nm=PRE[d.pre][0];MP.tg=PRE[d.pre][2];mpSave();myPlan.o=0;pm='my';cur==='plan-edit'?go('plan'):(redo(),scrollTo(0,0));toast('প্ল্যান তৈরি হয়েছে');return 1}
+  if(d.tp){has1(d.tp)?MP.T.map((x,i)=>x.id===d.tp?i:-1).filter(i=>i>=0).reverse().forEach(cutT):MP.T.push(mTopic(d.tp));mpSave();redo(`.chs [data-tp="${d.tp}"]`);return 1}
+  if(d.wd){const [i,w]=d.wd.split(':').map(Number),x=MP.T[i];if(x.d.includes(w)&&x.d.length===1){toast('অন্তত একটা দিন রাখুন');return 1}x.d=x.d.includes(w)?x.d.filter(z=>z!==w):[...x.d,w];mpSave();redo(`[data-wd="${d.wd}"]`);return 1}
+  if(d.qn){const [i,n]=d.qn.split(':').map(Number);MP.T[i].q=n;delete MP.T[i].dq;mpSave();redo(`[data-qn="${d.qn}"]`);return 1}
+  if(d.rt){cutT(+d.rt);mpSave();redo();return 1}
+  if(d.mu){const i=+d.mu;MP.T.splice(i-1,0,MP.T.splice(i,1)[0]);const R=MP.T.map(x=>x);R.forEach((x,j)=>{if(!x.a)return;const o=j===i-1?i:j===i?i-1:j,w=o-x.a,m=w===i?i-1:w===i-1?i:w;x.a=m<j&&m>=0?j-m:0});mpSave();redo();return 1}
+  if(d.mx!==undefined){undo=[];if(!d.sure){d.sure=1;b.textContent='টিকসহ সব মুছবে। আবার চাপ দিন';return 1}ls.s('mp',null);myPlan.o=0;go('plan');return 1}
+  if(d.mm){mmore=mmore===d.mm?'':d.mm;redo(`[data-mm=${q(d.mm)}]`);return 1}
+  if(d.ma){madd=madd===d.ma?'':d.ma;redo(`[data-ma="${d.ma}"]`);return 1}
+  if(d.sk){const k=d.sk;unpin(k);if(k[0]!=='*')MP.skip[k]=1;mmore='';mpSave();redo();toast('বাদ গেছে');return 1}
+  if(d.of){if(MP.fx[d.of])thaw(d.of);MP.off[d.of]?delete MP.off[d.of]:MP.off[d.of]=1;mpSave();redo(`[data-of="${d.of}"]`);return 1}
+  if(d.ad){const t=$('at').value.trim(),k=$('au').value;if(!t&&!k){toast('একটা বিষয় বেছে নিন, বা নিজের কথা লিখুন');return 1}
+    put(t?{tx:t}:{k},d.ad);madd='';redo(`[data-ma="${d.ad}"]`);toast('যোগ হয়েছে');return 1}
+  if(d.uc){uText(unit(d.uc)).then(t=>copy(t,'কপি হয়েছে, WhatsApp-এ পেস্ট করুন'),()=>toast('লেখা আসেনি, আবার চেষ্টা করুন'));return 1}
+  if(d.dc){const D=sc.days.find(x=>x.date===d.dc);Promise.all(D.it.filter(u=>!u.quiz).map(uText)).then(t=>copy(t.join('\n\n--------------------\n\n'),'কপি হয়েছে, WhatsApp-এ পেস্ট করুন'),()=>toast('লেখা আসেনি, আবার চেষ্টা করুন'));return 1}
+  if(b.id==='mpc'){copy('📅 *আমাদের প্ল্যান*\n\n'+sc.days.slice(0,Math.max(14,mdays)).map(x=>`*${dl(x.date).replace(/^(আজ|কাল), /,'')}*\n`+(x.off?'ছুটি':x.it.map(u=>`• ${u.id&&!u.quiz?qn(u.id)+': ':''}${u.t}${MP.nt[u.key]?` (${MP.nt[u.key]})`:''}`).join('\n')||'কিছু নেই')).join('\n\n')+SIG,'প্ল্যান কপি হয়েছে');return 1}
+  if(b.id==='mmr'){mdays+=14;redo();return 1}
+  if(b.id==='msk'){MP.skip={};mpSave();redo();return 1}}
+function planTick(key,on){if(on)MP.done[key]=today;else delete MP.done[key];mpSave()}
+function planChange(t){const d=t.dataset;
+  if(d.mk){const u=unit(d.mk),on=t.checked;planTick(d.mk,on);if(u.go&&!u.quiz){if(u.e){if(u.id==='sirah')ls.s('sent:'+u.key,on?'1':null)}else ls.s(tk(u.ks[0]),on?today:null)}
+    redo(`[data-mk=${JSON.stringify(d.mk)}]`);const D=sc&&sc.days.find(x=>x.date===today);if(on)toast(D&&D.it.every(u=>MP.done[u.key])?'আজকের সব শেষ, আলহামদুলিল্লাহ':'মাশাআল্লাহ');return 1}
+  if(d.nt){const v=t.value.trim();v?MP.nt[d.nt]=v:delete MP.nt[d.nt];mpSave();redo();return 1}
+  if(d.mv){if(t.value>=today){const D=sc.days.find(x=>x.it.some(u=>u.key===d.mv));mmore='';while(sc.days[sc.days.length-1].date<t.value&&sc.days.length<1500)sc=sched(sc.days.length+60);put({k:d.mv,from:D&&D.date},t.value)}return 1}
+  if(d.pt!==undefined){MP.T[d.pt].g=t.value;MP.T[d.pt].n='';mpSave();redo(`[data-pt="${d.pt}"]`);return 1}
+  if(d.af){MP.T[d.af].a=t.checked?1:0;mpSave();redo(`[data-af="${d.af}"]`);return 1}
+  if(t.id==='mst'){if(t.value){MP.st=t.value;mpSave();redo('#mst')}return 1}
+  if(t.id==='mqz'){MP.qz=+t.value;mpSave();redo('#mqz');return 1}
+  if(t.id==='as'){$('au').innerHTML=t.value?units(t.value).map((u,i)=>`<option value="${u.key}">${bn(i+1)}. ${esc(u.t)}</option>`).join(''):'<option value="">আগে বিষয় বেছে নিন</option>';return 1}
+  if(t.id==='au'||t.id==='at')return 1}
+// a tick given on the section's own page counts in the plan too
+function planSync(k,on){mpRead();const id=cur.split('-')[0],u=units(id).find(u=>u.ks[0]!==undefined&&tk(u.ks[0])===k);if(u&&(MP.T.some(x=>x.id===id)||Object.values(MP.pin).flat().includes(u.key)))planTick(u.key,on)}
+// a tab left open overnight must not keep yesterday as today
+document.addEventListener('visibilitychange',()=>{const d=new Date();if(!document.hidden&&d.toDateString()!==d0.toDateString())location.reload()});
 const norm=s=>s.toLowerCase().normalize('NFC').replace(/[‘’'"“”`.,:;!?()\-–—]/g,'').replace(/য়/g,'য়').replace(/ড়/g,'ড়').replace(/ঢ়/g,'ঢ়').replace(/\s+/g,' ').trim();
 let IX,deep=0;async function deepen(){if(deep)return;deep=1;try{const C=await Promise.all(CATS.map(c=>json(`t/cap-${c.id}.json`)));IX=null;index(C);const v=$('q').value.trim();if(!cur&&v)search(v)}catch(e){deep=0}}
 function index(C){IX=IX||[...eps.map(e=>({e,x:norm(e.t+' '+e.g+' '+ST[e.s].n)})),...CARDS.map((c,k)=>({k,x:norm(c[0]+' '+(CATS[c[2]].gs[c[4]]||'')+' '+CATS[c[2]].n),y:C?norm(C[c[2]][c[3]]||''):''}))]}
@@ -2130,11 +2337,11 @@ function search(q){const w=norm(q).split(' ').filter(Boolean);index();
 
 // ---- routing on the hash, so the phone's back button works
 let cur=null,depth=0,nd=0;const pos={};
-function title(h){const [a,b]=h.split('-');if(a==='plan')return 'দিন ধরে কার্যক্রম';if(a==='quiz')return b?'কুইজ: '+qn(b):'কুইজ';if(ST[a])return b?`${{porbo:'পর্ব',kobul:'গল্প',sirah:'গল্প'}[a]||'তালিম'} ${bn(b)}/${bn(total(a))}`:ST[a].n;const c=cat(a);return !b?CATS[c].n:b==='ek'?'এক নজরে: '+CATS[c].n:b==='f'?'শব্দ ঝালাই':b[0]==='a'?`রাত ${bn(b.slice(1))}: সব আয়াত`:`${bn(b)}/${bn(steps(c).length)}: ${CATS[c].n}`}
+function title(h){const [a,b]=h.split('-');if(a==='plan')return b==='sort'?'ধরে সাজাই':b?'বিষয় ও বার':'দিন ধরে কার্যক্রম';if(a==='quiz')return b?'কুইজ: '+qn(b):'কুইজ';if(ST[a])return b?`${{porbo:'পর্ব',kobul:'গল্প',sirah:'গল্প'}[a]||'তালিম'} ${bn(b)}/${bn(total(a))}`:ST[a].n;const c=cat(a);return !b?CATS[c].n:b==='ek'?'এক নজরে: '+CATS[c].n:b==='f'?'শব্দ ঝালাই':b[0]==='a'?`রাত ${bn(b.slice(1))}: সব আয়াত`:`${bn(b)}/${bn(steps(c).length)}: ${CATS[c].n}`}
 function route(){depth=history.state&&history.state.d!==undefined?history.state.d:nd;try{history.replaceState({d:depth},'')}catch(e){}let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
   if(h==='card'){if(vl.length){show();return}h=''}
   hide();const [a,b]=h.split('-');
-  const ok=a==='plan'||a==='quiz'&&(!b||QZ.includes(b))||cat(a)>=0&&(!b||isP(cat(a))&&(b==='ek'||b==='f'&&CATS[cat(a)].f||(CATS[cat(a)].q||CATS[cat(a)].sz)&&/^a\d+$/.test(b)&&+b.slice(1)>0&&+b.slice(1)<=steps(cat(a)).length||/^\d+$/.test(b)&&+b>0&&+b<=steps(cat(a)).length))||ST[a]&&(!b||eps.some(e=>e.s===a&&e.n===+b));if(!ok)h='';
+  const ok=a==='plan'&&(!b||b==='edit'||b==='sort')||a==='quiz'&&(!b||QZ.includes(b))||cat(a)>=0&&(!b||isP(cat(a))&&(b==='ek'||b==='f'&&CATS[cat(a)].f||(CATS[cat(a)].q||CATS[cat(a)].sz)&&/^a\d+$/.test(b)&&+b.slice(1)>0&&+b.slice(1)<=steps(cat(a)).length||/^\d+$/.test(b)&&+b>0&&+b<=steps(cat(a)).length))||ST[a]&&(!b||eps.some(e=>e.s===a&&e.n===+b));if(!ok)h='';
   if(h===cur)return;cur=h;
   $('head').hidden=!!h;$('bar').hidden=!h;if(h)$('bt').textContent=title(h);
   if(!h){$('q').value.trim()?search($('q').value):home()}else if(a==='plan')planView(h);else if(a==='quiz')quizView(b,h);else if(ST[a])b?story(a,+b,h):storyList(a);else if(b)b==='ek'?glance(cat(a),h):b==='f'?flash(cat(a),h):b[0]==='a'?ayatView(cat(a),+b.slice(1),h):stepView(cat(a),+b,h);else category(cat(a));
@@ -2175,15 +2382,16 @@ addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')shut();if
 
 // ---- clicks
 $('up').onclick=()=>{const [a,b]=cur.split('-');back(b?a:'')};
-let qt;$('q').oninput=()=>{const v=$('q').value.trim();$('qx').hidden=!v;clearTimeout(qt);qt=setTimeout(()=>{if(!cur)v?search(v):home()},120)};
+let qt;$('q').oninput=()=>{const v=$('q').value.trim();$('qx').hidden=!v;$('head').classList.toggle('find',!!v);clearTimeout(qt);qt=setTimeout(()=>{if(!cur)v?search(v):home()},120)};
 $('q').onfocus=deepen;
-$('qx').onclick=()=>{$('q').value='';$('qx').hidden=true;home();$('q').focus()};
+$('qx').onclick=()=>{$('q').value='';$('head').classList.remove('find');$('qx').hidden=true;home();$('q').focus()};
 let fs=+(ls.g('fs')||18);const setFs=()=>document.documentElement.style.setProperty('--fs',fs+'px');setFs();
 main.addEventListener('toggle',e=>{const d=e.target,o=d.dataset&&(d.dataset.grp||d.dataset.o);if(!o)return;if(d.open){open.add(o);fill(d)}else open.delete(o)},true);
-main.addEventListener('change',e=>{const d=e.target.dataset,k=d.k;if(!k)return;const on=e.target.checked;ls.s(k,on?(d.day!==undefined?today:'1'):null);
+main.addEventListener('change',e=>{if(cur.startsWith('plan')&&planChange(e.target))return;const d=e.target.dataset,k=d.k;if(!k)return;const on=e.target.checked;ls.s(k,on?(d.day!==undefined?today:'1'):null);if(d.day!==undefined)planSync(k,on);
   if(on&&d.day!==undefined){const c=cat(cur.split('-')[0]),p=prog(c);toast(p.left?`মাশাআল্লাহ, ${bn(p.S.length)}টার মধ্যে ${bn(p.n)}টা হলো`:'সবগুলো শেষ, আলহামদুলিল্লাহ')}});
+$('cta').onclick=e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='plan')pm='my';go(b.dataset.go)}};
 main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.og)d.og.split(',').forEach(x=>open.add(x));if(d.go)go(d.go);else if(d.op)pick(b);else if(d.qc){const [m,i]=d.qc.split(':'),id=cur.split('-')[1];copy(qText[m](id,quiz[id],+i),/a/i.test(m)?'উত্তর কপি হয়েছে, WhatsApp-এ পেস্ট করুন':'প্রশ্ন কপি হয়েছে, WhatsApp-এ পেস্ট করুন')}else if(d.ep)go(d.ep,1);else if(d.v)view(+d.v,d.l,b);
+  if(cur.startsWith('plan')&&planClick(b,d,e.target))return;if(d.og)d.og.split(',').forEach(x=>open.add(x));if(d.go)go(d.go);else if(d.op)pick(b);else if(d.qc){const [m,i]=d.qc.split(':'),id=cur.split('-')[1];copy(qText[m](id,quiz[id],+i),/a/i.test(m)?'উত্তর কপি হয়েছে, WhatsApp-এ পেস্ট করুন':'প্রশ্ন কপি হয়েছে, WhatsApp-এ পেস্ট করুন')}else if(d.ep)go(d.ep,1);else if(d.v)view(+d.v,d.l,b);
   else if(d.zip){const c=CATS[cat(d.zip.split('-')[0])],g=d.zip.split('-')[1];zip(b,g?c.z.replace(/(-[\d-]+)?\.zip$/,'')+'-Bhag-'+g+'.zip':c.z,lists[d.zip].map(k=>[CARDS[k][1],k]))}
   else if(d.w){wk=+d.w;const y=scrollY;week();scrollTo(0,y)}
   else if(d.pd){const ks=lists[d.pd];ks.length>1?zip(b,CARDS[ks[0]][1].replace(/-?\d*\.jpg$/,'')+'.zip',ks.map(k=>[CARDS[k][1],k])):one(ks[0],b)}

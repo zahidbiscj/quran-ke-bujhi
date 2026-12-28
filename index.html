@@ -1923,7 +1923,7 @@ const ST={"porbo": {"n": "সীরাতুন নবী ﷺ: গল্পে �
 // packs up to BP and strips up to BS live in b/ and c/, later ones in k/ and s/
 // CARDS row: [title, file, category, index in category, group, [pack, offset, length], [strip, position, strip size]]
 // raise V whenever a published image or text file changes, so browsers drop the old copy
-const V='?v=14';
+const V='?v=15';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),pad=(n,l)=>String(n).padStart(l,'0');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -2038,7 +2038,7 @@ function pathTop(c){const id=CATS[c].id,p=prog(c),N=p.S.length;let e='';
   return (p.left?nextRow(id,p):`<div class="pg"><b>সবগুলো শেষ, আলহামদুলিল্লাহ।</b>এবার কুইজ দিয়ে দেখুন কতটা মনে আছে।</div>`)+
   `<div class="pg"><b>${p.n?`${bn(N)}টার মধ্যে ${bn(p.n)}টা হয়েছে`:`মোট ${bn(N)}টা। রোজ অল্প করে পড়ুন।`}</b><div class="pb"><i style="width:${p.n/N*100}%"></i></div>${p.left?`<div class="gl"><span>রোজ</span>${[1,2,3,5].map(x=>`<button data-goal="${x}" aria-pressed="${x===p.g}">${bn(x)}টা</button>`).join('')}<small>${e}</small></div>`:''}</div>`}
 const capHtml=t=>t.split('\n\n').slice(1,-1).map(p=>{const h=esc(p).replace(/\*([^*\n]+)\*/g,'<strong>$1</strong>');
-  return /^[\u0600-\u06ff]/.test(p)?`<p class="ar" dir="rtl" lang="ar">${h}</p>`:/^\*[^*\n]+\*$/.test(p)?`<h3>${esc(p.slice(1,-1))}</h3>`:/^(⏸️|💬)/.test(p)?`<p class="ps">${h}</p>`:p.startsWith('📚')?`<blockquote>${h.split('\n').map(x=>`<p>${x}</p>`).join('')}</blockquote>`:`<p>${h.replace(/\n/g,'<br>')}</p>`}).join('');
+  return /^[\u0600-\u06ff]/.test(p)?`<p class="ar" dir="rtl" lang="ar">${h}</p>`:/^\*[^*\n]+\*$/.test(p)?`<h3>${esc(p.slice(1,-1))}</h3>`:/^(⏸️|💬|🔎)/u.test(p)?`<p class="ps">${h}</p>`:p.startsWith('📚')?`<blockquote>${h.split('\n').map(x=>`<p>${x}</p>`).join('')}</blockquote>`:`<p>${h.replace(/\n/g,'<br>')}</p>`}).join('');
 let pcap=[];
 async function stepView(c,n,h){const id=CATS[c].id,S=steps(c),k=S[n-1],X=[...Array(nq(c,n-1)-1).keys()].map(i=>k+i+1);main.innerHTML='<p class="wait">খুলছে…</p>';let t,xt;
   try{t=await caption(k);xt=await Promise.all(X.map(caption))}catch(e){if(cur===h)main.innerHTML=fail;return}

@@ -2089,7 +2089,7 @@ const ST={"talim": {"n": "শেষ ১০ সূরা: গল্পে গল�
 // packs up to BP and strips up to BS live in b/ and c/, later ones in k/ and s/
 // CARDS row: [title, file, category, index in category, group, [pack, offset, length], [strip, position, strip size]]
 // raise V when a published text file changes and VI when a published picture changes, so phones drop the old copy (sw.js keeps the rest)
-const V='?v=24',VI='?i=18';
+const V='?v=25',VI='?i=18';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),pad=(n,l)=>String(n).padStart(l,'0');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};

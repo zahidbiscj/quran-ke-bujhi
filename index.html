@@ -31,12 +31,7 @@ header{position:relative}header .in{position:relative;padding-top:12px;padding-b
 #hd{font-size:14px;color:var(--mut)}
 h1{margin:0;font-size:clamp(26px,7vw,38px);line-height:1.2;text-wrap:balance}
 header p{margin:0;color:var(--mut);font-size:14.5px}
-.q{position:relative;margin-top:9px}.q svg{position:absolute;left:14px;top:12px;width:22px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;pointer-events:none}
-.q input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:8px 48px 8px 45px;font-size:16px}
 .cta{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin-top:8px}.cta button{border:1.5px solid var(--fill);border-radius:14px;min-height:52px;padding:6px 13px;text-align:left;font-weight:700;line-height:1.3;background:var(--fill);color:#fff}.cta small{display:block;font-weight:500;font-size:13.5px;color:#f6e7c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cta button+button{background:var(--card);color:var(--ink);border-color:var(--line)}.cta button+button small{color:var(--mut)}
-header.find .cta,header.find p{display:none}
-.q input::placeholder{color:var(--mut)}
-.q button{position:absolute;right:3px;top:1px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mut)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;align-items:center;gap:10px;min-height:56px}
 .bar button{border:0;background:none;color:var(--acc);font-weight:700;min-height:48px;padding:0 10px 0 0;flex:none}
@@ -44,20 +39,21 @@ header.find .cta,header.find p{display:none}
 main{padding-bottom:60px}
 h2{font-size:21px;margin:26px 0 10px;line-height:1.3}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.tile:not(.big){max-height:220px}}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.tile:not(.big){max-height:220px}}
 .gc{max-width:300px;margin:14px auto}.gc .acts{justify-content:center;margin-top:12px}#body .ar,.av .ar,.fc .w,.fc .e{font-family:'Scheherazade New','Hind Siliguri',serif}#body .ar{font-size:1.5em;line-height:2;text-align:center}
 .st{margin-top:30px;border-top:1px solid var(--line);scroll-margin-top:8px}.st h2{display:flex;gap:10px;align-items:center;margin:18px 0 4px}.st h2 i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--fill);color:#fff;font-style:normal;display:grid;place-items:center}.st .lead{margin:0 0 12px}.st .hk{margin:8px 0 14px;font-size:19px;font-weight:700;line-height:1.4;color:var(--acc);text-wrap:balance}.st .tile.big{margin-bottom:12px}
 .qk i{flex:none;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--acc) 13%,var(--bg));display:grid;place-items:center}.qk svg{width:21px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:14px}.qk button{border:0;background:none;padding:2px 0;min-height:60px;display:grid;justify-items:center;gap:2px;font-weight:600;font-size:13.5px;line-height:1.25;position:relative}.qk b{position:absolute;top:-3px;right:calc(50% - 25px);min-width:19px;height:19px;border-radius:10px;background:#2f8f5b;color:#fff;font-size:12.5px;line-height:19px;padding:0 4px}
 .rd{display:flex;flex-direction:column}.rd>*{min-width:0}.rd .gc{order:2;width:100%}.am{display:flex;gap:4px;align-items:center;flex:none}.am i{width:9px;height:9px;border-radius:50%;background:var(--line)}.am i.y{background:#2f8f5b}.own{display:flex;gap:8px;margin-top:10px}.own input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px}
-@media(min-width:700px){.cta,.q{max-width:640px}.qk{max-width:640px}header .in{padding-top:20px}h1{font-size:38px}.ld{width:170px}}
+@media(min-width:700px){.cta{max-width:640px}.qk{max-width:640px}header .in{padding-top:20px}h1{font-size:38px}.ld{width:170px}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.st .duo .tile.big{margin:0}@media(max-width:699px){.duo .tile.big{aspect-ratio:1/1.05}.duo .tile.big span{font-size:18px;padding:40px 12px 11px}}
 .tiles.two{grid-template-columns:1fr 1fr}
 @media(max-width:480px){.tiles .tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:8/3}}
 .tile{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#4a3517;color:#fff;text-align:left;display:block;width:100%}
 .tile.big{aspect-ratio:2/1;max-height:360px}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile span{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(20,12,2,.86) 55%);font-weight:700;line-height:1.25;font-size:17px}
-.tile.big span{font-size:22px;padding:56px 16px 14px}
+.tile.big img{object-position:50% 0}.tiles+.row,.duo+.row{margin-top:12px}.tile.big span{font-size:22px;padding:56px 16px 14px}
 .tile small{display:block;font-weight:500;font-size:14px;color:#f6e7c9;margin-top:2px}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 4px;min-height:52px}
 .row:first-child{border-top:0}
@@ -80,7 +76,7 @@ article .cp p{margin:.8em 0}article .cp blockquote p+p{margin-top:.6em}article .
 .fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 18px;margin:16px auto;max-width:520px;text-align:center}.fc .w{font-size:64px;line-height:1.7;margin:0;font-weight:700}.fc .m{font-size:26px;font-weight:700;margin:4px 0}.fc p{margin:6px 0}.fc .e{font-size:26px;line-height:2}.fc .acts{justify-content:center;margin-top:16px}.fc .btn{min-width:130px}
 </style>
 <header id="head"><svg class="ld" viewBox="0 0 150 92" aria-hidden="true"><path d="M2 88h146M44 88V52h50v36M46 52c0-16 12-20 23-31 11 11 23 15 23 31M69 21v-8M63 88V72a6 7 0 0 1 12 0v16M108 88V32h12v56M106 32h16M109 32l5-16 5 16M22 88V46h9v42M20 46h13M23 46l3.500-12 3.500 12M138 10a8 8 0 1 0 5 11 7 7 0 0 1-5-11z"/></svg><div class="in"><small id="hd"></small><h1>ধাপে ধাপে ইসলাম</h1><p>প্রথম প্রশ্ন থেকে আখিরাতের প্রস্তুতি</p>
-<div class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="খুঁজুন: সবর, আয়াতুল কুরসি, বদর…" aria-label="কার্ড ও গল্প খুঁজুন"><button id="qx" aria-label="খোঁজা মুছুন" hidden>×</button></div><div class="cta" id="cta"></div></div></header>
+<div class="cta" id="cta"></div></div></header>
 <nav class="bar" id="bar" hidden><div class="in"><button id="up">← ফিরে যান</button><b id="bt"></b></div></nav>
 <main class="in" id="main"></main>
 <style>
@@ -2090,7 +2086,7 @@ const d0=new Date(),today=d0.getFullYear()+'-'+pad(d0.getMonth()+1,2)+'-'+pad(d0
 const cat=id=>CATS.findIndex(c=>c.id===id),of=c=>CARDS.map((_,k)=>k).filter(k=>CARDS[k][2]===c);
 const tile=(id,t,s,big)=>`<button class="tile${big?' big':''}" data-go="${id}"><img src="h/${id}.webp${VI}" alt="" decoding="async" loading="lazy"><span>${t}<small>${s}</small></span></button>`;
 const ct=id=>{const c=cat(id);return tile(id,esc(CATS[c].n),bn(of(c).length)+'টা কার্ড')};
-const akida=()=>tile('akida','আকীদা ও তাওহীদ: আমাদের সমাজে',bn(of(cat('akida')).length)+'টা কার্ড: আল্লাহ কে, কেন ইসলাম, শিরক, জ্যোতিষী, তাবিজ, মাজার',1);
+const akida=big=>tile('akida','আকীদা ও তাওহীদ: আমাদের সমাজে',bn(of(cat('akida')).length)+'টা কার্ড: আল্লাহ কে, কেন ইসলাম, শিরক, জ্যোতিষী, তাবিজ, মাজার',big);
 const pt=(id,sub,big)=>{const c=cat(id);return tile(id,esc(CATS[c].n),bn(steps(c).length)+sub,big)};
 const shoma=()=>tile('shomadhan','কুরআনে কোনটার সমাধান নেই?','৩০টা কার্ড, শেষে ভাবার প্রশ্ন',1);
 const eps=[];for(const s in ST){let n=0;ST[s].s.forEach((x,i)=>x[1].forEach((t,j)=>eps.push({s,n:++n,i:i+1,j,t,g:x[0]})))}
@@ -2098,18 +2094,18 @@ const PIC={kobul:1,sirah:1};const total=s=>eps.filter(e=>e.s===s).length;
 const going=()=>CATS.map((m,c)=>isP(c)?[m,prog(c)]:0).filter(x=>x&&x[1].n&&x[1].left).map(([m,p])=>`<button class="row" data-go="${m.id}-${p.next}"><span><small>${esc(m.n)}: ${bn(p.S.length)}টার মধ্যে ${bn(p.n)}টা হয়েছে</small>${bn(p.next)}. ${esc(CARDS[p.S[p.next-1]][0])}</span><i>›</i></button>`).join('');
 // the home page is one path, in the order a newly guided person needs it: [title, why now, big tiles, small tiles, rows [text, note, route, groups to open]]
 const PATH=[
-['প্রশ্ন থেকে বিশ্বাস','মন আগে পরিষ্কার হোক, বাকিটা এর ওপর দাঁড়াবে।',['jani','poth','akida'],['shikhi','shomadhan']],
+['প্রশ্ন থেকে বিশ্বাস','মন আগে পরিষ্কার হোক, বাকিটা এর ওপর দাঁড়াবে।',['jani'],['poth','akida','shikhi','shomadhan']],
 ['আল্লাহ, রাসূল ﷺ আর কুরআনকে চিনি','যাঁকে চিনি, তাঁকে ভালোবাসা যায়। বিশ্বাস এখান থেকেই মজবুত হয়।',['nam','sirah'],['porbo','sirat','golpo']],
-['ফিরে আসি','অতীত যেমনই হোক, দরজা খোলা। আগে মাফ চাই, তারপর চাইতে শিখি।',[],['tawba','kobul']],
+['ফিরে আসি','অতীত যেমনই হোক, দরজা খোলা। আগে মাফ চাই, তারপর চাইতে শিখি।',['tawba','kobul'],[]],
 ['পবিত্রতা ও নামাজ','বিশ্বাসের পরেই নামাজ। ওযু থেকে সালাম, এক এক ধাপ করে।',[],['pobitro','oju','salat','namaz','surah','talim']],
-['রোজকার আমল','অল্প করি, কিন্তু রোজ করি। যা মুখস্থ হলো, নামাজে পড়ি।',[],['dua','lokkho','mulk','baqarah'],[['অল্প আমল, রোজ: একটা বেছে টিক দিই','এক থেকে পাঁচ মিনিটের ১১টা আমল, দলিলসহ','amol','']]],
+['রোজকার আমল','অল্প করি, কিন্তু রোজ করি। যা মুখস্থ হলো, নামাজে পড়ি।',['lokkho'],['dua','mulk','baqarah'],[['অল্প আমল, রোজ: একটা বেছে টিক দিই','এক থেকে পাঁচ মিনিটের ১১টা আমল, দলিলসহ','amol','']]],
 ['ঘর, আয় ও সম্পর্ক','নামাজের বাইরের সময়টাও ইবাদত। বাচ্চাকে কী শেখাই, কী খাই, কীভাবে আয় করি, কার সাথে কেমন আচরণ।',['nasihat','bacca'],['halal','adab','poribar','jibon','ayat']],
-['আমাদের সমাজে যা চলে','চারপাশের কোনটা দীন আর কোনটা শুধু রেওয়াজ, দলিল দিয়ে আলাদা করি।',[],['bidat','ashor'],[['জ্যোতিষী, তাবিজ, মাজার, কুসংস্কার','আকীদা অংশের সমাজের ভাগগুলো খুলে যাবে','akida','18:2,18:3,18:4,18:5,18:6']]],
-['জুমা, যাকাত ও হজ','বড় ইবাদতগুলো, যার যখন দরকার।',[],['juma','zakat','hajj']],
-['আখিরাতের প্রস্তুতি','শেষটা মনে থাকলে আজকের দিনটা বদলে যায়।',[],['kiyamot','janaza']],
+['আমাদের সমাজে যা চলে','চারপাশের কোনটা দীন আর কোনটা শুধু রেওয়াজ, দলিল দিয়ে আলাদা করি।',['bidat','ashor'],[],[['জ্যোতিষী, তাবিজ, মাজার, কুসংস্কার','আকীদা অংশের সমাজের ভাগগুলো খুলে যাবে','akida','18:2,18:3,18:4,18:5,18:6']]],
+['জুমা, যাকাত ও হজ','বড় ইবাদতগুলো, যার যখন দরকার।',['juma'],['zakat','hajj']],
+['আখিরাতের প্রস্তুতি','শেষটা মনে থাকলে আজকের দিনটা বদলে যায়।',['kiyamot','janaza'],[]],
 ['কুরআন বুঝে শোনা ও রমজান','শব্দ চিনে তিলাওয়াত বুঝি। তারপর রোজা, আর তারাবিতে দাঁড়িয়ে টের পাই কী পড়া হচ্ছে।',['arbi'],['rahman','roza','haram','tarabi']]];
 const OWN={sirah:['সীরাত: রোজ একটা গল্প','১০৫টা গল্প, ছবি আর কপি বাটনসহ'],porbo:['সীরাতুন নবী ﷺ: গল্পে গল্পে','৫৪ পর্ব, রাতে একটা করে'],kobul:['দু‘আ কবুলের গল্প','১৩টা গল্প, ছবি আর লেখা'],talim:['শেষ ১০ সূরা: পারিবারিক তালিম','আয়াত ধরে গল্প'],mulk:['সূরা মুলক','৩০ দিনে ৩০ আয়াত, শব্দ ধরে ধরে'],baqarah:['সূরা বাকারার শেষ ২ আয়াত','১১টা ছোট ধাপে মুখস্থ']};
-const any=(id,big)=>id==='akida'?akida():OWN[id]?tile(id,...OWN[id],big):id==='haram'?pt(id,'টা রাত: কী শুনলে কোন আয়াত',big):id==='tarabi'?pt(id,'টা রাত: আয়াত, গল্প, ঘরের কথা',big):id==='jani'?pt(id,'টা প্রশ্ন: মুখের উত্তরটা জীবনে নামাই, আয়াত খুঁজে',big):id==='poth'?pt(id,'টা ধাপ: কোথা থেকে শুরু, কী প্রমাণ, সন্দেহ এলে কী করব',big):id==='nasihat'?tile(id,esc(CATS[cat(id)].n),'২৮টা পড়ে শোনানোর নোট, আর ১১টা ছোট আমল',big):id==='bacca'?pt(id,'টা গল্প ও ধাপ: কীভাবে গল্প শোনাব, আগে কী শেখাব',big):big?pt(id,'টা ধাপ, রোজ একটা করে',big):ct(id);
+const any=(id,big)=>id==='akida'?(big?akida(1):ct(id)):OWN[id]?tile(id,...OWN[id],big):id==='haram'?pt(id,'টা রাত: কী শুনলে কোন আয়াত',big):id==='tarabi'?pt(id,'টা রাত: আয়াত, গল্প, ঘরের কথা',big):id==='jani'?pt(id,'টা প্রশ্ন: মুখের উত্তরটা জীবনে নামাই, আয়াত খুঁজে',big):id==='poth'?pt(id,'টা ধাপ: কোথা থেকে শুরু',big):id==='nasihat'?tile(id,esc(CATS[cat(id)].n),'২৮টা পড়ে শোনানোর নোট, আর ১১টা ছোট আমল',big):id==='bacca'?pt(id,'টা গল্প ও ধাপ: কীভাবে গল্প শোনাব, আগে কী শেখাব',big):big?pt(id,'টা ধাপ, রোজ একটা করে',big):ct(id);
 // one question per section, to make the reader want the answer
 const HOOK=['রিজিক কে দেন? সবাই বলি, আল্লাহ। মানি কি?','যাঁকে রোজ ডাকি, তাঁকে কতটা চিনি?','অনেক ভুল হয়ে গেছে, ফেরার পথ আছে?','আমার ওযু আর নামাজ কি ঠিক হচ্ছে?','রোজ পাঁচ মিনিটে কী করতে পারি?','ঘরে শান্তি আসবে কীভাবে?','সবাই যা করে, তার সবই কি ঠিক?','যাকাত কি আমার ওপরও ফরজ?','কবরে আমাকে কী প্রশ্ন করা হবে?','নামাজে যা শুনি, তার মানে কী?'];
 const QK=[['bacca','বাচ্চা','M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.800-5.200 2.800 1-5.800L3.500 9.700l5.900-.9z'],['nasihat','ঘরের তালিম','M3.500 11.500 12 4.500l8.500 7M6 10v9.500h12V10M9.500 14.500h5M9.500 17h3'],['dua','দু‘আ','M4 5.500h16v11H12l-4.500 4v-4H4zM8 9.500h8M8 12.500h5'],['amol','অল্প আমল','M12 20.500V11M12 13c0-3.500-2.500-5.500-6.500-5.500 0 3.500 2.500 5.500 6.500 5.500zM12 11c0-3.500 2.500-6 6.500-6 0 3.500-2.500 6-6.500 6z']];
@@ -2122,7 +2118,7 @@ function home(){
   main.innerHTML=`<div class="qk">${QK.map(([id,t,d])=>`<button data-go="${id}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i>${t}${id==='amol'?amBadge():''}</button>`).join('')}</div>`+
   gTile()+(on?`<h2>যেগুলো চলছে</h2><div>${on}</div>`:'')+
   PATH.map(([t,w,B,S,L],i)=>{
-    return `<section class="st" id="suh${i}"><h2><i>${bn(i+1)}</i><span>${t}</span></h2><p class="hk">${HOOK[i]}</p>${B.map(x=>any(x,1)).join('')}${S.length?`<div class="tiles${S.length===2?' two':''}">${S.map(x=>any(x)).join('')}</div>`:''}${(L||[]).map(x=>`<button class="row" data-go="${x[2]}" data-og="${x[3]}"><span>${x[0]}<small>${x[1]}</small></span><i>›</i></button>`).join('')}</section>`}).join('')+
+    return `<section class="st" id="suh${i}"><h2><i>${bn(i+1)}</i><span>${t}</span></h2><p class="hk">${HOOK[i]}</p>${B.length>1?`<div class="duo">${B.map(x=>any(x,1)).join('')}</div>`:B.map(x=>any(x,1)).join('')}${S.length?`<div class="tiles${S.length===2?' two':''}">${S.map(x=>any(x)).join('')}</div>`:''}${(L||[]).map(x=>`<button class="row" data-go="${x[2]}" data-og="${x[3]}"><span>${x[0]}<small>${x[1]}</small></span><i>›</i></button>`).join('')}</section>`}).join('')+
   `<h2>যা শিখলাম, মিলিয়ে নিই</h2>${tile('quiz','সব অংশের কুইজ','প্রশ্ন আর উত্তর লেখা হিসেবে কপি করুন',1)}
   <h2>গ্রুপ চালাই</h2><div class="tiles two">${tile('plan','আমার কোর্স','দিন ধরে নিজের মতো সাজাই, রোজ টিক দিই')}${ct('porikkha')}</div><button class="row" data-go="ghor-post"><span>পারিবারিক কোর্স: গ্রুপে পোস্ট<small>৫৬ দিনের মেসেজ, এক চাপে কপি</small></span><i>›</i></button><p class="lead">প্রতিটা হাদিসের পাশে তার মান লেখা আছে: সহীহ, হাসান বা যঈফ। বুখারী ও মুসলিমের সব হাদিস সহীহ। আবু দাউদ, তিরমিযী, নাসাঈ ও ইবনে মাজাহর মান মূলত শাইখ আলবানী (রহ.)-এর যাচাই থেকে নেওয়া। নম্বরগুলো আন্তর্জাতিক নম্বর, বাংলা ছাপায় একটু আগে-পরে হতে পারে।</p>`}
 // ---- quizzes: t/quiz.json holds {section:[[question,[3 options],right index,why,source]]}
@@ -2416,14 +2412,6 @@ function planSync(k,on){kRead();const id=cur.split('-')[0],u=units(id).find(u=>u
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(window.caches)caches.keys().then(L=>L.forEach(x=>{if(x.startsWith('qkb-')&&!['qkb-page','qkb-'+V.slice(1),KEEP].includes(x))caches.delete(x)})).catch(()=>{})});
 document.addEventListener('visibilitychange',()=>{const d=new Date();if(!document.hidden&&d.toDateString()!==d0.toDateString())location.reload()});
-const norm=s=>s.toLowerCase().normalize('NFC').replace(/[‘’'"“”`.,:;!?()\-–—]/g,'').replace(/য়/g,'য়').replace(/ড়/g,'ড়').replace(/ঢ়/g,'ঢ়').replace(/\s+/g,' ').trim();
-let IX,deep=0;async function deepen(){if(deep)return;deep=1;try{const C=await Promise.all(CATS.map(c=>json(`t/cap-${c.id}.json`)));IX=null;index(C);const v=$('q').value.trim();if(!cur&&v)search(v)}catch(e){deep=0}}
-function index(C){IX=IX||[...eps.map(e=>({e,x:norm(e.t+' '+e.g+' '+ST[e.s].n)})),...CARDS.map((c,k)=>({k,x:norm(c[0]+' '+(CATS[c[2]].gs[c[4]]||'')+' '+CATS[c[2]].n),y:C?norm(C[c[2]][c[3]]||''):''}))]}
-function search(q){const w=norm(q).split(' ').filter(Boolean);index();
-  const hit=o=>w.every(t=>o.x.includes(t)),r=[...IX.filter(hit),...IX.filter(o=>o.y&&!hit(o)&&w.every(t=>o.x.includes(t)||o.y.includes(t)))],E=r.filter(o=>o.e),K=r.filter(o=>o.k!==undefined).map(o=>o.k);
-  main.innerHTML=!r.length?'<p class="wait">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে দেখুন।</p>':
-  (E.length?`<h2>গল্প (${bn(E.length)})</h2>${E.slice(0,20).map(({e})=>`<button class="row" data-go="${e.s}-${e.n}"><span>${esc(e.t)}<small>${esc(e.g||ST[e.s].n)}</small></span><i>›</i></button>`).join('')}`:'')+
-  (K.length?`<h2>কার্ড (${bn(K.length)})</h2>${K.length>30?`<p class="lead">প্রথম ৩০টা দেখানো হচ্ছে। আরও শব্দ লিখলে কমে আসবে।</p>`:''}${grid(K.slice(0,30),'find')}`:'')}
 
 // ---- small daily deeds: ls 'am' = {p:[chosen ids], own:[{id,t}], d:{date:[ids done]}}
 const AL=[['kursi','ঘুমের আগে, ১ মিনিট'],['tasbih','ঘুমের আগে, ২ মিনিট'],['duiayat','রাতে, ২ মিনিট'],['tinkul','সকাল-সন্ধ্যা, ২ মিনিট'],['subhan','যেকোনো সময়, ৩ মিনিট'],['istighfar','নামাজের পরে, ২ মিনিট'],['dorud','সকাল ও রাত, ১ মিনিট'],['duha','সকালে, ৫ মিনিট'],['bitr','ইশার পরে, ৪ মিনিট'],['doshayat','রাতে, ৫ মিনিট'],['dan','সকালে, ১ মিনিট']];
@@ -2501,7 +2489,7 @@ function route(){depth=history.state&&history.state.d!==undefined?history.state.
   const ok=a==='ghor'&&(!b||b==='post'||/^[1-9]\d?$/.test(b)&&+b<=GN)||a==='amol'&&!b||a==='plan'&&(!b||b==='post'||/^[1-9]\d{0,3}$/.test(b))||a==='quiz'&&(!b||QZ.includes(b))||cat(a)>=0&&(!b||isP(cat(a))&&(b==='ek'||b==='f'&&CATS[cat(a)].f||(CATS[cat(a)].q||CATS[cat(a)].sz)&&/^a\d+$/.test(b)&&+b.slice(1)>0&&+b.slice(1)<=steps(cat(a)).length||/^\d+$/.test(b)&&+b>0&&+b<=steps(cat(a)).length))||ST[a]&&(!b||eps.some(e=>e.s===a&&e.n===+b));if(!ok)h='';
   if(h===cur){const t=main.querySelector('.today[data-v]');if(t&&cat(h)>=0){t.outerHTML=viewTop(cat(h));const v=main.querySelector('.today').dataset.v;main.querySelectorAll('.grid .c').forEach(x=>x.classList.toggle('nx',x.dataset.v===v))}return}cur=h;
   $('head').hidden=!!h;$('bar').hidden=!h;if(h)$('bt').textContent=title(h);
-  if(!h){$('q').value.trim()?search($('q').value):home()}else if(a==='amol')amol();else if(a==='ghor')b==='post'?gPost():b?gDay(+b,h):gHome();else if(a==='plan')planView(h);else if(a==='quiz')quizView(b,h);else if(ST[a])b?story(a,+b,h):storyList(a);else if(b)b==='ek'?glance(cat(a),h):b==='f'?flash(cat(a),h):b[0]==='a'?ayatView(cat(a),+b.slice(1),h):stepView(cat(a),+b,h);else category(cat(a));
+  if(!h)home();else if(a==='amol')amol();else if(a==='ghor')b==='post'?gPost():b?gDay(+b,h):gHome();else if(a==='plan')planView(h);else if(a==='quiz')quizView(b,h);else if(ST[a])b?story(a,+b,h):storyList(a);else if(b)b==='ek'?glance(cat(a),h):b==='f'?flash(cat(a),h):b[0]==='a'?ayatView(cat(a),+b.slice(1),h):stepView(cat(a),+b,h);else category(cat(a));
   scrollTo(0,b?0:pos[h]||0)}
 function go(h,rep){pos[cur]=scrollY;nd=rep?depth:depth+1;if(rep)location.replace('#'+h);else location.hash=h}
 function back(to){nd=0;if(depth>0){const x=location.hash;history.back();setTimeout(()=>{if(location.hash===x)location.replace('#'+to)},350)}else location.replace('#'+to)}
@@ -2539,9 +2527,6 @@ addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')shut();if
 
 // ---- clicks
 $('up').onclick=()=>{const [a,b]=cur.split('-');back(b?a:'')};
-let qt;$('q').oninput=()=>{const v=$('q').value.trim();$('qx').hidden=!v;$('head').classList.toggle('find',!!v);clearTimeout(qt);qt=setTimeout(()=>{if(!cur)v?search(v):home()},120)};
-$('q').onfocus=deepen;
-$('qx').onclick=()=>{$('q').value='';$('head').classList.remove('find');$('qx').hidden=true;home();$('q').focus()};
 let fs=+(ls.g('fs')||18);const setFs=()=>document.documentElement.style.setProperty('--fs',fs+'px');setFs();
 main.addEventListener('toggle',e=>{const d=e.target,o=d.dataset&&(d.dataset.grp||d.dataset.o);if(!o)return;if(d.open){open.add(o);fill(d)}else open.delete(o)},true);
 main.addEventListener('change',e=>{if(cur==='amol')return amChange(e.target);if(cur.startsWith('plan')&&planChange(e.target))return;const d=e.target.dataset,k=d.k;if(!k)return;const on=e.target.checked;ls.s(k,on?(d.day!==undefined?today:'1'):null);main.querySelectorAll('input[data-k]').forEach(x=>{if(x.dataset.k===k)x.checked=on});if(d.day!==undefined)planSync(k,on);

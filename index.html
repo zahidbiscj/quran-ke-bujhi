@@ -52,8 +52,8 @@ h2{font-size:21px;margin:26px 0 10px;line-height:1.3}
 .tile{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#4a3517;color:#fff;text-align:left;display:block;width:100%}
 .tile.big{aspect-ratio:2/1;max-height:360px}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile span{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(20,12,2,.86) 55%);font-weight:700;line-height:1.25;font-size:17px}
-.tile.big img{object-position:50% 0}.tiles+.row,.duo+.row{margin-top:12px}.tile.big span{font-size:22px;padding:56px 16px 14px}
+.tile span{position:absolute;inset:auto 0 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,rgba(16,10,4,.5) 45%,rgba(16,10,4,.86));text-shadow:0 1px 6px rgba(0,0,0,.5);font-weight:700;line-height:1.25;font-size:17px}
+.tile.big img{object-position:50% 0}.tiles+.row,.duo+.row{margin-top:12px}.tile.big span{font-size:22px;padding:80px 18px 16px}
 .tile small{display:block;font-weight:500;font-size:14px;color:#f6e7c9;margin-top:2px}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 4px;min-height:52px}
 .row:first-child{border-top:0}
@@ -2084,7 +2084,7 @@ async function zip(btn,name,files,txt){if(!dls){toast(noDl);return}
 // ---- views
 const d0=new Date(),today=d0.getFullYear()+'-'+pad(d0.getMonth()+1,2)+'-'+pad(d0.getDate(),2);
 const cat=id=>CATS.findIndex(c=>c.id===id),of=c=>CARDS.map((_,k)=>k).filter(k=>CARDS[k][2]===c);
-const tile=(id,t,s,big)=>`<button class="tile${big?' big':''}" data-go="${id}"><img src="h/${id}.webp${VI}" alt="" decoding="async" loading="lazy"><span>${t}<small>${s}</small></span></button>`;
+const tile=(id,t,s,big)=>`<button class="tile${big?' big':''}" data-go="${id}"><img src="hp/${id}.webp${VI}" alt="" decoding="async" loading="lazy"><span>${t}<small>${s}</small></span></button>`;
 const ct=id=>{const c=cat(id);return tile(id,esc(CATS[c].n),bn(of(c).length)+'টা কার্ড')};
 const akida=big=>tile('akida','আকীদা ও তাওহীদ: আমাদের সমাজে',bn(of(cat('akida')).length)+'টা কার্ড: আল্লাহ কে, কেন ইসলাম, শিরক, জ্যোতিষী, তাবিজ, মাজার',big);
 const pt=(id,sub,big)=>{const c=cat(id);return tile(id,esc(CATS[c].n),bn(steps(c).length)+sub,big)};

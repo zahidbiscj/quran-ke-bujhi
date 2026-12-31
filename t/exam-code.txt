@@ -1,0 +1,106 @@
+/**
+ * কোর্সের পরীক্ষার নম্বর এই শিটে জমা রাখে। কোডটা শুধু এই একটা শিটেই হাত দিতে পারে।
+ * @OnlyCurrentDoc
+ */
+const DAY = 864e5, WEEKS = 8, STAR = 12;
+const HEAD = {
+  'পরিবার': ['পরিবার বা দলের নাম (এক ঘরে একটা)'],
+  'সেটিং': ['কোর্স শুরুর তারিখ (বছর-মাস-দিন)'],
+  'সদস্য': ['পরিবার', 'নাম', 'পিন (ভুলে গেলে ঘরটা খালি করে দিন)', 'যোগ দিয়েছে', 'স১', 'স২', 'স৩', 'স৪', 'স৫', 'স৬', 'স৭', 'স৮'],
+  'নম্বর': ['সময়', 'পরিবার', 'নাম', 'সপ্তাহ', 'পরীক্ষা (১০)', 'শুনিয়েছি (৫)', 'মোট (১৫)', 'গোনা হবে', 'উত্তর']
+};
+
+// প্রথমে একবার এটা চালান (Run): চারটা পাতা তৈরি হবে
+function shuru() {
+  const ss = SpreadsheetApp.getActive();
+  Object.keys(HEAD).forEach(n => {
+    if (ss.getSheetByName(n)) return;
+    const s = ss.insertSheet(n), h = HEAD[n];
+    s.getRange(1, 1, s.getMaxRows(), h.length).setNumberFormat('@');
+    s.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold');
+    s.setFrozenRows(1);
+    if (n === 'সেটিং') s.getRange(2, 1).setValue('2027-01-02');
+  });
+}
+
+function doGet() { return out({ ok: 1 }); }
+function doPost(e) {
+  let q;
+  try { q = JSON.parse(e.postData.contents); } catch (x) { return out({ er: 'bad' }); }
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (x) { return out({ er: 'busy' }); }
+  try { return out(run(q)); } catch (x) { return out({ er: 'fail' }); } finally { lock.releaseLock(); }
+}
+const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+
+const sheet = n => { let s = SpreadsheetApp.getActive().getSheetByName(n); if (!s) { shuru(); s = SpreadsheetApp.getActive().getSheetByName(n); } return s; };
+const rows = n => { const s = sheet(n), l = s.getLastRow(); return l < 2 ? [] : s.getRange(2, 1, l - 1, HEAD[n].length).getDisplayValues(); };
+const clean = t => String(t || '').normalize('NFC').replace(/[\u0000-\u001f|<>]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, 24).trim();
+const fams = () => rows('পরিবার').map(r => clean(r[0])).filter((x, i, a) => x && a.indexOf(x) === i);
+
+// সপ্তাহের শেষ দিন (ঢাকার সময়) পরীক্ষা খোলে, তিন দিন গোনা হয়
+function start() {
+  const r = rows('সেটিং')[0], m = r && /^\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*$/.exec(r[0]);
+  return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) - 6 * 36e5 : 0;
+}
+const opens = (st, w) => st + (7 * w - 1) * DAY, closes = (st, w) => opens(st, w) + 3 * DAY;
+
+function hash(t) {
+  const P = PropertiesService.getScriptProperties();
+  let k = P.getProperty('k');
+  if (!k) { k = Utilities.getUuid(); P.setProperty('k', k); }
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, k + t, Utilities.Charset.UTF_8));
+}
+
+function run(q) {
+  const st = start(), base = { ok: 1, fam: fams(), start: st };
+  if (q.a === 'fam') return base;
+  if (q.a === 'top') return Object.assign(base, top(st, +q.w || 0));
+  const f = clean(q.f), n = clean(q.n), p = String(q.p || '');
+  if (!n || !/^\d{4}$/.test(p) || base.fam.indexOf(f) < 0) return { er: 'who', fam: base.fam };
+  // চার সংখ্যার পিন আন্দাজ করা ঠেকাতে: ৮ বার ভুল হলে ১০ মিনিট বন্ধ
+  const C = CacheService.getScriptCache(), ck = 'p' + hash(f + '|' + n).slice(0, 40), bad = +(C.get(ck) || 0);
+  if (bad >= 8) return { er: 'wait' };
+  const M = rows('সদস্য'), s = sheet('সদস্য');
+  let i = M.findIndex(r => clean(r[0]) === f && clean(r[1]) === n);
+  const h = hash(f + '|' + n + '|' + p);
+  if (i < 0) {
+    if (M.length >= 500) return { er: 'full' };
+    i = M.length;
+    s.getRange(i + 2, 1, 1, 4).setNumberFormat('@').setValues([[f, n, h, stamp()]]);
+  } else if (!M[i][2]) s.getRange(i + 2, 3).setValue(h);
+  else if (M[i][2] !== h) { C.put(ck, String(bad + 1), 600); return { er: 'pin' }; }
+  if (q.a === 'ex') {
+    const w = +q.w, sc = +q.s, a = String(q.ans || '');
+    if (!(w >= 1 && w <= WEEKS && w % 1 === 0 && sc >= 0 && sc <= 10 && sc % 1 === 0 && /^[0-2](,[0-2]){9,19}$/.test(a))) return { er: 'bad' };
+    if (st && Date.now() < opens(st, w)) return { er: 'early' };
+    if (!mine(f, n)[w]) {   // শুধু প্রথমবারেরটা
+      const t = q.t ? 5 : 0, late = !!st && Date.now() >= closes(st, w), N = sheet('নম্বর');
+      N.getRange(N.getLastRow() + 1, 1, 1, 9).setNumberFormat('@').setValues([[stamp(), f, n, String(w), String(sc), String(t), String(sc + t), late ? 'দেরিতে' : 'হ্যাঁ', a]]);
+      s.getRange(i + 2, 4 + w).setNumberFormat('@').setValue(String(sc + t) + (late ? ' (দেরিতে)' : ''));
+    }
+  }
+  return Object.assign(base, { r: mine(f, n) });
+}
+const stamp = () => Utilities.formatDate(new Date(), 'Asia/Dhaka', 'yyyy-MM-dd HH:mm');
+function mine(f, n) {
+  const R = {};
+  rows('নম্বর').forEach(r => { if (clean(r[1]) === f && clean(r[2]) === n && !R[r[3]]) R[r[3]] = { s: +r[4], t: +r[5], l: r[7] === 'হ্যাঁ' ? 0 : 1, a: r[8] }; });
+  return R;
+}
+
+// পরিবারের নম্বর = সবার গড়। কে সবার নিচে, তা কখনো পাঠানো হয় না
+function top(st, w) {
+  const M = rows('সদস্য'), done = [];
+  const pt = (r, k) => /^\d+$/.test(r[3 + k]) ? +r[3 + k] : 0;
+  for (let k = 1; k <= WEEKS; k++) if ((!st || Date.now() >= closes(st, k)) && M.some(r => /^\d+$/.test(r[3 + k]))) done.push(k);
+  if (!w) w = done[done.length - 1] || 0;
+  if (done.indexOf(w) < 0) return { weeks: done, w: 0 };
+  const avg = k => { const F = {}; M.forEach(r => { (F[clean(r[0])] = F[clean(r[0])] || []).push(pt(r, k)); }); return Object.keys(F).map(f => [f, Math.round(F[f].reduce((a, b) => a + b, 0) / F[f].length * 10) / 10]); };
+  const A = avg(w).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  const cut = A.length ? A[Math.min(3, Math.max(1, A.length - 1)) - 1][1] : 0;
+  let up = null;
+  if (w > 1) { const B = {}; avg(w - 1).forEach(x => { B[x[0]] = x[1]; }); let m = 0; A.forEach(x => { const d = B[x[0]] ? x[1] - B[x[0]] : 0; if (d > m) { m = d; up = x[0]; } }); }
+  return { weeks: done, w: w, top: A.filter(x => x[1] >= cut), star: A.filter(x => x[1] >= STAR).map(x => x[0]), up: up,
+    took: M.filter(r => /^\d+$/.test(r[3 + w])).length, told: rows('নম্বর').filter(r => +r[3] === w && r[7] === 'হ্যাঁ' && +r[5] > 0).length };
+}

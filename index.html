@@ -2210,7 +2210,7 @@ const ST={"talim": {"n": "শেষ ১০ সূরা: গল্পে গল�
 // packs up to BP and strips up to BS live in b/ and c/, later ones in k/ and s/
 // CARDS row: [title, file, category, index in category, group, [pack, offset, length], [strip, position, strip size]]
 // raise V when a published text file changes and VI when a published picture changes, so phones drop the old copy (sw.js keeps the rest)
-const V='?v=45',VI='?i=18';
+const V='?v=46',VI='?i=18';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),pad=(n,l)=>String(n).padStart(l,'0');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -2503,7 +2503,7 @@ const GR=[["poth-7", "poth", 5, "কুরআন নিজেই একটা �
 const GN=56,gW=n=>Math.ceil(n/7),gZ=n=>n%7===0,gI=n=>n-gW(n),gAt=i=>i+1+Math.floor(i/6),gD=n=>GR[gI(n)],gP=(n,x)=>ls.g(`kr:${n}:${x}`),gK=n=>gP(n,'a')&&gP(n,'b'),gUrl=n=>location.href.split('#')[0]+'#ghor-'+n;
 const gHook=n=>gZ(n)?n===GN?'দুই মাসে কতটা মনে গেঁথে গেল?':`সপ্তাহ ${bn(gW(n))}-এর পরীক্ষা`:gD(n)[3],gNext=()=>{for(let n=1;n<=GN;n++)if(!gK(n))return n;return 0},gCount=()=>[...Array(GN).keys()].filter(i=>gK(i+1)).length;
 // what is memorised on lesson i (0-47): first Ayat al-Kursi in 6 days, the end of al-Baqarah in 12 pieces, then al-Mulk one ayah a day; 48-62 are the du'as of GE
-const GM=[...[[1],[2,3],[4],[5,8],[9],[10,11,12]].map(L=>['kursi',L]),...[1,2,3,4,5,7,8,9,10,11,13,14].map(j=>['baqarah',[j]]),...[...Array(30).keys()].map(a=>['mulk',of(cat('mulk')).map((k,j)=>[CARDS[k][0],j]).filter(([t])=>new RegExp('^\\S+ '+bn(a+1)+'[কখ]?:').test(t)).map(x=>x[1])]),...[5,'d5',17,45,10,25,23,'d4',13,12,14,8,16,15,6].map(j=>j[0]==='d'?['dua',[+j[1]]]:['fojilot',[j]])];
+const GM=[...[[1,2],[3],[4],[5,8],[9],[10,11,12]].map(L=>['kursi',L]),...[1,2,3,4,5,7,8,9,10,11,13,14].map(j=>['baqarah',[j]]),...[...Array(30).keys()].map(a=>['mulk',of(cat('mulk')).map((k,j)=>[CARDS[k][0],j]).filter(([t])=>new RegExp('^\\S+ '+bn(a+1)+'[কখ]?:').test(t)).map(x=>x[1])]),...[5,'d5',17,45,10,25,23,'d4',13,12,14,8,16,15,6].map(j=>j[0]==='d'?['dua',[+j[1]]]:['fojilot',[j]])];
 // what a day adds to its piece: GE[day]={i: a du'a, place in GM} or {l: a line of the 99 names, 1-20}. One to three lines a week, the du'as on the week's first and fourth day (week 1: the third)
 const GE={},gEw=w=>[1,2,3,4,5,6].map(j=>w*7+j).filter(n=>GE[n]),gNt=[0,6,20,36,49,62,78,87,99],gDt=[0,1,3,5,7,9,11,13,15];
 [[57],[48,49],[50,58],[51,59],[52,60],[53,54],[55,61],[56,62]].forEach((D,w)=>D.forEach((i,j)=>{GE[w?w*7+1+j*3:3]={i}}));[1,3,3,3,3,3,2,2].reduce((l,c,w)=>{(c>2?[2,3,5]:c>1?[2,5]:[5]).forEach((j,x)=>{GE[w*7+j]={l:l+x}});return l+c},1);

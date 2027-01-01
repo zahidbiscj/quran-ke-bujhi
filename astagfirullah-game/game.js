@@ -1,10 +1,13 @@
 import { Ear, Down, load, ready } from './voice.js';
 import { makeWorld } from './scene.js';
 import { sound } from './sound.js';
+import { find, tidy, plain } from './names.js';
+import { board } from './board.js';
 const $ = i => document.getElementById(i), bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]), Q = new URLSearchParams(location.search), TEST = Q.has('test');
 const store = { get(k) { try { return localStorage.getItem('kh:' + k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem('kh:' + k, v) } catch (e) { } } };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, CUT = +Q.get('n') || 0, BACK = +Q.get('back') || 100;
-let N = CUT || 100, world, total = +store.get('total') || 0;
+let N = CUT || 100, world, total = board.total;
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // state: start, setup, play, falling, fallen, mend, end
 const g = { st: 'start', mic: false, paused: false, n: 0, said: 0, q: 0, wait: 0, hold: 0, grow: 0, lost: 0 };
 
@@ -24,17 +27,29 @@ const mic = { stream: null, sink: null, lvl: 0,
 let lock = null, ask = null; const awake = async on => { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => lock = null } else if (!on) { await lock?.release(); lock = null } } catch (e) { } };
 const app = matchMedia('(display-mode:standalone)').matches || matchMedia('(display-mode:fullscreen)').matches || navigator.standalone === true, ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (g.st === 'start' && $('inst')) $('inst').hidden = false }); addEventListener('appinstalled', () => { ask = null; $('inst') && ($('inst').hidden = true) });
-if ('serviceWorker' in navigator && !Q.has('nosw')) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).catch(() => { }); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && g.st === 'start' && $('home1')) location.reload() }) }
+if ('serviceWorker' in navigator && !Q.has('nosw')) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).catch(() => { }); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && g.st === 'start' && ($('home1') || ($('nmq') && !$('nmq').value))) location.reload() }) }
 
 /* ---- screens ---- */
 function ui(h, cls = '') { $('ui').innerHTML = h ? `<div class="pn ${cls}"><div>${h}</div></div>` : '' }
 $('ui').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a](b) });
 const note = (t, c) => { const m = $('m'); m.textContent = t; m.className = 'on ' + c; clearTimeout(note.t); note.t = setTimeout(() => m.className = c, 1500) };
 function hud() { $('n').textContent = bn(g.st === 'mend' ? g.grow : g.n); $('bar').firstChild.style.width = 100 * (g.st === 'mend' ? g.grow / BACK : g.n / N) + '%'; $('tt').textContent = g.mic ? `বলেছি ${bn(g.said)} • মোট ${bn(total)}` : 'চাপ দিয়ে খেলা, আওয়াজ মাপা হচ্ছে না'; $('mic').style.background = g.mic ? '#8be29d' : '#b9a9a0' }
-function home() { g.st = 'start'; $('hud').hidden = true; mic.close(); sound.place(.5, 0);
-  ui(`<a id="bk" href="../">← সাইটে ফিরি</a><p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h1 id="home1">ফিরে আসার পথ</h1><p>মুখে বলি ‘আস্তাগফিরুল্লাহ’। প্রতিবার একটা করে লাফ।<br>দেরি করলে পাথর ভাঙে, দ্রুত বললে ছুটে চলি।</p>
+/* ---- who is playing: the whole list is open from the start, typing narrows it ---- */
+function who() { g.st = 'start'; $('hud').hidden = true; mic.close(); sound.place(.5, 0); ui(`${board.me ? '<button class="tp" data-a="home">← ফিরি</button>' : '<a class="tp" href="../">← সাইটে ফিরি</a>'}<h2>আপনার নাম বেছে নিন</h2><input id="nmq" type="text" inputmode="text" placeholder="নাম লিখে খুঁজি" aria-label="নাম লিখে খুঁজি" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="24" enterkeyhint="done"><div id="nml" role="group" aria-label="নামের তালিকা"></div>`, 'who'); names() }
+function names() { const q = $('nmq').value, t = tidy(q), L = find(board.list(), q), typed = !!t, hit = L.some(x => x.d === -2), sure = L.some(x => x.d < 0); const ok = plain(t).replace(/ /g, '').length > 1 && !hit;
+  $('nml').innerHTML = (typed && L.length && !sure ? '<p>আপনি কি এদের কেউ?</p>' : typed && !L.length ? '<p>এই নাম তালিকায় নেই।</p>' : '') + L.map(({ n }) => `<div class="nr"><button data-a="pick" data-v="${esc(n)}"${n === board.me ? ' aria-current="true"' : ''}>${esc(n)}</button>${board.mine(n) ? `<button class="x" data-a="rm" data-v="${esc(n)}" aria-label="${esc(n)} বাদ দিই">×</button>` : ''}</div>`).join('') + (ok ? `<button class="nw${L.length ? ' q' : ''}" data-a="pick" data-v="${esc(t)}">+ ‘${esc(t)}’ নতুন নাম যোগ করি</button>` : typed ? '' : '<p>নাম না পেলে উপরে লিখুন, যোগ করা যাবে।</p>'); $('nml').scrollTop = 0 }
+$('ui').addEventListener('input', e => { if (e.target.id === 'nmq') names() }); $('ui').addEventListener('keydown', e => { if (e.target.id === 'nmq' && e.key === 'Enter' && !e.isComposing && e.target.value.trim()) { e.preventDefault(); $('nml').querySelector('[data-a=pick]')?.click() } });
+const fit = () => document.documentElement.style.setProperty('--vh', (visualViewport?.height || innerHeight) + 'px'); fit(); (window.visualViewport || window).addEventListener('resize', fit);
+
+/* ---- everyone's count ---- */
+let bt = 0;
+function rank() { g.st = 'start'; $('hud').hidden = true; ui(`<button class="tp" data-a="home">← ফিরি</button><h2>লিডারবোর্ড</h2><p id="bh"></p><div id="bl"></div>`, 'who'); rows(); clearInterval(bt); const go = async () => { if (!$('bl')) return clearInterval(bt); const r = await board.sync(true); if ($('bl')) rows(r === false) }; go(); if (board.shared) bt = setInterval(go, 15000) }
+function rows(bad) { const R = board.rows(), sum = R.reduce((a, x) => a + x[1], 0); let p = 0, pv = -1; $('bh').innerHTML = `সবাই মিলে <b>${bn(sum)}</b> বার আস্তাগফিরুল্লাহ<small>${board.shared ? bad ? 'নেট পাওয়া যাচ্ছে না, শেষ হিসাবটা দেখাচ্ছি' : 'সব ফোন মিলিয়ে' : 'এই ফোনে যারা খেলেছে'}</small>`;
+  $('bl').innerHTML = R.map(([n, t], i) => { if (t !== pv) { p = i + 1; pv = t } return `<div class="br${n === board.me ? ' me' : ''}"><i>${t ? bn(p) : '–'}</i><span>${esc(n)}</span><b>${bn(t)}</b></div>` }).join('') }
+function home() { if (!board.me) return who(); total = board.total; g.st = 'start'; $('hud').hidden = true; mic.close(); sound.place(.5, 0); board.sync();
+  ui(`<a id="bk" href="../">← সাইটে ফিরি</a><button id="me" data-a="who" aria-label="নাম বদলাই, এখন ${esc(board.me)}"><span>${esc(board.me)}</span> ▾</button><p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h1 id="home1">ফিরে আসার পথ</h1><p>মুখে বলি ‘আস্তাগফিরুল্লাহ’। প্রতিবার একটা করে লাফ।<br>দেরি করলে পাথর ভাঙে, দ্রুত বললে ছুটে চলি।</p>
 <button class="b" data-a="go" data-n="100">মাইক চালু করে খেলি<small>১০০ লাফে ওপারের সবুজ উপত্যকা</small></button><div class="two"><button class="b o" data-a="go" data-n="33">ছোটদের<small>৩৩ লাফ, ধীরে</small></button><button class="b o" data-a="tap">মাইক ছাড়া<small>বলি আর চাপ দিই</small></button></div>
-<button class="b o" id="inst" data-a="inst" ${ask || (ios && !app) ? '' : 'hidden'}>অ্যাপ হিসেবে রাখি<small>নেট ছাড়াও চলবে</small></button><p class="src">আওয়াজ ফোনেই থাকে, কোথাও যায় না।${total ? ` এ পর্যন্ত বলেছি <b>${bn(total)}</b> বার।` : ''}</p><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`) }
+<div class="fx"><button class="b o" data-a="rank">লিডারবোর্ড<small>কে কতবার বলেছি</small></button><button class="b o" id="inst" data-a="inst" ${ask || (ios && !app) ? '' : 'hidden'}>অ্যাপ হিসেবে রাখি<small>নেট ছাড়াও চলবে</small></button></div><p class="src">আওয়াজ ফোনেই থাকে, কোথাও যায় না।${board.shared ? ' লিডারবোর্ডে যায় শুধু নাম আর সংখ্যা।' : ''}${total ? ` এ পর্যন্ত বলেছি <b>${bn(total)}</b> বার।` : ''}</p><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`) }
 
 async function openMic() { sound.start(); try { await Promise.all([sound.resume(), net(), mic.open()]); g.mic = true; return true } catch (e) { g.mic = false; refused(); return false } }
 function refused() { mic.close(); g.st = 'start'; $('hud').hidden = true; ui(`<h2>মাইক খোলা গেল না</h2><p>ফোনের বা ব্রাউজারের সেটিংসে এই সাইটের জন্য মাইক চালু করে আবার চেষ্টা করুন। চাইলে মুখে বলে পর্দায় চাপ দিয়েও খেলা যায়।</p><button class="b" data-a="retry">আবার চেষ্টা করি</button><button class="b o" data-a="tap">চাপ দিয়ে খেলি<small>আওয়াজ মাপা হবে না</small></button>`) }
@@ -55,11 +70,13 @@ function repel() { if (ob.gap) return charge(); const w = performance.now(), str
 function unscare(quiet) { ob.open = 0; ob.due = 0; if (!ob.on) return; ob.on = false; world.clear(); sound.calm(); if (!quiet) sound.sink(); $('hud').classList.remove('ob') }
 
 const act = {
+  who, rank, pick(b) { board.pick(b.dataset.v); home() }, rm(b) { board.drop(b.dataset.v); names() },
   async go(b) { N = CUT || +b.dataset.n; if (await openMic()) play(0, true) },
   async retry() { if (await openMic()) play(0, true) },
   async inst() { if (ask) { const a = ask; ask = null; a.prompt(); await a.userChoice.catch(() => { }); $('inst') && ($('inst').hidden = true) } else ui(`<h2>আইফোনে অ্যাপ হিসেবে রাখা</h2><p>১. সাফারির নিচে <b>শেয়ার</b> বোতামে চাপ দিন (চারকোনা ঘর, উপরে তীর)।</p><p>২. <b>Add to Home Screen</b> বেছে নিন।</p><p>৩. উপরে ডানে <b>Add</b> চাপুন।</p><button class="b" data-a="home">বুঝেছি</button>`) },
   tap() { sound.start(); mic.close(); g.mic = false; play(0, true) },
   async on() { sound.start(); await sound.resume(); if (g.mic) { try { await mic.open() } catch (e) { return refused() } } ui(''); awake(true); g.paused = false; g.ear?.reset(); g.t0 = 0; invite() },
+  toRank() { act.home(); rank() },
   home() { awake(false); unscare(true); g.paused = false; world.set(0); $('veil').style.opacity = 0; $('glow').style.opacity = 0; home() },
   back() { ui(''); plan(g.n + 2); $('veil').style.opacity = 0; $('glow').style.opacity = 0; g.st = 'mend'; g.grow = 0; g.q = 0; world.mend(g.n); hud(); $('hud').hidden = false; sound.place(.55, 0); g.ear?.reset(); note(`${bn(BACK)} বার বলি, পাথর জোড়া লাগবে`, '') ; clearTimeout(note.t); note.t = setTimeout(() => $('m').className = '', 4500) },
   fresh() { play(0, true) } };
@@ -73,7 +90,7 @@ function play(at, fresh) { if (fresh) { g.said = 0; g.n = 0; g.str = 0; world.N 
   if (g.mic) { g.ear = new Ear({ hit: p => said(p), other: p => other(p) }); mic.sink = g.ear } invite() }
 // the first word opens the way: until it is said the rock stays whole
 function invite() { if (g.st === 'play' && !g.n && !g.said && !g.q) { clearTimeout(note.t); $('m').textContent = g.mic ? 'বলুন: আস্তাগফিরুল্লাহ' : 'মুখে বলে পর্দায় চাপ দিন'; $('m').className = 'on ask' } }
-function said(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; if (p) { g.said++; total++; store.set('total', total); g.lost = 0; note(`মিল ${bn(p)}%`, 'ok'); g.last = p }
+function said(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; if (p) { g.said++; total++; board.add(); g.lost = 0; note(`মিল ${bn(p)}%`, 'ok'); g.last = p }
   if (g.st === 'mend') { if (g.grow < BACK) { g.grow++; world.grow(g.grow / BACK); sound.knit(g.grow / BACK); if (g.grow === BACK) { g.st = 'return'; $('m').className = ''; setTimeout(() => { sound.push(); world.back() }, 800) } } }
   else if (ob.on && ob.hp > 0) { g.wait = 0; repel() } else if (g.n + g.q < N) { g.q++; g.wait = 0; if (p) streak() } hud() }
 // quick ones in a row: a rising note each time, and every fifth gives one leap more
@@ -83,12 +100,12 @@ function other(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; g.
 addEventListener('pointerdown', e => { if (!g.mic && !g.paused && !e.target.closest('button,a') && ['play', 'mend'].includes(g.st)) said(0) });
 addEventListener('keydown', e => { if (!g.mic && !g.paused && e.code === 'Space' && !e.repeat && !e.target.closest?.('button') && ['play', 'mend'].includes(g.st)) { e.preventDefault(); said(0) } if (e.key === 'Escape' && !g.paused) pause() });
 function landed(i) { if (g.st === 'return') { g.st = 'play'; g.wait = 0; sound.land(1); g.ear?.reset(); hud(); return } g.n = i; g.wait = 0; g.hold = 0; if (i >= N) return arrive(); if (i >= ob.next && i < N - 7 && world.S) { plan(i); ob.due = .15 } else if (i > 2 && i < N - 4 && i % 4 === 3) { sound.jolt(); world.shake(1.5); world.bit(7); $('glow').style.opacity = .9 } sound.land(.9 + Math.random() * .2); hud(); navigator.vibrate?.(18) }
-function arrive() { g.st = 'end'; sound.duck(false); ob.soft = 1; hud(); sound.land(.5); sound.step(true); sound.place(0, 1); world.fly(); mic.sink = null; mic.close(); for (let i = 1; i < 7; i++) setTimeout(() => g.st === 'end' && sound.step(true), 300 + i * 620); setTimeout(() => { if (g.st === 'end') $('hud').style.opacity = 0 }, 9000); $('hud').style.transition = 'opacity 1.5s';
-  setTimeout(() => { if (g.st !== 'end') return; $('hud').hidden = true; ui(`<p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h2>আলহামদুলিল্লাহ, পৌঁছে গেছি</h2>${g.mic ? `<div class="nums"><div><b>${bn(g.said)}</b>এই দফায় বলেছি</div><div><b>${bn(total)}</b>মোট বলেছি</div></div>` : '<p>চাপ দিয়ে খেলেছি, তাই আওয়াজ গোনা হয়নি।</p>'}<button class="b" data-a="home">আবার খেলি</button><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`, 'end') }, TEST && Q.has('quick') ? 4000 : 15500) }
+function arrive() { g.st = 'end'; board.sync(); sound.duck(false); ob.soft = 1; hud(); sound.land(.5); sound.step(true); sound.place(0, 1); world.fly(); mic.sink = null; mic.close(); for (let i = 1; i < 7; i++) setTimeout(() => g.st === 'end' && sound.step(true), 300 + i * 620); setTimeout(() => { if (g.st === 'end') $('hud').style.opacity = 0 }, 9000); $('hud').style.transition = 'opacity 1.5s';
+  setTimeout(() => { if (g.st !== 'end') return; $('hud').hidden = true; ui(`<p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h2>আলহামদুলিল্লাহ ${esc(board.me)}, পৌঁছে গেছি</h2>${g.mic ? `<div class="nums"><div><b>${bn(g.said)}</b>এই দফায় বলেছি</div><div><b>${bn(total)}</b>মোট বলেছি</div></div>` : '<p>চাপ দিয়ে খেলেছি, তাই আওয়াজ গোনা হয়নি।</p>'}<button class="b" data-a="home">আবার খেলি</button><button class="b o" data-a="toRank">লিডারবোর্ড দেখি</button><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`, 'end') }, TEST && Q.has('quick') ? 4000 : 15500) }
 function drop() { unscare(true); ob.soft = Math.max(.5, ob.soft - .25);  g.st = 'falling'; g.q = 0; g.ft = 0; sound.duck(false); sound.collapse(); sound.aaa(); world.fall(); navigator.vibrate?.([60, 40, 160]); $('m').className = ''; if (g.ear) mic.sink = null }
-function fallen() { g.st = 'fallen'; $('hud').hidden = true; if (g.ear) mic.sink = g.ear; sound.place(.3, 0);
+function fallen() { g.st = 'fallen'; board.sync(); $('hud').hidden = true; if (g.ear) mic.sink = g.ear; sound.place(.3, 0);
   ui(`<h2>পাথরটা ভেঙে গেছে</h2><p>${bn(g.n)}টা লাফ হয়েছিল। তাড়া নেই, আবার ওঠা যায়।</p>${g.mic ? `<div class="nums"><div><b>${bn(g.said)}</b>এই দফায় বলেছি</div><div><b>${bn(total)}</b>মোট বলেছি</div></div>` : ''}<button class="b" data-a="back">এই পাথরেই ফিরি<small>${bn(BACK)} বার আস্তাগফিরুল্লাহ বলে, ধীরে</small></button><button class="b o" data-a="fresh">শুরু থেকে আবার</button><button class="l" data-a="home">আজ এটুকুই</button>`) }
-function pause() { if (g.paused || g.st === 'end') { if (g.st === 'end') sound.pause(); return } awake(false); mic.close(); sound.pause(); if (!['play', 'mend', 'return', 'falling'].includes(g.st)) return; g.paused = true;
+function pause() { if (g.paused || g.st === 'end') { if (g.st === 'end') sound.pause(); return } awake(false); mic.close(); sound.pause(); board.sync(); if (!['play', 'mend', 'return', 'falling'].includes(g.st)) return; g.paused = true;
   ui(`<h2>একটু থেমে আছি</h2><p>পাথরও থেমে আছে। মাইক বন্ধ।</p><button class="b" data-a="on">চালিয়ে যাই</button><button class="b o" data-a="home">শুরুর পাতায়</button>`) }
 for (const e of ['gesturestart', 'dblclick']) document.addEventListener(e, v => v.preventDefault()); document.addEventListener('touchmove', e => { if (!e.target.closest?.('.pn')) e.preventDefault() }, { passive: false });
 $('ps').onclick = () => pause(); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (g.st === 'end') sound.resume() }); addEventListener('pagehide', () => mic.close());

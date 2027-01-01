@@ -1,4 +1,4 @@
-// every sound is made here, nothing is recorded
+// every sound is made here, nothing is recorded. No music, no notes, no chimes: only fire, rock, water, wind, steps, heart and voice
 let A, out, noise, fire, air, amb; const now = () => A.currentTime, rnd = (a, b) => a + Math.random() * (b - a);
 export const sound = {
   get ctx() { return A },
@@ -18,11 +18,15 @@ export const sound = {
     amb = setInterval(() => { if (A.state === 'running' && fire.gain.value > .1 && Math.random() < .6) burst(rnd(900, 3800), 2.5, rnd(.012, .05), rnd(.03, .12) * fire.gain.value, 'bandpass') }, 110); return A },
   // f: how much fire is heard, v: how much of the valley
   place(f, v) { if (!A) return; fire.gain.setTargetAtTime(f * (this.soft ? .6 : 1), now(), .6); air.gain.setTargetAtTime(v, now(), .9) },
+  // the hammer: air, then iron on rock
+  whoosh() { burst(420, .7, .5, .55, 'bandpass') },
+  hammer() { tone(95, 34, .6, .95); tone(58, 30, .8, .8, 'sine', .02); burst(240, .5, .7, .9, 'lowpass'); burst(2600, 3, .18, .5, 'bandpass'); burst(1700, 9, .22, .5, 'bandpass'); burst(4100, 7, .12, .3, 'bandpass'); for (let i = 0; i < 9; i++) burst(rnd(300, 2200), 1.8, rnd(.03, .1), rnd(.15, .45), 'bandpass', rnd(.05, .6)) },
+  charge(k) { burst(500 + 500 * k, .8, .22, .4 + .25 * k, 'bandpass'); tone(80, 48, .14, .3 + .3 * k) },
+  leap() { burst(520, .6, .7, .5, 'bandpass'); burst(1100, .5, .5, .3, 'bandpass', .12) },
   // a heart that beats harder the nearer it comes
   beat(k) { tone(70, 42, .13, .35 + .55 * k); tone(60, 38, .15, .25 + .4 * k, 'sine', .17) },
   // it is thrown back
-  repel(k) { burst(700 + k * 500, .6, .35, .5, 'bandpass'); tone(150, 60, .3, .5); [523.25, 659.25].forEach((f, i) => tone(f * (1 + k * .12), f * (1 + k * .12), .35, .05, 'sine', i * .05)) },
-  step2(n) { const f = 392 * 2 ** ([0, 2, 4, 7, 9][n % 5] / 12) * (n > 9 ? 2 : 1); tone(f, f, .4, .07, 'sine'); tone(f * 2, f * 2, .25, .025, 'sine', .03) },
+  repel(k) { burst(700 + k * 500, .6, .35, .5, 'bandpass'); tone(150, 60, .3, .5) },
   // fire leaps up beside the path
   jolt() { burst(260, .6, .5, 1, 'lowpass'); burst(1300, .5, .3, .3, 'bandpass', .05); tone(64, 34, .5, .6) },
   push() { burst(320, .7, .09, .28, 'lowpass'); whoosh() },
@@ -33,13 +37,11 @@ export const sound = {
   crack(k) { const n = 1 + Math.round(k * 5); for (let i = 0; i < n; i++) burst(rnd(500, 2600), 3, rnd(.015, .05), (.12 + k * .4) * rnd(.4, 1), 'bandpass', rnd(0, .25)); if (k > .3) { tone(rnd(60, 80), 38, .3, k * .5); burst(190, 1, .3, k * .5, 'lowpass') } },
   collapse() { for (let i = 0; i < 16; i++) burst(rnd(200, 1600), 1.5, rnd(.04, .14), rnd(.15, .55), 'bandpass', rnd(0, .7)); burst(160, .7, .9, 1, 'lowpass'); tone(85, 30, .8, .7) },
   // danger swells up for two seconds and stays as a low breath of fire until calm()
-  dread(kind) { if (!A) return; this.calm(); const t = now(), g = A.createGain(), n = loop(.5), b = filt('lowpass', 90, .9), o1 = A.createOscillator(), og = A.createGain(), h = loop(1), hb = filt('bandpass', kind === 'rain' ? 2400 : 620, .7), hg = A.createGain(); b.frequency.linearRampToValueAtTime(340, t + 2.2); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 2.1); g.gain.linearRampToValueAtTime(.5, t + 5); o1.frequency.setValueAtTime(41, t); o1.frequency.linearRampToValueAtTime(55, t + 2.2); og.gain.value = .32; hg.gain.value = .13; n.connect(b); b.connect(g); o1.connect(og); og.connect(g); h.connect(hb); hb.connect(hg); hg.connect(g); g.connect(out); o1.start(); this.dr = { g, k: [n, o1, h] }; if (kind === 'cliff') for (let i = 0; i < 9; i++) burst(rnd(200, 900), 1.5, rnd(.05, .15), rnd(.1, .35), 'bandpass', rnd(.1, 1.8)) },
+  dread(kind) { if (!A) return; this.calm(); const t = now(), g = A.createGain(), n = loop(.5), b = filt('lowpass', 90, .9), h = loop(1), hb = filt('bandpass', kind === 'rain' ? 2400 : 620, .7), hg = A.createGain(); b.frequency.linearRampToValueAtTime(340, t + 2.2); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 2.1); g.gain.linearRampToValueAtTime(.5, t + 5); hg.gain.value = .13; n.connect(b); b.connect(g); h.connect(hb); hb.connect(hg); hg.connect(g); g.connect(out); this.dr = { g, k: [n, h] }; if (kind === 'cliff') for (let i = 0; i < 9; i++) burst(rnd(200, 900), 1.5, rnd(.05, .15), rnd(.1, .35), 'bandpass', rnd(.1, 1.8)) },
   calm() { if (!this.dr) return; const { g, k } = this.dr, t = now(); this.dr = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .4); k.forEach(x => x.stop(t + 2.2)) },
   crash() { burst(240, .7, .7, 1.1, 'lowpass'); tone(70, 28, .7, .8); for (let i = 0; i < 10; i++) burst(rnd(300, 1800), 1.5, rnd(.04, .12), rnd(.1, .35), 'bandpass', rnd(0, .6)) },
-  sink() { [392, 523.25, 659.25].forEach((f, i) => tone(f, f, 1.5, .045, 'sine', i * .12)); burst(1500, .4, .6, .13, 'bandpass') },
-  knit(k) { burst(1900, 5, .03, .2, 'bandpass'); burst(500, 1, .05, .4, 'lowpass'); tone(220 + k * 220, 220 + k * 220, .35, .09, 'sine') },
-  good() { [523.25, 783.99].forEach((f, i) => tone(f, f, .5, .05, 'sine', i * .05)) },
-  arrive() { [261.63, 329.63, 392, 523.25].forEach((f, i) => tone(f, f, 3.5, .05, 'sine', i * .22)) },
+  sink() { burst(1500, .4, .8, .2, 'bandpass'); burst(300, .5, .6, .35, 'lowpass') },
+  knit(k) { burst(1900, 5, .03, .2, 'bandpass'); burst(500, 1, .05, .4, 'lowpass') },
   // a full-throated "AAAAA!": it bursts out at once, climbs, and is only lost far below
   aaa() { const t = now(), D = 2.6, mix = A.createGain(), drive = A.createWaveShaper(), o = A.createGain(), lp = filt('lowpass', 7500, .5), br = loop(1.3), ks = [];
     drive.curve = Float32Array.from({ length: 513 }, (_, i) => Math.tanh((i / 256 - 1) * 2.6)); drive.oversample = '2x';
@@ -52,6 +54,8 @@ export const sound = {
     o.gain.setValueAtTime(0, t); o.gain.linearRampToValueAtTime(.8, t + .03); o.gain.setValueAtTime(.8, t + 1); o.gain.exponentialRampToValueAtTime(.004, t + D); lp.connect(o); o.connect(this.master); // straight out, so nothing holds it down
     const e = A.createDelay(1), eg = A.createGain(), ew = A.createGain(); e.delayTime.value = .27; eg.gain.value = .42; ew.gain.value = .3; o.connect(e); e.connect(eg); eg.connect(e); e.connect(ew); ew.connect(out);
     ks.forEach(x => { x.start(t); x.stop(t + D) }); br.stop(t + D); setTimeout(() => ew.disconnect(), 5500) },
+  // the game grows quiet while someone is speaking, so its own noise never covers the voice
+  duck(on) { if (!A || this.dk === on) return; this.dk = on; this.master.gain.setTargetAtTime(on ? .26 : .9, now(), on ? .04 : .3) },
   pause() { A?.suspend() }, resume() { return A?.resume() } };
 function filt(type, f, q) { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b }
 function loop(rate) { const s = A.createBufferSource(); s.buffer = noise; s.loop = true; s.playbackRate.value = rate; s.start(0, Math.random() * 2); return s }

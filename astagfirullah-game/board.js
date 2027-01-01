@@ -1,7 +1,7 @@
 // who is playing and how often each one has said it. Kept on this phone; when the sheet's address is set (t/exam-code.txt, the same one the course uses) the totals of all phones meet there.
 // Only the name and the number are sent, never a sound. ls: kh:who, kh:all {name: total}, kh:names [added here], kh:dev a random mark of this phone, kh:brd the last board seen
 import { NAMES, tidy } from './names.js';
-const SHEET = 'https://script.google.com/macros/s/AKfycbxR0cHG8xsx_NuMIUc89jeGCnQWHFfuJHwzzW0bRuoN9roYSAvRVuAuHymd_0axAoPP/exec';
+const SHEET = /^(localhost|127\.)/.test(location.hostname) ? '' : 'https://script.google.com/macros/s/AKfycbxR0cHG8xsx_NuMIUc89jeGCnQWHFfuJHwzzW0bRuoN9roYSAvRVuAuHymd_0axAoPP/exec'; // a copy run for testing must never write in the real sheet
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem('kh:' + k)) ?? d } catch (e) { return d } }, set = (k, v) => { try { localStorage.setItem('kh:' + k, JSON.stringify(v)) } catch (e) { } };
 const url = () => { let u = SHEET; try { u = localStorage.getItem('ex:url') || SHEET } catch (e) { } return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u) ? u : '' };
 // what was counted up to 1 January 2027 was wrong (old totals fell on the first name chosen, one saying could count twice): begin again from nothing, once

@@ -78,13 +78,14 @@ const SCARY = ['break', 'hammer', 'wave', 'break2', 'hammer2', 'wall'], GAP = { 
 const WORD = { break: 'সামনের পাথর ভেঙে গেল', break2: 'সামনের ২টা পাথর ভেঙে গেল', hammer: 'হাতুড়ি নামছে', hammer2: 'বিশাল হাতুড়ি নামছে', wall: 'আগুন এগিয়ে আসছে', wave: 'লাভার ঢেউ উঠছে', rain: 'আগুনের বৃষ্টি নামছে', cliff: 'পাহাড় ধসে পড়ছে' };
 const pulse = k => $('pulse').animate?.([{ opacity: .35 + .6 * k }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
 const plan = at => { ob.next = at + 7 + Math.floor(Math.random() * 4) };
-function scare() { ob.on = true; ob.t = 0; ob.open = 0; ob.near = 0; ob.beat = 0; ob.rush = ob.i % 3 === 2; ob.hp = (N <= 33 ? 2 : 3) + (ob.rush ? 2 : 0); const k = ob.k = (TEST && Q.get('ob')) || SCARY[ob.i++ % SCARY.length]; ob.gap = GAP[k] || 0;
+function scare() { ob.on = true; ob.t = 0; ob.open = 0; ob.near = 0; ob.beat = 0; ob.owed = 0; ob.rush = ob.i % 3 === 2; ob.hp = (N <= 33 ? 2 : 3) + (ob.rush ? 2 : 0); const k = ob.k = (TEST && Q.get('ob')) || SCARY[ob.i++ % SCARY.length]; ob.gap = GAP[k] || 0;
   if (ob.gap) { ob.rush = false; ob.hp = ob.need = ob.gap + 1; world.smash(k.replace('2', ''), ob.gap); if (k[0] === 'h') setTimeout(() => sound.whoosh(), 820); navigator.vibrate?.([40, 60, 40]); $('fear').textContent = `${WORD[k]}! ${bn(ob.hp)} বার টানা বলে বড় লাফ`; $('hud').classList.add('ob'); $('m').className = ''; while (g.q > 0 && ob.hp > 0) { g.q--; charge() } return }
   world.scare(k, ob.soft); sound.dread(k); navigator.vibrate?.([40, 60, 40]); $('fear').textContent = WORD[k] + (ob.rush ? '! থামবেন না, দ্রুত বলুন' : '! বলতে থাকুন'); $('hud').classList.add('ob'); $('m').className = '' }
 // loud or quick counts for more, but a slow and quiet one is always enough to move on
 function charge() { ob.hp--; ob.at = performance.now(); const k = 1 - ob.hp / ob.need; world.charge(k); sound.charge(k); pulseGold(); navigator.vibrate?.(25); if (ob.hp > 0) note(`শক্তি জমছে! আরও ${bn(ob.hp)} বার`, 'ok'); else note('বড় লাফ!', 'ok big') }
 function repel() { if (ob.gap) return charge(); const w = performance.now(), strong = mic.lvl > .55 || w - (ob.at || 0) < 1300; ob.at = w; ob.hp -= strong ? 1.5 : 1; ob.near = Math.max(0, ob.near - (ob.rush ? .22 : .5)); world.repel(); sound.repel(ob.near); navigator.vibrate?.(30);
-  if (ob.hp <= 0) { g.q = Math.max(g.q, 1); note('পথ খুলে গেছে!', 'ok') } else note(`পিছু হটছে! আরও ${bn(Math.ceil(ob.hp))} বার`, 'ok') }
+  // what was said against the fire is not lost: one step for each, taken at a run once the way is open
+  ob.owed++; if (ob.hp <= 0) { g.q = Math.min(N - g.n, g.q + ob.owed); note(`পথ খুলে গেছে! ${bn(ob.owed)} ধাপ এগিয়ে`, 'ok big') } else note(`পিছু হটছে! আরও ${bn(Math.ceil(ob.hp))} বার`, 'ok') }
 function unscare(quiet) { ob.open = 0; ob.due = 0; if (!ob.on) return; ob.on = false; world.clear(); sound.calm(); if (!quiet) sound.sink(); $('hud').classList.remove('ob') }
 
 const act = {

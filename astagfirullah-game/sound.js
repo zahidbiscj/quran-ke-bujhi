@@ -13,6 +13,7 @@ export const sound = {
     // water and wind for the valley
     air = A.createGain(); air.gain.value = 0; air.connect(out);
     const w = loop(1), hp = filt('highpass', 900, .3), l2 = filt('lowpass', 5200, .3), g3 = A.createGain(); g3.gain.value = .07; w.connect(hp); hp.connect(l2); l2.connect(g3); g3.connect(air); wob(g3.gain, .31, .018);
+    const ro = loop(.7), l4 = filt('lowpass', 620, .4), g5 = A.createGain(); g5.gain.value = .2; ro.connect(l4); l4.connect(g5); g5.connect(air); wob(g5.gain, .17, .04);
     const v = loop(.5), b2 = filt('bandpass', 380, 1.1), g4 = A.createGain(); g4.gain.value = .2; v.connect(b2); b2.connect(g4); g4.connect(air); wob(b2.frequency, .09, 160); wob(g4.gain, .13, .12);
     amb = setInterval(() => { if (A.state === 'running' && fire.gain.value > .1 && Math.random() < .6) burst(rnd(900, 3800), 2.5, rnd(.012, .05), rnd(.03, .12) * fire.gain.value, 'bandpass') }, 110); return A },
   // f: how much fire is heard, v: how much of the valley

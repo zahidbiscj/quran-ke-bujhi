@@ -1,16 +1,16 @@
-import { Ear, Sampler, Down, SR, model, pack, unpack, apart } from './voice.js';
+import { Ear, Down, load, ready } from './voice.js';
 import { makeWorld } from './scene.js';
 import { sound } from './sound.js';
 const $ = i => document.getElementById(i), bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]), Q = new URLSearchParams(location.search), TEST = Q.has('test');
 const store = { get(k) { try { return localStorage.getItem('kh:' + k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem('kh:' + k, v) } catch (e) { } } };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, CUT = +Q.get('n') || 0, BACK = +Q.get('back') || 100;
-let N = CUT || 100, world, voice = unpack(store.get('voice')), total = +store.get('total') || 0;
+let N = CUT || 100, world, total = +store.get('total') || 0;
 // state: start, setup, play, falling, fallen, mend, end
 const g = { st: 'start', mic: false, paused: false, n: 0, said: 0, q: 0, wait: 0, hold: 0, grow: 0, lost: 0 };
 
 /* ---- microphone: opened only after a tap, closed when the page is hidden ---- */
 const mic = { stream: null, sink: null, lvl: 0,
-  async open() { if (this.stream) return; const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); this.stream = s; const A = sound.ctx; this.src = A.createMediaStreamSource(s); const dn = new Down(A.sampleRate);
+  async open() { if (this.stream) return; const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true, channelCount: 1 } }); this.stream = s; const A = sound.ctx; this.src = A.createMediaStreamSource(s); const dn = new Down(A.sampleRate);
     const got = x => { let e = 0; for (let i = 0; i < x.length; i += 4) e += x[i] * x[i]; this.lvl = Math.max(this.lvl * .8, Math.min(1, Math.sqrt(e / x.length * 4) * 7)); const y = dn.run(x); this.sink?.push(y) };
     if (A.audioWorklet) { if (!A.micReady) { await A.audioWorklet.addModule('worklet.js'); A.micReady = 1 } this.node = new AudioWorkletNode(A, 'mic', { numberOfOutputs: 1 }); this.node.port.onmessage = e => got(e.data) }
     else { this.node = A.createScriptProcessor(1024, 1, 1); this.node.onaudioprocess = e => got(e.inputBuffer.getChannelData(0).slice()) }
@@ -29,72 +29,77 @@ $('ui').addEventListener('click', e => { const b = e.target.closest('[data-a]');
 const note = (t, c) => { const m = $('m'); m.textContent = t; m.className = 'on ' + c; clearTimeout(note.t); note.t = setTimeout(() => m.className = c, 1500) };
 function hud() { $('n').textContent = bn(g.st === 'mend' ? g.grow : g.n); $('bar').firstChild.style.width = 100 * (g.st === 'mend' ? g.grow / BACK : g.n / N) + '%'; $('tt').textContent = g.mic ? `বলেছি ${bn(g.said)} • মোট ${bn(total)}` : 'চাপ দিয়ে খেলা, আওয়াজ মাপা হচ্ছে না'; $('mic').style.background = g.mic ? '#8be29d' : '#b9a9a0' }
 function home() { g.st = 'start'; $('hud').hidden = true; mic.close(); sound.place(.5, 0);
-  ui(`<a id="bk" href="../">← সাইটে ফিরি</a><p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h1 id="home1">ফিরে আসার পথ</h1><p>মুখে বলি ‘আস্তাগফিরুল্লাহ’। প্রতিবার একটা করে লাফ।<br>দেরি করলে পায়ের নিচের পাথর ভাঙতে থাকে।</p>
-<button class="b" data-a="go" data-n="100">মাইকে বলে খেলি<small>১০০ লাফে ওপারের সবুজ উপত্যকা</small></button><div class="two"><button class="b o" data-a="go" data-n="33">ছোটদের<small>৩৩ লাফ, ধীরে</small></button><button class="b o" data-a="tap">মাইক ছাড়া<small>বলি আর চাপ দিই</small></button></div>
-<button class="b o" id="inst" data-a="inst" ${ask || (ios && !app) ? '' : 'hidden'}>অ্যাপ হিসেবে রাখি<small>নেট ছাড়াও চলবে</small></button><p class="src">আওয়াজ ফোনেই থাকে, কোথাও যায় না।${total ? ` এ পর্যন্ত বলেছি <b>${bn(total)}</b> বার।` : ''}${voice ? '<br><button class="l" data-a="again">গলা আবার চিনিয়ে দিই</button>' : ''}</p><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`) }
+  ui(`<a id="bk" href="../">← সাইটে ফিরি</a><p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h1 id="home1">ফিরে আসার পথ</h1><p>মুখে বলি ‘আস্তাগফিরুল্লাহ’। প্রতিবার একটা করে লাফ।<br>দেরি করলে পাথর ভাঙে, দ্রুত বললে ছুটে চলি।</p>
+<button class="b" data-a="go" data-n="100">মাইক চালু করে খেলি<small>১০০ লাফে ওপারের সবুজ উপত্যকা</small></button><div class="two"><button class="b o" data-a="go" data-n="33">ছোটদের<small>৩৩ লাফ, ধীরে</small></button><button class="b o" data-a="tap">মাইক ছাড়া<small>বলি আর চাপ দিই</small></button></div>
+<button class="b o" id="inst" data-a="inst" ${ask || (ios && !app) ? '' : 'hidden'}>অ্যাপ হিসেবে রাখি<small>নেট ছাড়াও চলবে</small></button><p class="src">আওয়াজ ফোনেই থাকে, কোথাও যায় না।${total ? ` এ পর্যন্ত বলেছি <b>${bn(total)}</b> বার।` : ''}</p><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`) }
 
-async function openMic() { sound.start(); try { await sound.resume(); await mic.open(); g.mic = true; return true } catch (e) { g.mic = false; refused(); return false } }
+async function openMic() { sound.start(); try { await Promise.all([sound.resume(), net(), mic.open()]); g.mic = true; return true } catch (e) { g.mic = false; refused(); return false } }
 function refused() { mic.close(); g.st = 'start'; $('hud').hidden = true; ui(`<h2>মাইক খোলা গেল না</h2><p>ফোনের বা ব্রাউজারের সেটিংসে এই সাইটের জন্য মাইক চালু করে আবার চেষ্টা করুন। চাইলে মুখে বলে পর্দায় চাপ দিয়েও খেলা যায়।</p><button class="b" data-a="retry">আবার চেষ্টা করি</button><button class="b o" data-a="tap">চাপ দিয়ে খেলি<small>আওয়াজ মাপা হবে না</small></button>`) }
 
-/* ---- now and then something frightens; one calm Astaghfirullah and it sinks ---- */
-const SCARY = ['wall', 'wave', 'rain', 'cliff'], ob = { next: 0, on: false, t: 0, open: 0, i: 0, soft: 1 };
-const plan = at => { ob.next = at + 10 + Math.floor(Math.random() * 6) };
-function scare() { ob.on = true; ob.t = 0; ob.open = 0; const k = (TEST && Q.get('ob')) || SCARY[ob.i++ % 4]; world.scare(k, ob.soft); sound.dread(k); $('hud').classList.add('ob'); $('m').className = '' }
+/* ---- again and again something comes at the player; every Astaghfirullah throws it back a little ---- */
+const SCARY = ['wall', 'wave', 'rain', 'cliff'], ob = { next: 0, on: false, t: 0, open: 0, i: 0, soft: 1, hp: 0, near: 0, beat: 0 };
+const WORD = { wall: 'আগুন এগিয়ে আসছে', wave: 'লাভার ঢেউ উঠছে', rain: 'আগুনের বৃষ্টি নামছে', cliff: 'পাহাড় ধসে পড়ছে' };
+const pulse = k => $('pulse').animate?.([{ opacity: .35 + .6 * k }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
+const plan = at => { ob.next = at + 7 + Math.floor(Math.random() * 4) };
+function scare() { ob.on = true; ob.t = 0; ob.open = 0; ob.near = 0; ob.beat = 0; ob.rush = ob.i % 3 === 2; ob.hp = (N <= 33 ? 2 : 3) + (ob.rush ? 2 : 0); const k = ob.k = (TEST && Q.get('ob')) || SCARY[ob.i++ % 4]; world.scare(k, ob.soft); sound.dread(k); navigator.vibrate?.([40, 60, 40]); $('fear').textContent = WORD[k] + (ob.rush ? '! থামবেন না, দ্রুত বলুন' : '! বলতে থাকুন'); $('hud').classList.add('ob'); $('m').className = '' }
+// loud or quick counts for more, but a slow and quiet one is always enough to move on
+function repel() { const w = performance.now(), strong = mic.lvl > .55 || w - (ob.at || 0) < 1300; ob.at = w; ob.hp -= strong ? 1.5 : 1; ob.near = Math.max(0, ob.near - (ob.rush ? .22 : .5)); world.repel(); sound.repel(ob.near); navigator.vibrate?.(30);
+  if (ob.hp <= 0) { g.q = Math.max(g.q, 1); note('পথ খুলে গেছে!', 'ok') } else note(`পিছু হটছে! আরও ${bn(Math.ceil(ob.hp))} বার`, 'ok') }
 function unscare(quiet) { ob.open = 0; ob.due = 0; if (!ob.on) return; ob.on = false; world.clear(); sound.calm(); if (!quiet) sound.sink(); $('hud').classList.remove('ob') }
 
 const act = {
-  async go(b) { N = CUT || +b.dataset.n; if (!await openMic()) return; voice ? play(0, true) : setup() },
-  async retry() { if (await openMic()) voice ? play(0, true) : setup() },
-  async again() { if (await openMic()) { N = CUT || 100; setup() } },
+  async go(b) { N = CUT || +b.dataset.n; if (await openMic()) play(0, true) },
+  async retry() { if (await openMic()) play(0, true) },
   async inst() { if (ask) { const a = ask; ask = null; a.prompt(); await a.userChoice.catch(() => { }); $('inst') && ($('inst').hidden = true) } else ui(`<h2>আইফোনে অ্যাপ হিসেবে রাখা</h2><p>১. সাফারির নিচে <b>শেয়ার</b> বোতামে চাপ দিন (চারকোনা ঘর, উপরে তীর)।</p><p>২. <b>Add to Home Screen</b> বেছে নিন।</p><p>৩. উপরে ডানে <b>Add</b> চাপুন।</p><button class="b" data-a="home">বুঝেছি</button>`) },
   tap() { sound.start(); mic.close(); g.mic = false; play(0, true) },
-  async on() { sound.start(); await sound.resume(); if (g.mic) { try { await mic.open() } catch (e) { return refused() } } ui(''); awake(true); g.paused = false; g.ear?.reset(); g.t0 = 0 },
+  async on() { sound.start(); await sound.resume(); if (g.mic) { try { await mic.open() } catch (e) { return refused() } } ui(''); awake(true); g.paused = false; g.ear?.reset(); g.t0 = 0; invite() },
   home() { awake(false); unscare(true); g.paused = false; world.set(0); $('veil').style.opacity = 0; $('glow').style.opacity = 0; home() },
   back() { ui(''); plan(g.n + 2); $('veil').style.opacity = 0; $('glow').style.opacity = 0; g.st = 'mend'; g.grow = 0; g.q = 0; world.mend(g.n); hud(); $('hud').hidden = false; sound.place(.55, 0); g.ear?.reset(); note(`${bn(BACK)} বার বলি, পাথর জোড়া লাগবে`, '') ; clearTimeout(note.t); note.t = setTimeout(() => $('m').className = '', 4500) },
   fresh() { play(0, true) } };
 
-/* ---- the player's own voice, three samples ---- */
-function setup() { g.st = 'setup'; $('hud').hidden = true; sound.place(.12, 0); const T = []; let bad = 0;
-  const draw = m => { ui(`<h2>আগে আপনার গলা চিনে নিই</h2><p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><p>খেলায় যেভাবে বলবেন, সেভাবেই বলুন, শান্ত জায়গায়:<br><b>আস্তাগফিরুল্লাহ</b>। তারপর একটু থামুন।</p><div class="st">${[0, 1, 2].map(i => `<i class="${i < T.length ? 'ok' : i === T.length ? 'nw' : ''}">${i < T.length ? '✓' : bn(i + 1)}</i>`).join('')}</div><p id="msg" role="status">${m}</p><button class="l" data-a="home">ফিরে যাই</button>`) };
-  draw('১ম বার বলুন');
-  mic.sink = new Sampler(t => { if (g.st !== 'setup') return; let m;
-    if (!t) m = 'পুরোটা ধরা যায়নি। আবার বলুন।'; else if (!t.hiss && bad < 4) m = '‘আস্তাগফিরুল্লাহ’ শুনতে পাইনি। একটু কাছে এসে আবার বলুন।'; else if (T.length && Math.min(...T.map(o => (apart(o, t) + apart(t, o)) / 2)) > 6.2 && bad < 6) m = 'আগেরটার সাথে মিলল না। একইভাবে আবার বলুন।';
-    if (m) { bad++; if (bad === 7) T.length = 0; return draw(m) }
-    T.push(t); sound.good(); if (T.length < 3) return draw(`${bn(T.length + 1)}${T.length === 1 ? 'য়' : 'য়'} বার বলুন`); draw('হয়ে গেছে। চলুন শুরু করি।'); mic.sink = null; voice = model(T); store.set('voice', pack(voice)); setTimeout(() => g.st === 'setup' && play(0, true), 1100) }) }
+/* ---- what listens: the same for everyone, nothing to teach first ---- */
+const net = () => ready() ? Promise.resolve() : fetch('net.bin').then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() }).then(load);
+net().catch(() => { }); try { localStorage.removeItem('kh:voice') } catch (e) { }
 
 /* ---- the run ---- */
-function play(at, fresh) { if (fresh) { g.said = 0; g.n = 0; world.N = N } awake(true); ui(''); $('veil').style.opacity = 0; $('glow').style.opacity = 0; g.st = 'play'; g.q = 0; g.wait = 0; g.hold = 0; g.lost = 0; g.grow = 0; sound.soft = g.mic; unscare(true); if (fresh) { plan(Math.min(0, N > 40 ? 0 : -2)) } world.set(at); $('hud').hidden = false; $('hud').style.opacity = 1; hud(); sound.place(.95, 0);
-  if (g.mic) { g.ear = new Ear(voice, { hit: p => said(p), other: p => other(p) }); mic.sink = g.ear } }
-function said(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; if (p) { g.said++; total++; store.set('total', total); g.lost = 0; note(ob.on ? (p >= 85 ? `পরিষ্কার হয়েছে, মিল ${bn(p)}%। পথ খুলছে` : `মিল ${bn(p)}%। পথ খুলছে`) : `মিল ${bn(p)}%`, 'ok'); g.last = p }
+function play(at, fresh) { if (fresh) { g.said = 0; g.n = 0; g.str = 0; world.N = N } awake(true); ui(''); $('veil').style.opacity = 0; $('glow').style.opacity = 0; g.st = 'play'; g.q = 0; g.wait = 0; g.hold = 0; g.lost = 0; g.grow = 0; sound.soft = g.mic; unscare(true); if (fresh) { plan(Math.min(0, N > 40 ? 0 : -2)) } world.set(at); $('hud').hidden = false; $('hud').style.opacity = 1; hud(); sound.place(.95, 0);
+  if (g.mic) { g.ear = new Ear({ hit: p => said(p), other: p => other(p) }); mic.sink = g.ear } invite() }
+// the first word opens the way: until it is said the rock stays whole
+function invite() { if (g.st === 'play' && !g.n && !g.said && !g.q) { clearTimeout(note.t); $('m').textContent = g.mic ? 'বলুন: আস্তাগফিরুল্লাহ' : 'মুখে বলে পর্দায় চাপ দিন'; $('m').className = 'on ask' } }
+function said(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; if (p) { g.said++; total++; store.set('total', total); g.lost = 0; note(`মিল ${bn(p)}%`, 'ok'); g.last = p }
   if (g.st === 'mend') { if (g.grow < BACK) { g.grow++; world.grow(g.grow / BACK); sound.knit(g.grow / BACK); if (g.grow === BACK) { g.st = 'return'; $('m').className = ''; setTimeout(() => { sound.push(); world.back() }, 800) } } }
-  else if (g.n + g.q < N) { g.q++; g.wait = 0 } hud() }
-function other(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; g.lost++; note(g.lost > 2 ? 'কাছে এসে স্পষ্ট করে বলুন: আস্তাগফিরুল্লাহ' : `মেলেনি, মিল ${bn(Math.max(0, p))}%`, 'no') }
+  else if (ob.on && ob.hp > 0) { g.wait = 0; repel() } else if (g.n + g.q < N) { g.q++; g.wait = 0; if (p) streak() } hud() }
+// quick ones in a row: a rising note each time, and every fifth gives one leap more
+function streak() { const w = performance.now(); g.str = w - (g.sat || 0) < 2400 ? (g.str || 0) + 1 : 1; g.sat = w; if (g.str < 3 || ob.on) return; sound.step2(g.str); if (g.str % 5) note(`টানা ${bn(g.str)} বার!`, 'ok'); else if (g.n + g.q < N) { g.q++; note(`টানা ${bn(g.str)} বার! বাড়তি এক লাফ`, 'ok big'); pulseGold() } }
+const pulseGold = () => $('gold').animate?.([{ opacity: .9 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
+function other(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; g.lost++; note(g.lost > 1 ? 'একটু কাছে এসে বলুন: আস্তাগফিরুল্লাহ' : 'শুনেছি, মেলেনি। আবার বলি: আস্তাগফিরুল্লাহ', 'no') }
 addEventListener('pointerdown', e => { if (!g.mic && !g.paused && !e.target.closest('button,a') && ['play', 'mend'].includes(g.st)) said(0) });
 addEventListener('keydown', e => { if (!g.mic && !g.paused && e.code === 'Space' && !e.repeat && !e.target.closest?.('button') && ['play', 'mend'].includes(g.st)) { e.preventDefault(); said(0) } if (e.key === 'Escape' && !g.paused) pause() });
-function landed(i) { if (g.st === 'return') { g.st = 'play'; g.wait = 0; sound.land(1); g.ear?.reset(); hud(); return } g.n = i; g.wait = 0; g.hold = 0; if (i >= N) return arrive(); if (i >= ob.next && i < N - 5 && world.S) { plan(i); ob.due = .4 } sound.land(.9 + Math.random() * .2); hud(); navigator.vibrate?.(18) }
+function landed(i) { if (g.st === 'return') { g.st = 'play'; g.wait = 0; sound.land(1); g.ear?.reset(); hud(); return } g.n = i; g.wait = 0; g.hold = 0; if (i >= N) return arrive(); if (i >= ob.next && i < N - 5 && world.S) { plan(i); ob.due = .15 } else if (i > 2 && i < N - 4 && i % 4 === 3) { sound.jolt(); world.shake(1.5); world.bit(7); $('glow').style.opacity = .9 } sound.land(.9 + Math.random() * .2); hud(); navigator.vibrate?.(18) }
 function arrive() { g.st = 'end'; ob.soft = 1; hud(); sound.land(.5); sound.step(true); sound.arrive(); sound.place(0, 1); world.fly(); mic.sink = null; mic.close(); for (let i = 1; i < 7; i++) setTimeout(() => g.st === 'end' && sound.step(true), 300 + i * 620); setTimeout(() => { if (g.st === 'end') $('hud').style.opacity = 0 }, 9000); $('hud').style.transition = 'opacity 1.5s';
   setTimeout(() => { if (g.st !== 'end') return; $('hud').hidden = true; ui(`<p class="ar" lang="ar">أَسْتَغْفِرُ اللهَ</p><h2>আলহামদুলিল্লাহ, পৌঁছে গেছি</h2>${g.mic ? `<div class="nums"><div><b>${bn(g.said)}</b>এই দফায় বলেছি</div><div><b>${bn(total)}</b>মোট বলেছি</div></div>` : '<p>চাপ দিয়ে খেলেছি, তাই আওয়াজ গোনা হয়নি।</p>'}<button class="b" data-a="home">আবার খেলি</button><p class="src">নবীজি ﷺ বলেছেন, তিনি দিনে ১০০ বার আল্লাহর কাছে ক্ষমা চাইতেন। সহীহ মুসলিম ২৭০২ [মান: সহীহ]</p>`, 'end') }, TEST && Q.has('quick') ? 4000 : 15500) }
 function drop() { unscare(true); ob.soft = Math.max(.5, ob.soft - .25);  g.st = 'falling'; g.q = 0; g.ft = 0; sound.collapse(); sound.aaa(); world.fall(); navigator.vibrate?.([60, 40, 160]); $('m').className = ''; if (g.ear) mic.sink = null }
 function fallen() { g.st = 'fallen'; $('hud').hidden = true; if (g.ear) mic.sink = g.ear; sound.place(.3, 0);
   ui(`<h2>পাথরটা ভেঙে গেছে</h2><p>${bn(g.n)}টা লাফ হয়েছিল। তাড়া নেই, আবার ওঠা যায়।</p>${g.mic ? `<div class="nums"><div><b>${bn(g.said)}</b>এই দফায় বলেছি</div><div><b>${bn(total)}</b>মোট বলেছি</div></div>` : ''}<button class="b" data-a="back">এই পাথরেই ফিরি<small>${bn(BACK)} বার আস্তাগফিরুল্লাহ বলে, ধীরে</small></button><button class="b o" data-a="fresh">শুরু থেকে আবার</button><button class="l" data-a="home">আজ এটুকুই</button>`) }
-function pause() { if (g.paused || g.st === 'end') { if (g.st === 'end') sound.pause(); return } awake(false); mic.close(); sound.pause(); if (g.st === 'setup') { g.st = 'start'; g.mic = false; return home() } if (!['play', 'mend', 'return', 'falling'].includes(g.st)) return; g.paused = true;
+function pause() { if (g.paused || g.st === 'end') { if (g.st === 'end') sound.pause(); return } awake(false); mic.close(); sound.pause(); if (!['play', 'mend', 'return', 'falling'].includes(g.st)) return; g.paused = true;
   ui(`<h2>একটু থেমে আছি</h2><p>পাথরও থেমে আছে। মাইক বন্ধ।</p><button class="b" data-a="on">চালিয়ে যাই</button><button class="b o" data-a="home">শুরুর পাতায়</button>`) }
 for (const e of ['gesturestart', 'dblclick']) document.addEventListener(e, v => v.preventDefault()); document.addEventListener('touchmove', e => { if (!e.target.closest?.('.pn')) e.preventDefault() }, { passive: false });
 $('ps').onclick = () => pause(); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (g.st === 'end') sound.resume() }); addEventListener('pagehide', () => mic.close());
 
 // calm time on each rock: enough for two or three slow sayings, a little less later on
-const grace = () => { const k = g.n / N, kid = N <= 33; return g.n === 0 ? 20 : (kid ? 16 : 13) - (kid ? 3 : 4) * k };
-let prev = 0, crk = 0, held = 0;
+const grace = () => { const k = g.n / N, kid = N <= 33; return (kid ? 13 : 9.5) - 3 * k };
+let prev = 0, crk = 0, held = 0, heard = false;
 function tick(ms) { requestAnimationFrame(tick); const dt = Math.min(.05, Math.max(.001, (ms - prev) / 1000)); prev = ms; if (document.hidden || g.freeze) return; if (g.paused) { world.frame(0); return }
-  mic.lvl *= .93; document.documentElement.style.setProperty('--l', g.st === 'setup' ? mic.lvl.toFixed(2) : (1 + mic.lvl * .9).toFixed(2));
+  mic.lvl *= .93; document.documentElement.style.setProperty('--l', (1 + mic.lvl * 1.6).toFixed(2)); const hr = g.mic && g.ear && !g.paused && g.ear.off < 12 && g.ear.run > 4; if (hr !== heard) $('hud').classList.toggle('hr', heard = hr);
   if (g.st === 'play') { const S = world.S; if (ob.due > 0 && S.mode === 'idle') { ob.due -= dt; if (ob.due <= 0) { ob.due = 0; scare() } }
-    if (S.mode === 'idle' && ob.on) { ob.t += dt; if (g.q > 0 && ob.t > 1.6) ob.open += dt; if (ob.open > .02) { if (ob.open < 1) { world.clear(); ob.open = Math.max(ob.open, .03) } if (ob.open > 1.1) unscare() } }
-    if (S.mode === 'idle' && g.q > 0 && !ob.on && !ob.due) { g.q--; S.crack = 0; sound.push(); world.jump(g.q > 0 ? .5 : .8) }
-    else if (S.mode === 'idle' && !ob.open) { const talking = g.mic && g.ear.run > 8 && g.ear.off < 24; held = talking ? held + dt : 0; if (!talking || held > 6) g.wait += dt * (TEST && Q.get('fast') ? +Q.get('fast') : 1);
-      const G = grace() * (ob.on ? 1.9 / (.5 + .5 * ob.soft) : 1), k = Math.max(0, (g.wait - G * .3) / (G * .7)); S.crack = Math.min(1, .2 + k * .8); if (k > 0) { crk -= dt * (.5 + k * 3.2); if (crk < 0) { crk = .7 + Math.random() * .7; sound.crack(k); world.shake(k * 1.1); world.bit(1 + Math.round(k * 2)) } } $('glow').style.opacity = k * .8; if (k >= 1) drop() }
+    if (ob.on && ob.hp > 0) { ob.near = Math.min(1, ob.near + dt / (N <= 33 ? 9 : 6)); world.threat(ob.near); ob.beat -= dt; if (ob.beat < 0) { ob.beat = (ob.rush ? .8 : 1.05) - .42 * ob.near; sound.beat(ob.near); pulse(ob.near); if (ob.rush) navigator.vibrate?.([25, 90, 35]) } }
+    if (S.mode === 'idle' && ob.on) { ob.t += dt; if (ob.hp <= 0) ob.open += dt; if (ob.open > .02) { if (ob.open < .45) { world.clear(); ob.open = Math.max(ob.open, .03) } if (ob.open > .5) unscare() } }
+    if (S.mode === 'idle' && g.q > 0 && !ob.on && !ob.due) { g.q--; S.crack = 0; sound.push(); { const w = performance.now(), gap = w - (g.at || 0); g.at = w; world.jump(g.q > 4 ? .24 : g.q > 2 ? .31 : g.q > 0 ? .4 : gap < 1300 ? .5 : .64) } }
+    else if (S.mode === 'idle' && !ob.open) { const talking = g.mic && g.ear.run > 8 && g.ear.off < 24; held = talking ? held + dt : 0; if ((!talking || held > 6) && (g.n || g.said || g.grow)) g.wait += dt * (TEST && Q.get('fast') ? +Q.get('fast') : 1);
+      const G = grace() * (ob.on ? 1.25 / (.5 + .5 * ob.soft) : 1), k = Math.max(0, (g.wait - G * .3) / (G * .7)); S.crack = Math.min(1, .2 + k * .8); if (k > 0) { crk -= dt * (.5 + k * 3.2); if (crk < 0) { crk = .7 + Math.random() * .7; sound.crack(k); world.shake(k * 1.1); world.bit(1 + Math.round(k * 2)) } } $('glow').style.opacity = k * .8; if (k >= 1) drop() }
     if (S.mode !== 'idle') $('glow').style.opacity = 0; const near = world.S.at / N; sound.place(.95 - .5 * Math.max(0, near - .7) / .3, Math.max(0, near - .8) * 2.5) }
   if (g.st === 'falling') { g.ft += dt; $('veil').style.opacity = Math.min(1, Math.max(0, (g.ft - .75) / .7)); $('glow').style.opacity = Math.min(1, g.ft * 1.6); if (g.ft > 2.7) fallen() }
   if (g.st !== 'fallen') world.frame(dt) }
-function build() { world = makeWorld($('c'), { N, calm, landed, crash: () => sound.crash(), fixed: TEST }); world.N = N }
-document.fonts?.load('40px SN'); try { build(); home(); requestAnimationFrame(tick) } catch (e) { console.error(e); ui('<h2>এই ফোনে ছবিটা আঁকা গেল না</h2><p>ব্রাউজার আপডেট করে আবার চেষ্টা করুন।</p><a class="b" href="../">সাইটে ফিরি</a>') }
+function build() { world = makeWorld($('c'), { N, calm, landed, crash: () => sound.crash(), fixed: TEST, pr: Math.min(2, (+store.get('pr') || 0) * 1.08), tuned: v => store.set('pr', v.toFixed(2)) }); world.N = N }
+document.fonts?.load('40px SN'); try { build(); home(); requestAnimationFrame(tick); requestAnimationFrame(() => setTimeout(() => world.warm?.(), 60)) } catch (e) { console.error(e); ui('<h2>এই ফোনে ছবিটা আঁকা গেল না</h2><p>ব্রাউজার আপডেট করে আবার চেষ্টা করুন।</p><a class="b" href="../">সাইটে ফিরি</a>') }
 if (TEST) window.__g = { g, get world() { return world }, said, mic, sound, get N() { return N } };

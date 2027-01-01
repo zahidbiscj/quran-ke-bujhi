@@ -17,6 +17,13 @@ export const sound = {
     amb = setInterval(() => { if (A.state === 'running' && fire.gain.value > .1 && Math.random() < .6) burst(rnd(900, 3800), 2.5, rnd(.012, .05), rnd(.03, .12) * fire.gain.value, 'bandpass') }, 110); return A },
   // f: how much fire is heard, v: how much of the valley
   place(f, v) { if (!A) return; fire.gain.setTargetAtTime(f * (this.soft ? .6 : 1), now(), .6); air.gain.setTargetAtTime(v, now(), .9) },
+  // a heart that beats harder the nearer it comes
+  beat(k) { tone(70, 42, .13, .35 + .55 * k); tone(60, 38, .15, .25 + .4 * k, 'sine', .17) },
+  // it is thrown back
+  repel(k) { burst(700 + k * 500, .6, .35, .5, 'bandpass'); tone(150, 60, .3, .5); [523.25, 659.25].forEach((f, i) => tone(f * (1 + k * .12), f * (1 + k * .12), .35, .05, 'sine', i * .05)) },
+  step2(n) { const f = 392 * 2 ** ([0, 2, 4, 7, 9][n % 5] / 12) * (n > 9 ? 2 : 1); tone(f, f, .4, .07, 'sine'); tone(f * 2, f * 2, .25, .025, 'sine', .03) },
+  // fire leaps up beside the path
+  jolt() { burst(260, .6, .5, 1, 'lowpass'); burst(1300, .5, .3, .3, 'bandpass', .05); tone(64, 34, .5, .6) },
   push() { burst(320, .7, .09, .28, 'lowpass'); whoosh() },
   land(hard = 1) { const t = now(); // a shoe and a whole body on stone: knock, body, grit
     burst(1500, .5, .05, .75 * hard, 'lowpass'); burst(420, .8, .17, 1.15 * hard, 'lowpass'); tone(118, 44, .2, .95 * hard); burst(2600, .8, .1, .1 * hard, 'bandpass', .03);
@@ -32,14 +39,18 @@ export const sound = {
   knit(k) { burst(1900, 5, .03, .2, 'bandpass'); burst(500, 1, .05, .4, 'lowpass'); tone(220 + k * 220, 220 + k * 220, .35, .09, 'sine') },
   good() { [523.25, 783.99].forEach((f, i) => tone(f, f, .5, .05, 'sine', i * .05)) },
   arrive() { [261.63, 329.63, 392, 523.25].forEach((f, i) => tone(f, f, 3.5, .05, 'sine', i * .22)) },
-  // a long fading "aaaaa": a buzzing throat through three mouth shapes, with breath and a far echo
-  aaa() { const t = now(), D = 2.7, v = A.createOscillator(), br = loop(1), mix = A.createGain(), o = A.createGain(), lp = filt('lowpass', 5200, .4); v.type = 'sawtooth';
-    v.frequency.setValueAtTime(205, t); v.frequency.linearRampToValueAtTime(262, t + .22); v.frequency.exponentialRampToValueAtTime(118, t + D);
-    const vb = A.createOscillator(), vg = A.createGain(); vb.frequency.value = 6.3; vg.gain.value = 5; vb.connect(vg); vg.connect(v.frequency); vb.start(t); vb.stop(t + D);
-    const bg = A.createGain(); bg.gain.value = .05; br.connect(bg); bg.connect(mix); v.connect(mix);
-    for (const [f, q, g] of [[790, 7, 1], [1220, 9, .55], [2750, 11, .22], [3500, 12, .1]]) { const b = filt('bandpass', f, q), a = A.createGain(); a.gain.value = g; b.frequency.linearRampToValueAtTime(f * .84, t + D); mix.connect(b); b.connect(a); a.connect(lp) }
-    lp.frequency.exponentialRampToValueAtTime(650, t + D); o.gain.setValueAtTime(0, t); o.gain.linearRampToValueAtTime(1.5, t + .07); o.gain.setValueAtTime(1.3, t + .6); o.gain.exponentialRampToValueAtTime(.002, t + D); lp.connect(o); o.connect(out);
-    const e = A.createDelay(1), eg = A.createGain(), ew = A.createGain(); e.delayTime.value = .23; eg.gain.value = .45; ew.gain.value = .5; o.connect(e); e.connect(eg); eg.connect(e); e.connect(ew); ew.connect(out); v.start(t); v.stop(t + D); br.stop(t + D); setTimeout(() => ew.disconnect(), 5500) },
+  // a full-throated "AAAAA!": it bursts out at once, climbs, and is only lost far below
+  aaa() { const t = now(), D = 2.6, mix = A.createGain(), drive = A.createWaveShaper(), o = A.createGain(), lp = filt('lowpass', 7500, .5), br = loop(1.3), ks = [];
+    drive.curve = Float32Array.from({ length: 513 }, (_, i) => Math.tanh((i / 256 - 1) * 2.6)); drive.oversample = '2x';
+    // two throats a hair apart, with a rough tremble that grows
+    for (const [dt, g] of [[1, .6], [1.012, .4]]) { const v = A.createOscillator(), a = A.createGain(); v.type = 'sawtooth'; a.gain.value = g; v.frequency.setValueAtTime(270 * dt, t); v.frequency.exponentialRampToValueAtTime(455 * dt, t + .16); v.frequency.linearRampToValueAtTime(430 * dt, t + 1); v.frequency.exponentialRampToValueAtTime(215 * dt, t + D); v.connect(a); a.connect(mix); ks.push(v);
+      const r = A.createOscillator(), rg = A.createGain(); r.frequency.value = 31 * dt; rg.gain.setValueAtTime(5, t); rg.gain.linearRampToValueAtTime(17, t + 1.2); r.connect(rg); rg.connect(v.frequency); ks.push(r) }
+    const bg = A.createGain(); bg.gain.value = .16; br.connect(bg); bg.connect(mix);
+    const sum = A.createGain(); sum.gain.value = 1.5; for (const [f, q, g] of [[920, 5, 1], [1420, 6, .95], [2850, 7, .7], [3700, 8, .4]]) { const b = filt('bandpass', f, q), a = A.createGain(); a.gain.value = g; b.frequency.setValueAtTime(f, t + .9); b.frequency.linearRampToValueAtTime(f * .8, t + D); mix.connect(b); b.connect(a); a.connect(sum) }
+    sum.connect(drive); drive.connect(lp); lp.frequency.setValueAtTime(7500, t + .9); lp.frequency.exponentialRampToValueAtTime(900, t + D);
+    o.gain.setValueAtTime(0, t); o.gain.linearRampToValueAtTime(.8, t + .03); o.gain.setValueAtTime(.8, t + 1); o.gain.exponentialRampToValueAtTime(.004, t + D); lp.connect(o); o.connect(this.master); // straight out, so nothing holds it down
+    const e = A.createDelay(1), eg = A.createGain(), ew = A.createGain(); e.delayTime.value = .27; eg.gain.value = .42; ew.gain.value = .3; o.connect(e); e.connect(eg); eg.connect(e); e.connect(ew); ew.connect(out);
+    ks.forEach(x => { x.start(t); x.stop(t + D) }); br.stop(t + D); setTimeout(() => ew.disconnect(), 5500) },
   pause() { A?.suspend() }, resume() { return A?.resume() } };
 function filt(type, f, q) { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b }
 function loop(rate) { const s = A.createBufferSource(); s.buffer = noise; s.loop = true; s.playbackRate.value = rate; s.start(0, Math.random() * 2); return s }

@@ -2820,7 +2820,7 @@ async function xBoard(w,h){if(!xU()){main.innerHTML='<div class="pg">লিড�
   main.innerHTML=B.w?`${B.weeks.length>1?`<div class="xc">${B.weeks.map(k=>`<button class="btn${k===B.w?'':' o'}" data-xk="${k}">সপ্তাহ ${bn(k)}</button>`).join('')}</div>`:''}<p class="gk">সপ্তাহ ${bn(B.w)}: ${GW[B.w-1][0]}</p><h2>🏆 সেরা পরিবার</h2>${xRk(B).map(([m,f,n])=>`<div class="xr"><i>${m}</i><b>${esc(f)}</b><span>${bn(n)}/১৫</span></div>`).join('')}
   ${B.star.length?`<h2>🌟 ১২ বা তার বেশি</h2><div class="pg">${B.star.map(esc).join(', ')}</div>`:''}${B.up?`<h2>📈 সবচেয়ে এগিয়েছে</h2><div class="pg">${esc(B.up)}</div>`:''}<div class="pg xi">🤝 পরীক্ষা দিয়েছেন <b>${bn(B.took)} জন</b>, মুখস্থ শুনিয়েছেন <b>${bn(B.told)} জন</b>।</div><p class="lead">পরিবারের নম্বর মানে সবার নম্বরের গড়। প্রতি সপ্তাহে আবার শুরু থেকে।</p><div class="acts"><button class="btn go" data-x="cp">গ্রুপের জন্য কপি</button></div>`:`<p class="clue">এখনো কোনো সপ্তাহের ফল তৈরি হয়নি।</p><p class="lead">পরীক্ষা খোলার ৩ দিন পরে এখানে ফল আসবে।</p><div class="acts"><button class="btn go" data-go="exam">আমার পরীক্ষা ›</button></div>`}
 async function xSetup(h){let c;main.innerHTML='<p class="wait">খুলছে…</p>';try{const r=await fetch('t/exam-code.txt'+V);if(!r.ok)throw 0;c=await r.text()}catch(e){if(cur===h)main.innerHTML=fail;return}if(cur!==h)return;xCode=c;
-  main.innerHTML=`<p class="clue">যিনি গ্রুপ চালান, শুধু তাঁর জন্য। একবারই করতে হবে।</p><p class="lead">কম্পিউটারে করলে সহজ, কারণ ফোনের গুগল শিট অ্যাপে Apps Script নেই।</p><ol class="xl">
+  main.innerHTML=`${ls.g('ex:url')?'<div class="pg"><b>আপনার লিংক এই ফোনে বসানো আছে।</b><br>সবার ফোনে চালু করতে লিংকটা কপি করে সাইট যে দেখে তাকে পাঠান।<div class="acts"><button class="btn go" data-x="url">লিংক কপি</button></div></div>':''}<p class="clue">যিনি গ্রুপ চালান, শুধু তাঁর জন্য। একবারই করতে হবে।</p><p class="lead">কম্পিউটারে করলে সহজ, কারণ ফোনের গুগল শিট অ্যাপে Apps Script নেই।</p><ol class="xl">
   <li><b>নতুন শিট:</b> কম্পিউটারের ব্রাউজারে sheets.new খুলুন। একটা নাম দিন, যেমন ‘কোর্সের নম্বর’।</li>
   <li><b>কোড বসানো:</b> উপরে Extensions, তারপর Apps Script। সেখানে যা লেখা আছে সব মুছে নিচের কোডটা পেস্ট করুন, তারপর সেভ (💾)।<div class="acts"><button class="btn" data-x="code">কোড কপি</button></div></li>
   <li><b>একবার চালানো:</b> উপরে <code>shuru</code> বেছে Run চাপুন। অনুমতি চাইবে। ‘Google hasn’t verified this app’ লেখা আসতে পারে, কারণ কোডটা আপনার নিজের শিটে বসানো। Advanced, তারপর Go to… , তারপর Allow। কোডটা শুধু এই একটা শিটেই হাত দিতে পারে।</li>
@@ -2838,7 +2838,7 @@ function xClick(b,d){if(d.xb)gBk=1;
   if(d.xk){xBoard(+d.xk,cur);return 1}
   switch(d.x){case 'go':xAsk();break;case 'nx':X.i++;xAsk();break;case 'pv':X.i--;xAsk();break;case 'end':b.disabled=true;xEnd();break;case 'pr':X.pr=1;X.a=[];X.i=0;xAsk();break;
     case 're':b.disabled=true;xSend().then(()=>{if(b.isConnected){cur=null;route()}});return 1;case 'who':{const q=X&&xWait(X.w);xFix=q&&q.er?xKey(q):'';xForm();break}
-    case 'cp':copy(xBt(xB),'ফল কপি হয়েছে, গ্রুপে পেস্ট করুন');return 1;case 'code':copy(xCode,'কোড কপি হয়েছে',1);return 1;case 'off':ls.s('ex:url',null);cur=null;route();return 1;default:return 0}
+    case 'cp':copy(xBt(xB),'ফল কপি হয়েছে, গ্রুপে পেস্ট করুন');return 1;case 'code':copy(xCode,'কোড কপি হয়েছে',1);return 1;case 'url':copy(ls.g('ex:url'),'লিংক কপি হয়েছে',1);return 1;case 'off':ls.s('ex:url',null);cur=null;route();return 1;default:return 0}
   scrollTo(0,0);return 1}
 
 // ---- routing on the hash, so the phone's back button works

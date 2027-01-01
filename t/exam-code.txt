@@ -1,5 +1,5 @@
 /**
- * কোর্সের পরীক্ষার নম্বর এই শিটে জমা রাখে। কোডটা শুধু এই একটা শিটেই হাত দিতে পারে।
+ * কোর্সের পরীক্ষার নম্বর আর আস্তাগফিরুল্লাহ গেমের লিডারবোর্ড এই শিটে জমা রাখে। কোডটা শুধু এই একটা শিটেই হাত দিতে পারে।
  * @OnlyCurrentDoc
  */
 const DAY = 864e5, WEEKS = 8, STAR = 12;
@@ -7,10 +7,11 @@ const HEAD = {
   'পরিবার': ['পরিবার বা দলের নাম (এক ঘরে একটা)'],
   'সেটিং': ['কোর্স শুরুর তারিখ (বছর-মাস-দিন)'],
   'সদস্য': ['পরিবার', 'নাম', 'পিন (ভুলে গেলে ঘরটা খালি করে দিন)', 'যোগ দিয়েছে', 'স১', 'স২', 'স৩', 'স৪', 'স৫', 'স৬', 'স৭', 'স৮'],
-  'নম্বর': ['সময়', 'পরিবার', 'নাম', 'সপ্তাহ', 'পরীক্ষা (১০)', 'শুনিয়েছি (৫)', 'মোট (১৫)', 'গোনা হবে', 'উত্তর']
+  'নম্বর': ['সময়', 'পরিবার', 'নাম', 'সপ্তাহ', 'পরীক্ষা (১০)', 'শুনিয়েছি (৫)', 'মোট (১৫)', 'গোনা হবে', 'উত্তর'],
+  'গেম': ['নাম', 'ফোন', 'মোট বলেছে', 'শেষ সময়']
 };
 
-// প্রথমে একবার এটা চালান (Run): চারটা পাতা তৈরি হবে
+// প্রথমে একবার এটা চালান (Run): পাঁচটা পাতা তৈরি হবে
 function shuru() {
   const ss = SpreadsheetApp.getActive();
   Object.keys(HEAD).forEach(n => {
@@ -29,7 +30,7 @@ function doPost(e) {
   try { q = JSON.parse(e.postData.contents); } catch (x) { return out({ er: 'bad' }); }
   const lock = LockService.getScriptLock();
   try { lock.waitLock(20000); } catch (x) { return out({ er: 'busy' }); }
-  try { return out(run(q)); } catch (x) { return out({ er: 'fail' }); } finally { lock.releaseLock(); }
+  try { return out(q.a === 'gm' ? game(q) : run(q)); } catch (x) { return out({ er: 'fail' }); } finally { lock.releaseLock(); }
 }
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
@@ -37,6 +38,25 @@ const sheet = n => { let s = SpreadsheetApp.getActive().getSheetByName(n); if (!
 const rows = n => { const s = sheet(n), l = s.getLastRow(); return l < 2 ? [] : s.getRange(2, 1, l - 1, HEAD[n].length).getDisplayValues(); };
 const clean = t => String(t || '').normalize('NFC').replace(/[\u0000-\u001f|<>]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, 24).trim();
 const fams = () => rows('পরিবার').map(r => clean(r[0])).filter((x, i, a) => x && a.indexOf(x) === i);
+
+// গেম: প্রতি ফোন থেকে নাম আর মোট সংখ্যা আসে; একই নামের সব ফোন যোগ হয়। সংখ্যা শুধু বাড়ে
+function game(q) {
+  const d = String(q.d || ''), s = sheet('গেম'), M = rows('গেম');
+  if (!/^[a-z0-9]{10}$/.test(d) || !Array.isArray(q.L)) return { er: 'bad' };
+  q.L.slice(0, 30).forEach(x => {
+    const n = gname(x && x[0]), t = Math.floor(+(x && x[1]));
+    if (n.length < 2 || !(t > 0 && t < 1e6)) return;
+    let i = M.findIndex(r => r[1] === d && r[0].toLowerCase() === n.toLowerCase());
+    if (i >= 0 && +M[i][2] >= t) return;
+    if (i < 0) { if (M.length >= 1000) return; i = M.length; M.push([n, d, '0', '']); }
+    M[i][2] = String(t); M[i][3] = stamp();
+    s.getRange(i + 2, 1, 1, 4).setNumberFormat('@').setValues([M[i]]);
+  });
+  const S = {};
+  M.forEach(r => { const n = gname(r[0]), k = n.toLowerCase(); if (n) { S[k] = S[k] || [n, 0]; S[k][1] += +r[2] || 0; } });
+  return { ok: 1, g: Object.keys(S).map(k => S[k]).sort((a, b) => b[1] - a[1]).slice(0, 200) };
+}
+const gname = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{M}. ]+/gu, ' ').replace(/\s+/g, ' ').replace(/^[ .]+/, '').slice(0, 24).trim();
 
 // সপ্তাহের শেষ দিন (ঢাকার সময়) পরীক্ষা খোলে, তিন দিন গোনা হয়
 function start() {

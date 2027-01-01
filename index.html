@@ -2193,7 +2193,7 @@ const ST={"talim": {"n": "শেষ ১০ সূরা: গল্পে গল�
 // packs up to BP and strips up to BS live in b/ and c/, later ones in k/ and s/
 // CARDS row: [title, file, category, index in category, group, [pack, offset, length], [strip, position, strip size]]
 // raise V when a published text file changes and VI when a published picture changes, so phones drop the old copy (sw.js keeps the rest)
-const V='?v=36',VI='?i=18';
+const V='?v=37',VI='?i=18';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),pad=(n,l)=>String(n).padStart(l,'0');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -2537,8 +2537,8 @@ const gCap=async k=>(await caption(k)).replace(/\n\n⏭️[^\n]*/g,'').replace(/
 async function gText(n){const u=unit(gD(n)[0]);return u.e?(await json(`t/${u.id}-${u.e.i}.json`))[u.e.j].replace(/<p[^>]*>\s*⏭️[^]*?<\/p>/g,''):capHtml(await gCap(u.ks[0]))}
 let gQs=[],gS={},GPs=[];
 // ---- ready posts: every picture with its whole text and its questions, then one post with all the answers
-const gNo=t=>t.replace(/\s*(— )?Islamic Family Lifestyle group\s*$/,''),gQt=(Q,h)=>`\n\n━━━━━━\n🧠 *${h||'কুইজ: উপরে না দেখে বলি'}*\n\n${Q.map((q,j)=>`${h&&q[5]?q[5]+'\n':''}*${bn(j+1)}. ${q[0]}*\n${qOpts(q)}`).join('\n\n')}\n\n✍️ মনে মনে উত্তর ঠিক করি। উত্তর আসবে রাতে।`,
-gAt2=(t,Q)=>`*${t}*\n${Q.map((q,j)=>`${bn(j+1)}. ${KA[q[2]]}) ${q[1][q[2]]}${q[3]?'\n   '+q[3]:''}\n   📚 ${q[4]}`).join('\n')}`,gEnd=(n,P)=>({t:'রাতে: সব উত্তর',ks:[],x:`✅ *দিন ${bn(n)}-এর উত্তর*\n\n${P.filter(p=>p.q).map(p=>gAt2(p.t,p.q)).join('\n\n')}`+SIG});
+const gNo=t=>t.replace(/\s*(— )?Islamic Family Lifestyle group\s*$/,''),gQt=(Q,h)=>`\n\n━━━━━━\n🧠 *${h||'কুইজ: উপরে না দেখে বলি'}*\n\n${Q.map((q,j)=>`${h&&q[5]?q[5]+'\n':''}*${bn(j+1)}. ${q[0]}*\n${qOpts(q)}`).join('\n\n')}`,
+gAt2=(t,Q)=>`*${t}*\n${Q.map((q,j)=>`${bn(j+1)}. ${KA[q[2]]}) ${q[1][q[2]]}${q[3]?'\n   '+q[3]:''}\n   📚 ${q[4]}`).join('\n')}`,gEnd=(n,P)=>({t:'সব উত্তর',ks:[],x:`✅ *দিন ${bn(n)}-এর উত্তর*\n\n${P.filter(p=>p.q).map(p=>gAt2(p.t,p.q)).join('\n\n')}`+SIG});
 async function gPosts(n){await gLoad();const P=[],w=GW[gW(n)-1],b=(gW(n)-1)*6,hd=`📅 *দিন ${bn(n)}/${bn(GN)}* • সপ্তাহ ${bn(gW(n))}: ${w[0]}\n\n`,add=(t,ks,x,q,h)=>P.push({t,ks,x:gNo(x)+gQt(q,h)+SIG,q});
   if(gZ(n)){P.push({t:gHook(n),ks:[],x:xMsg(gW(n)),l:'লিংকসহ লেখা কপি'});
     if(w[3].length){const ks=w[3].slice(1).map(j=>gC(w[3][0],j)),T=await Promise.all(ks.map(caption));add('একসাথে বলি: '+w[5],ks,T.map(gNo).join('\n\n'),[1,3,4].map(j=>gMqs(b+j)).map(q=>q[2]),'')}
@@ -2576,7 +2576,7 @@ function gClick(b,d){const n=+cur.split('-')[1];
 // ---- what the one who runs the group copies: the week's target and the day's ready posts
 const gLast=()=>{const l=+(ls.g('kp:last')||0);return l>=0&&l<=GN?l:0};
 const gWeek=w=>`🎯 *সপ্তাহ ${bn(w+1)}-এর লক্ষ্য*\n*${GW[w][0]}*\n\n📖 মনে আর কাজে:\n${GW[w][1]}\n\n🧠 মুখস্থ:\n${GW[w][2]}\n\n🏁 সপ্তাহের শেষ দিন ঝালাই আর ছোট পরীক্ষা। নতুন কিছু নেই।`+SIG;
-const gIntro=()=>`🌙 *সমাজের ইসলাম নয়, বিশুদ্ধ ইসলামকে জানি*\n২ মাসের কোর্স, সপ্তাহ ধরে ধরে\n\nবিসমিল্লাহ। রোজ দুটো ছোট কাজ:\n📖 একটা ছোট পড়া\n🧠 একটু মুখস্থ, যেমন সূরা মুলকের একটা আয়াত\nদুটোর সাথেই ৩টা ছোট কুইজ, রাতে উত্তর।\n\n*৮ সপ্তাহের লক্ষ্য*\n${GW.map((g,i)=>`${bn(i+1)}. ${g[0]}\n    🧠 ${g[2]}`).join('\n')}\n\n• যার যখন সময়, তখনই। উত্তর গ্রুপে বা ইনবক্সে দিতে হবে না।\n• সপ্তাহের শেষ দিন ঝালাই আর পরীক্ষা, নতুন পড়া নেই।\n• বাদ গেলে চিন্তা নেই, পুরোনো দিন সব সময় খোলা।\n\nসব এক জায়গায়:\n${location.href.split('#')[0]}#ghor`+SIG;
+const gIntro=()=>`🌙 *সমাজের ইসলাম নয়, বিশুদ্ধ ইসলামকে জানি*\n২ মাসের কোর্স, সপ্তাহ ধরে ধরে\n\nবিসমিল্লাহ। রোজ দুটো ছোট কাজ:\n📖 একটা ছোট পড়া\n🧠 একটু মুখস্থ, যেমন সূরা মুলকের একটা আয়াত\nদুটোর সাথেই ৩টা ছোট কুইজ।\n\n*৮ সপ্তাহের লক্ষ্য*\n${GW.map((g,i)=>`${bn(i+1)}. ${g[0]}\n    🧠 ${g[2]}`).join('\n')}\n\n• যার যখন সময়, তখনই। উত্তর গ্রুপে বা ইনবক্সে দিতে হবে না।\n• সপ্তাহের শেষ দিন ঝালাই আর পরীক্ষা, নতুন পড়া নেই।\n• বাদ গেলে চিন্তা নেই, পুরোনো দিন সব সময় খোলা।\n\nসব এক জায়গায়:\n${location.href.split('#')[0]}#ghor`+SIG;
 let gTok=0;
 async function gPost(v){const h=cur,me=++gTok,l=gLast(),n=v||Math.min(l+1,GN);if(!main.querySelector('.pst'))main.innerHTML='<p class="wait">খুলছে…</p>';let P;try{P=await gPosts(n)}catch(e){if(cur===h)main.innerHTML=fail;return}if(cur!==h||me!==gTok)return;GPs=P;
   const go=(x,t,a)=>`<button class="btn o" data-gp="${x}"${x<1||x>GN?' disabled':''} aria-label="${a}">${t}</button>`;

@@ -43,7 +43,7 @@ const fams = () => rows('পরিবার').map(r => clean(r[0])).filter((x, i
 function game(q) {
   const d = String(q.d || ''), s = sheet('গেম'), M = rows('গেম');
   if (!/^[a-z0-9]{10}$/.test(d) || !Array.isArray(q.L)) return { er: 'bad' };
-  q.L.slice(0, 30).forEach(x => {
+  q.L.slice(0, 200).forEach(x => {
     const n = gname(x && x[0]), t = Math.floor(+(x && x[1]));
     if (n.length < 2 || !(t > 0 && t < 1e6)) return;
     let i = M.findIndex(r => r[1] === d && r[0].toLowerCase() === n.toLowerCase());
@@ -52,11 +52,11 @@ function game(q) {
     M[i][2] = String(t); M[i][3] = stamp();
     s.getRange(i + 2, 1, 1, 4).setNumberFormat('@').setValues([M[i]]);
   });
-  const S = {};
+  const S = Object.create(null);
   M.forEach(r => { const n = gname(r[0]), k = n.toLowerCase(); if (n) { S[k] = S[k] || [n, 0]; S[k][1] += +r[2] || 0; } });
   return { ok: 1, g: Object.keys(S).map(k => S[k]).sort((a, b) => b[1] - a[1]).slice(0, 200) };
 }
-const gname = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{M}. ]+/gu, ' ').replace(/\s+/g, ' ').replace(/^[ .]+/, '').slice(0, 24).trim();
+const gname = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{M}\u200c\u200d. ]+/gu, ' ').replace(/\s+/g, ' ').replace(/^[ .]+/, '').slice(0, 24).replace(/[ .]+$/, '');
 
 // সপ্তাহের শেষ দিন (ঢাকার সময়) পরীক্ষা খোলে, তিন দিন গোনা হয়
 function start() {

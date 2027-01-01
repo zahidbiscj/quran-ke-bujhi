@@ -33,7 +33,7 @@ if ('serviceWorker' in navigator && !Q.has('nosw')) { const had = !!navigator.se
 function ui(h, cls = '') { $('ui').innerHTML = h ? `<div class="pn ${cls}"><div>${h}</div></div>` : '' }
 $('ui').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a](b) });
 const note = (t, c) => { const m = $('m'); m.textContent = t; m.className = 'on ' + c; clearTimeout(note.t); note.t = setTimeout(() => m.className = c, 1500) };
-function hud() { $('n').textContent = bn(g.st === 'mend' ? g.grow : g.n); $('bar').firstChild.style.width = 100 * (g.st === 'mend' ? g.grow / BACK : g.n / N) + '%'; $('tt').textContent = g.mic ? `বলেছি ${bn(g.said)} • মোট ${bn(total)}` : 'চাপ দিয়ে খেলা, আওয়াজ মাপা হচ্ছে না'; $('mic').style.background = g.mic ? '#8be29d' : '#b9a9a0' }
+function hud() { $('n').textContent = bn(g.st === 'mend' ? g.grow : g.mic ? g.said : g.n); $('bar').firstChild.style.width = 100 * (g.st === 'mend' ? g.grow / BACK : g.n / N) + '%'; $('tt').textContent = g.mic ? `${board.me} • মোট ${bn(total)}` : 'চাপ দিয়ে খেলা, আওয়াজ মাপা হচ্ছে না'; $('mic').style.background = g.mic ? '#8be29d' : '#b9a9a0' }
 /* ---- who is playing: asked before every run, nothing chosen beforehand, since one phone is shared. A small field; the list floats over the page when it is pressed, typing narrows it, and no run starts without a name ---- */
 let sel = '';
 function pop(on) { const l = $('nml'); if (!l) return; if (on) { l.hidden = false; names(); roomy() } else l.hidden = true; $('cb').classList.toggle('op', on); $('nmq').setAttribute('aria-expanded', on) }
@@ -59,9 +59,9 @@ let tall = 0, wide = 0; const fit = () => { const h = visualViewport?.height || 
 
 /* ---- everyone's count ---- */
 let bt = 0;
-function rank() { g.st = 'start'; $('hud').hidden = true; ui(`<button class="tp" data-a="home">← ফিরি</button><h2>লিডারবোর্ড</h2><p id="bh"></p><div id="bl"></div>`, 'who'); rows(); clearInterval(bt); const go = async () => { if (!$('bl')) return clearInterval(bt); const r = await board.sync(true); if ($('bl')) rows(r === false) }; go(); if (board.shared) bt = setInterval(go, 15000) }
+function rank() { g.st = 'start'; $('hud').hidden = true; ui(`<button class="tp" data-a="home">← ফিরি</button><h2>লিডারবোর্ড</h2><p id="bh"></p><div id="bl"></div>`, 'who'); rows(); clearInterval(bt); const go = async () => { if (!$('bl')) return clearInterval(bt); if (document.hidden) return; const r = await board.sync(true); if ($('bl')) rows(r === false) }; go(); if (board.shared) bt = setInterval(go, 15000) }
 function rows(bad) { const R = board.rows(), sum = R.reduce((a, x) => a + x[1], 0); let p = 0, pv = -1; $('bh').innerHTML = `সবাই মিলে <b>${bn(sum)}</b> বার আস্তাগফিরুল্লাহ<small>${board.shared ? bad ? 'নেট পাওয়া যাচ্ছে না, শেষ হিসাবটা দেখাচ্ছি' : 'সব ফোন মিলিয়ে' : 'এই ফোনে যারা খেলেছে'}</small>`;
-  $('bl').innerHTML = R.map(([n, t], i) => { if (t !== pv) { p = i + 1; pv = t } return `<div class="br${n === board.me ? ' me' : ''}"><i>${t ? bn(p) : '–'}</i><span>${esc(n)}</span><b>${bn(t)}</b></div>` }).join('') }
+  $('bl').innerHTML = R.map(([n, t], i) => { if (t !== pv) { p = i + 1; pv = t } return `<div class="br${n.toLowerCase() === board.me.toLowerCase() ? ' me' : ''}"><i>${t ? bn(p) : '–'}</i><span>${esc(n)}</span><b>${bn(t)}</b></div>` }).join('') || '<p>এখনো কেউ খেলেননি। প্রথম নামটা আপনার হোক।</p>' }
 function home() { if (Q.has('rank')) { Q.delete('rank'); history.replaceState(null, '', location.pathname + (Q.size ? '?' + Q : '')) } sel = ''; g.st = 'start'; $('hud').hidden = true; mic.close(); sound.place(.5, 0); board.sync();
   ui(`<nav><a class="tp" href="../">← সাইটে ফিরি</a><button class="tp" data-a="rank">লিডারবোর্ড</button></nav><h1 id="home1">কে খেলছেন?</h1><p class="ld">মুখে বলি ‘আস্তাগফিরুল্লাহ’, প্রতিবার একটা লাফ। থামলে পাথর ভাঙে।</p><div id="cb"></div>
 <button class="b" id="go1" data-need data-a="go" data-n="100">খেলা শুরু<small></small></button><div class="two"><button class="b o" data-need data-a="go" data-n="33">ছোটদের<small>৩৩ লাফ, ধীরে</small></button><button class="b o" data-need data-a="tap">মাইক ছাড়া<small>বলি আর চাপ দিই</small></button></div>
@@ -77,7 +77,7 @@ const WORD = { break: 'সামনের পাথর ভেঙে গেল', 
 const pulse = k => $('pulse').animate?.([{ opacity: .35 + .6 * k }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
 const plan = at => { ob.next = at + 7 + Math.floor(Math.random() * 4) };
 function scare() { ob.on = true; ob.t = 0; ob.open = 0; ob.near = 0; ob.beat = 0; ob.rush = ob.i % 3 === 2; ob.hp = (N <= 33 ? 2 : 3) + (ob.rush ? 2 : 0); const k = ob.k = (TEST && Q.get('ob')) || SCARY[ob.i++ % SCARY.length]; ob.gap = GAP[k] || 0;
-  if (ob.gap) { ob.rush = false; ob.hp = ob.need = ob.gap + 1; world.smash(k.replace('2', ''), ob.gap); if (k[0] === 'h') setTimeout(() => sound.whoosh(), 820); navigator.vibrate?.([40, 60, 40]); $('fear').textContent = `${WORD[k]}! ${bn(ob.hp)} বার বলে বড় লাফ`; $('hud').classList.add('ob'); $('m').className = ''; while (g.q > 0 && ob.hp > 0) { g.q--; charge() } return }
+  if (ob.gap) { ob.rush = false; ob.hp = ob.need = ob.gap + 1; world.smash(k.replace('2', ''), ob.gap); if (k[0] === 'h') setTimeout(() => sound.whoosh(), 820); navigator.vibrate?.([40, 60, 40]); $('fear').textContent = `${WORD[k]}! ${bn(ob.hp)} বার টানা বলে বড় লাফ`; $('hud').classList.add('ob'); $('m').className = ''; while (g.q > 0 && ob.hp > 0) { g.q--; charge() } return }
   world.scare(k, ob.soft); sound.dread(k); navigator.vibrate?.([40, 60, 40]); $('fear').textContent = WORD[k] + (ob.rush ? '! থামবেন না, দ্রুত বলুন' : '! বলতে থাকুন'); $('hud').classList.add('ob'); $('m').className = '' }
 // loud or quick counts for more, but a slow and quiet one is always enough to move on
 function charge() { ob.hp--; ob.at = performance.now(); const k = 1 - ob.hp / ob.need; world.charge(k); sound.charge(k); pulseGold(); navigator.vibrate?.(25); if (ob.hp > 0) note(`শক্তি জমছে! আরও ${bn(ob.hp)} বার`, 'ok'); else note('বড় লাফ!', 'ok big') }
@@ -105,11 +105,12 @@ function play(at, fresh) { if (fresh) { g.said = 0; g.n = 0; g.str = 0; world.N 
   if (g.mic) { g.ear = new Ear({ hit: p => said(p), other: p => other(p) }); mic.sink = g.ear } invite() }
 // the first word opens the way: until it is said the rock stays whole
 function invite() { if (g.st === 'play' && !g.n && !g.said && !g.q) { clearTimeout(note.t); $('m').textContent = g.mic ? 'বলুন: আস্তাগফিরুল্লাহ' : 'মুখে বলে পর্দায় চাপ দিন'; $('m').className = 'on ask' } }
-function said(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; if (p) { g.said++; total++; board.add(); g.lost = 0; note(`মিল ${bn(p)}%`, 'ok'); g.last = p }
+function said(p) { if (g.paused || !['play', 'mend', 'return'].includes(g.st)) return; if (p) { g.said++; total++; board.add(); g.lost = 0; note(`মিল ${bn(p)}%`, 'ok'); g.last = p }
+  if (g.st === 'return') return hud();
   if (g.st === 'mend') { if (g.grow < BACK) { g.grow++; world.grow(g.grow / BACK); sound.knit(g.grow / BACK); if (g.grow === BACK) { g.st = 'return'; $('m').className = ''; setTimeout(() => { sound.push(); world.back() }, 800) } } }
   else if (ob.on && ob.hp > 0) { g.wait = 0; repel() } else if (g.n + g.q < N) { g.q++; g.wait = 0; if (p) streak() } hud() }
-// quick ones in a row: a rising note each time, and every fifth gives one leap more
-function streak() { const w = performance.now(); g.str = w - (g.sat || 0) < 2400 ? (g.str || 0) + 1 : 1; g.sat = w; if (g.str < 3 || ob.on) return; if (g.str % 5) note(`টানা ${bn(g.str)} বার!`, 'ok'); else if (g.n + g.q < N) { g.q++; note(`টানা ${bn(g.str)} বার! বাড়তি এক লাফ`, 'ok big'); pulseGold() } }
+// quick ones in a row are praised; one saying is always one step, never more
+function streak() { const w = performance.now(); g.str = w - (g.sat || 0) < 2400 ? (g.str || 0) + 1 : 1; g.sat = w; if (g.str < 3 || ob.on) return; note(`টানা ${bn(g.str)} বার!`, g.str % 5 ? 'ok' : 'ok big'); if (g.str % 5 === 0) pulseGold() }
 const pulseGold = () => $('gold').animate?.([{ opacity: .9 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
 function other(p) { if (g.paused || !['play', 'mend'].includes(g.st)) return; g.lost++; note(g.lost > 1 ? 'একটু কাছে এসে বলুন: আস্তাগফিরুল্লাহ' : 'শুনেছি, মেলেনি। আবার বলি: আস্তাগফিরুল্লাহ', 'no') }
 addEventListener('pointerdown', e => { if (!g.mic && !g.paused && !e.target.closest('button,a') && ['play', 'mend'].includes(g.st)) said(0) });
@@ -133,7 +134,8 @@ function tick(ms) { requestAnimationFrame(tick); const dt = Math.min(.05, Math.m
   if (g.mic && ['play', 'mend'].includes(g.st)) { mic.watch(); sound.duck(g.ear.off < 30 && g.ear.run > 4) }
   if (g.st === 'play') { const S = world.S; if (ob.due > 0 && S.mode === 'idle') { ob.due -= dt; if (ob.due <= 0) { ob.due = 0; scare() } }
     if (ob.on && ob.hp > 0) { if (!mic.quiet) ob.near = Math.min(1, ob.near + dt / (N <= 33 ? 9 : 6)); if (!ob.gap) world.threat(ob.near); ob.beat -= dt; if (ob.beat < 0) { ob.beat = (ob.rush ? .8 : 1.05) - .42 * ob.near; sound.beat(ob.near); pulse(ob.near); if (ob.rush) navigator.vibrate?.([25, 90, 35]) } }
-    if (S.mode === 'idle' && ob.on && ob.gap) { ob.t += dt; if (ob.hp <= 0 && ob.t > (ob.k[0] === 'h' ? 1.45 : .85)) { const n = ob.gap + 1; unscare(true); S.crack = 0; g.wait = 0; g.at = performance.now(); sound.push(); sound.leap(); world.leap(n) } }
+    // broken rocks: as many sayings as steps to cross, one after another; a long silence and the gathering starts again
+    if (S.mode === 'idle' && ob.on && ob.gap) { ob.t += dt; if (ob.hp > 0 && ob.hp < ob.need && performance.now() - ob.at > (N <= 33 ? 6000 : 4500) && !(g.mic && (mic.quiet || g.ear.run > 8 && g.ear.off < 24))) { ob.hp = ob.need; world.charge(0); note(`থেমে গেছেন, আবার টানা ${bn(ob.need)} বার`, 'no') } if (ob.hp <= 0 && ob.t > (ob.k[0] === 'h' ? 1.45 : .85)) { const n = ob.gap + 1; unscare(true); S.crack = 0; g.wait = 0; g.at = performance.now(); sound.push(); sound.leap(); world.leap(n) } }
     else if (S.mode === 'idle' && ob.on) { ob.t += dt; if (ob.hp <= 0) ob.open += dt; if (ob.open > .02) { if (ob.open < .45) { world.clear(); ob.open = Math.max(ob.open, .03) } if (ob.open > .5) unscare() } }
     if (S.mode === 'idle' && g.q > 0 && !ob.on && !ob.due) { g.q--; S.crack = 0; sound.push(); { const w = performance.now(), gap = w - (g.at || 0); g.at = w; world.jump(g.q > 4 ? .24 : g.q > 2 ? .31 : g.q > 0 ? .4 : gap < 1300 ? .5 : .64) } }
     else if (S.mode === 'idle' && !ob.open) { const talking = g.mic && g.ear.run > 8 && g.ear.off < 24; held = talking ? held + dt : 0; if ((!talking || held > 6) && !mic.quiet && (g.n || g.said || g.grow)) g.wait += dt * (TEST && Q.get('fast') ? +Q.get('fast') : 1);

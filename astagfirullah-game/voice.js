@@ -48,8 +48,9 @@ class Net {
     this.t++; let z = W.ob[0]; for (let c = 0; c < C; c++) z += h[c] * W.o[c]; return z }
 }
 
+// one saying counts once: the next can only come 27 answers (half a second) later
 // z at or above TH counts; the number shown is 70 there and rises to 100
-export const TH = .5, PASS = 70, REACH = +(globalThis.REACH_ ?? 2.2), MAX = +(globalThis.MAX_ ?? 1.2);
+export const TH = .65, PASS = 70, REACH = +(globalThis.REACH_ ?? 2.2), MAX = +(globalThis.MAX_ ?? .8);
 export const percent = z => z >= 0 ? Math.round(100 - 30 * Math.exp(-z * .7)) : Math.max(5, Math.round(70 + z * 11));
 
 export class Ear {
@@ -57,9 +58,9 @@ export class Ear {
   constructor(on = {}) { this.on = on; this.f = new Front(); this.net = new Net(); this.ease = 0; this.near = 0; this.reset() }
   reset() { this.f.reset(); this.net.reset(); this.run = 0; this.off = 99; this.top = -99; this.said = 0; this.last = 99; this.armed = true; this.calm = 0; this.hi = -99; this.pk = -99 }
   push(x) { this.f.push(x, f => this.row(f)) }
-  row(f) { if (f.on) { this.run++; this.off = 0 } else this.off++; const z = this.net.row(f.out); if (z !== null) { const live = this.off < 34 && this.run > 12; if (++this.calm > 450) this.ease = this.near = 0; const th = TH - (live ? this.ease : 0); this.last++; this.on.trace?.(z); if (z > this.hi) this.hi = z; if (z < th - 1 || (z < this.hi - 2 && this.last > 24) || this.last > 60) { if (!this.armed) this.pk = -99; this.armed = true }
+  row(f) { if (f.on) { this.run++; this.off = 0 } else this.off++; const z = this.net.row(f.out); if (z !== null) { const live = this.off < 34 && this.run > 12; if (++this.calm > 450) this.ease = this.near = 0; const th = TH - (live ? this.ease : 0); this.last++; this.on.trace?.(z); if (z > this.hi) this.hi = z; if (z < th - 1 || (z < this.hi - 2 && this.last > 32) || this.last > 60) { if (!this.armed) this.pk = -99; this.armed = true }
       if (z > this.top) this.top = z;
-      if (z >= th && this.armed && this.last >= 17) { this.last = 0; this.armed = false; this.said++; this.top = this.hi = this.pk = -99; this.ease = Math.min(this.ease, .4); this.near = this.calm = 0; this.on.hit?.(percent(z - th)) }
+      if (z >= th && this.armed && this.last >= 27) { this.last = 0; this.armed = false; this.said++; this.top = this.hi = this.pk = -99; this.ease = Math.min(this.ease, .4); this.near = this.calm = 0; this.on.hit?.(percent(z - th)) }
       // it came close and passed by: lean towards this voice at once, pause or no pause, so nobody is ever stuck
       else if (this.armed) { if (z > this.pk) this.pk = z; else if (z < this.pk - 1.6) { if (this.pk > TH - REACH && this.last > 25 && live && (this.calm = 0, ++this.near >= 2)) this.ease = Math.min(MAX, this.ease + .8); this.pk = -99 } } }
     // a pause after speaking: say how close it was, and lean towards a voice that keeps coming close

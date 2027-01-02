@@ -5,7 +5,7 @@ const B = { 'অ': 'o', 'আ': 'a', 'া': 'a', 'ই': 'i', 'ঈ': 'i', 'ি': '
 export const plain = s => [...s.normalize('NFC').replace(/ড\u09bc/g, 'র').replace(/ঢ\u09bc/g, 'র').replace(/য\u09bc/g, 'y').replace(/্য/g, '').replace(/[্ঁ়]/g, '')].map(c => B[c] ?? c).join('').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^\p{L} ]+/gu, ' ').replace(/ph/g, 'f').replace(/sh|ch|c(?=[eiy])/g, 's').replace(/([kgtdbj])h/g, '$1').replace(/[cq]/g, 'k').replace(/z/g, 'j').replace(/v/g, 'b').replace(/x/g, 'ks').replace(/ee|y(?![aeiou])/g, 'i').replace(/oo|w/g, 'u').replace(/([^aeiou ]|[aeiou])\1+/g, '$1').replace(/h(?= |$)/g, '').replace(/\s+/g, ' ').trim().replace(/^(doktor|daktar|da|dr) /, 'dr ');
 // what may be a name: letters, a dot and a space, 24 at most
-export const tidy = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{M}\u200c\u200d. ]+/gu, ' ').replace(/\s+/g, ' ').replace(/^[ .]+/, '').slice(0, 24).replace(/[ .]+$/, '');
+export const tidy = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{M}\u200c\u200d. ]+/gu, ' ').replace(/\s+/g, ' ').replace(/^[ .]+/, '').slice(0, 23).replace(/[ .]+$/, '');
 // how many letters differ; with open, whatever follows in b is free (still typing)
 function far(a, b, open) { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) { const same = a[i - 1] === b[j - 1], v = /[aeiouy]/; q[j] = Math.min(p[j - 1] + (same ? 0 : v.test(a[i - 1]) && v.test(b[j - 1]) ? .5 : 1), p[j] + (v.test(a[i - 1]) ? .6 : 1), q[j - 1] + (v.test(b[j - 1]) ? .6 : 1)) } p = q } return open ? Math.min(...p) : p[b.length] }
 // L: [[name, other spelling]] → the ones that fit, best first. near: only a likely misspelling
